@@ -11,7 +11,7 @@
   - Updated `SKILL.md`, `typography.md` (why 60pt, how to use it in CSS, Figma, PPTX, native apps),
     `brand-and-slides.md` and both templates.
 - Figma check: tokens, styles, components and icons are unchanged since the 1.0.0 export.
-- README: install commands now point to `buidinhcuong/ekko-design-skills`.
+- README: install commands now point to `buidinhcuong/ekko-design`.
 
 ## 1.0.0 (2026-10-26)
 
