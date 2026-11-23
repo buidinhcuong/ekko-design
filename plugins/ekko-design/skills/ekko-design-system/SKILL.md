@@ -31,8 +31,11 @@ Read only what the task needs. The cheat sheet below covers most small tasks on 
    `border-primary`, not `#FFFFFF` or `grey-600`. Semantic tokens flip automatically for
    dark mode. Primitives are for brand/marketing artwork and for charts.
 3. **Use one typeface family.** **Bricolage Grotesque** is used for everything (UI + headlines + body).
-   **Newsreader Italic** is only for emphasis on a few words ("make *everyday* count"),
+   **Newsreader 60pt Italic** is only for emphasis on a few words ("make *everyday* count"),
    usually colored Payday Blue (or Lime on dark). Never set whole paragraphs in Newsreader.
+   Always use the **60pt** optical-size cut, never default Newsreader: its fine hairlines and high
+   contrast are the brand look, while the default text cut looks heavy. The files are in
+   `assets/fonts/newsreader-60pt/`. `ekko-tokens.css` and the Tailwind presets already wire it up.
 4. **Payday Blue `#3E58F1` is the brand/action color.** It is used for primary buttons, links, selected
    states and focus rings. **Lime `#B3F42C`** is the highlight color: it is the accent on dark surfaces
    and replaces Payday Blue as the "highlight" in dark mode. Never put Lime text on white.
@@ -106,13 +109,16 @@ lg 48h (12/20, r18, text-md) · xl 56h (14/20, r18, text-lg).
 - **Figma:** use the published library components and bind variables. Never detach or paint raw hex.
   See `components.md`.
 
-Copy the asset files you need into the user's project or output folder. Don't link to this
+Copy the asset files you need into the user's project or output folder. When you copy
+`ekko-tokens.css`, also copy `assets/fonts/` so it sits next to `tokens/` (the CSS loads
+`../fonts/newsreader-60pt/*.ttf`). Don't link to this
 skill's path from deliverables.
 
 ## Step 4: Check before you deliver
 
 - [ ] No raw hex/px values outside the token set (search your output for `#` and `px`)
-- [ ] Bricolage Grotesque loads, and Newsreader appears only on short italic emphasis
+- [ ] Bricolage Grotesque loads, and Newsreader appears only on short italic emphasis, in the **60pt** cut
+      (`assets/fonts/` copied next to `tokens/`, or `'opsz' 60` set)
 - [ ] Primary action = Payday Blue, with at most one primary button per view/section
 - [ ] Text contrast ≥ 4.5:1 (body) in light **and** dark. No Lime or Jade text on white
 - [ ] Spacing, radius and type all come from the scales; components match the specs in `components.md`
@@ -140,6 +146,7 @@ assets/
   tokens/tailwind.preset.cjs  Tailwind v3 preset
   tokens/icons.tsv            icon index: name, category, styles, keywords
   tokens/icons.json           raw icon export (source for icons.tsv)
+  fonts/newsreader-60pt/      Newsreader 60pt italic .ttf files (200–800) + OFL license
   icons/*.svg                 common UI icons (Stroke, currentColor) + _sprite.svg
   logos/*.svg                 primary / secondary / symbol × 4 colors + wordmark with K-Wave tail
   k-wave/*.svg                K-Wave shapes for brand layouts

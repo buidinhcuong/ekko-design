@@ -195,7 +195,8 @@ Why Ekko (Inclusion · Security · Flexibility) → Team → Ask/Roadmap → Tha
 - **HTML decks:** start from `assets/templates/slide-template.html`. It's 1920×1080, scales to the viewport and
   uses arrow-key navigation.
 - **PowerPoint / Google Slides / Keynote:** set the slide size to 16:9 (1920×1080 px = 13.333×7.5 in). Install
-  Bricolage Grotesque + Newsreader from Google Fonts (embed fonts in PPTX when sharing). Recreate the
+  Bricolage Grotesque from Google Fonts and **Newsreader 60pt** from `assets/fonts/newsreader-60pt/` (not the
+  default Newsreader; embed fonts in PPTX when sharing). Recreate the
   header row on the master layout. Insert logos as SVG. Use exact hex values from `tokens.md`.
 - **Figma Slides / Figma Design:** use the variables + text styles from the library. The guideline pages use
   a shared `Head` component (from a linked library) for the header row. Duplicate a guideline slide to

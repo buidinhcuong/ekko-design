@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ekko UI Starter</title>
-<!-- Copy ekko-tokens.css next to this file (or fix the path). -->
+<!-- Copy assets/tokens/ and assets/fonts/ (side by side) with this file, or fix the paths. -->
 <link rel="stylesheet" href="../tokens/ekko-tokens.css">
 <style>
 /* ==========================================================================
@@ -119,7 +119,7 @@ h1, h2, h3, p { margin: 0; }
 .content { padding: var(--spacing-32); display: flex; flex-direction: column; gap: var(--spacing-24); max-width: 1280px; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-16); }
 .page-title { font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
-.page-title em { font-family: var(--font-secondary); font-weight: var(--font-weight-regular); color: var(--text-highlight); }
+.page-title em { font-family: var(--font-secondary); font-variation-settings: var(--font-secondary-settings); font-weight: var(--font-weight-regular); color: var(--text-highlight); }
 .sub { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--text-secondary); margin-top: var(--spacing-4); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-24); }
 .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-24); align-items: start; }

@@ -4,9 +4,11 @@
 
 @theme inline {
   --font-primary: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-secondary: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-secondary: 'Newsreader 60pt', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-secondary--font-variation-settings: 'opsz' 60;
   --font-sans: var(--font-primary);
   --font-serif: var(--font-secondary);
+  --font-serif--font-variation-settings: 'opsz' 60;
   --color-base-white: #ffffff;
   --color-base-black: #1b1c1d;
   --color-base-transference: #ffffff00;

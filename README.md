@@ -13,7 +13,7 @@ app, website, dashboard, slide, pitch deck, poster, social post… Mọi màu, f
 | [`ekko-design-system`](plugins/ekko-design/skills/ekko-design-system/SKILL.md) | Bất kỳ thiết kế nào cho Ekko: UI app/web (HTML, React, Tailwind, Flutter, Figma) và truyền thông brand (slide, pitch deck, poster, social) |
 
 Skill `ekko-design-system` gồm:
-- **Token** (302 biến Figma): màu primitive + semantic (light/dark), typography (Bricolage Grotesque + Newsreader),
+- **Token** (302 biến Figma): màu primitive + semantic (light/dark), typography (Bricolage Grotesque + Newsreader 60pt cho chữ nghiêng),
   spacing, radius, shadow, focus ring, gradient, grid. Có sẵn dạng **CSS variables**, **Tailwind v4/v3**, **JSON**.
 - **Quy tắc dùng màu, chữ, layout**, cả bảng tương phản WCAG đã đo.
 - **Spec 60+ component** (Button, Input, Badge, Alert, Toast, Table, Tabs, Sidebar…) đo từ Figma.
@@ -29,14 +29,14 @@ Skill `ekko-design-system` gồm:
 Trong Claude Code (terminal hoặc app desktop, tab Code):
 
 ```text
-/plugin marketplace add cuongbd-glitch/ekko-design-skills
+/plugin marketplace add buidinhcuong/ekko-design-skills
 /plugin install ekko-design@ekko-design-skills
 ```
 
 Hoặc từ terminal:
 
 ```bash
-claude plugin marketplace add cuongbd-glitch/ekko-design-skills
+claude plugin marketplace add buidinhcuong/ekko-design-skills
 ```
 
 ```bash

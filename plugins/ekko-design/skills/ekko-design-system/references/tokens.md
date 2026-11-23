@@ -195,7 +195,8 @@ designs; primitives exist so semantic tokens have something to point at.
 
 Text styles in Figma are named `<size>/<weight>`, e.g. `text-sm/Medium`, `display-lg/SemiBold`.
 Weights Light/Regular/Medium/SemiBold use **Bricolage Grotesque**; the Italic variants
-(`Light Italic`, `Italic`, `Medium Italic`, `SemiBold Italic`) use **Newsreader**. Letter spacing is 0 everywhere.
+(`Light Italic`, `Italic`, `Medium Italic`, `SemiBold Italic`) use **Newsreader 60pt** (the 60pt optical-size cut,
+not default Newsreader; files in `assets/fonts/newsreader-60pt/`). Letter spacing is 0 everywhere.
 
 ## Spacing
 

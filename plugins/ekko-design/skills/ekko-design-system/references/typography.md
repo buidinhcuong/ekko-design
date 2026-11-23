@@ -5,10 +5,31 @@
 | Role | Family | Weights in DS | Source |
 |---|---|---|---|
 | **Primary**: everything (UI, headlines, body, buttons) | **Bricolage Grotesque** | Light 300, Regular 400, Medium 500, SemiBold 600 | Google Fonts (free, supports Vietnamese) |
-| **Secondary**: special/emphasis text only | **Newsreader** (italic) | Light Italic, Italic, Medium Italic, SemiBold Italic | Google Fonts (free, supports Vietnamese) |
+| **Secondary**: special/emphasis text only | **Newsreader 60pt** (italic), never default Newsreader | Light Italic, Italic, Medium Italic, SemiBold Italic | `assets/fonts/newsreader-60pt/` (OFL, supports Vietnamese) |
 
-Load both: `https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Newsreader:ital,opsz,wght@1,6..72,300..600&display=swap`
-(already included in `ekko-tokens.css`).
+`ekko-tokens.css` loads Bricolage Grotesque from Google Fonts and declares `@font-face 'Newsreader 60pt'`
+from `../fonts/newsreader-60pt/`. **When you copy `ekko-tokens.css` into a project, copy
+`assets/fonts/newsreader-60pt/` too, keeping the `tokens/` and `fonts/` folders side by side** (or fix the
+`url()` paths). If the files are missing, the CSS falls back to Google's variable Newsreader pinned to
+optical size 60 (`font-variation-settings: 'opsz' 60`), which looks the same.
+
+### Why Newsreader 60pt, not default Newsreader
+
+Newsreader comes in optical sizes (6–72pt). The default/text cut is built for small reading sizes: thicker
+hairlines, low thick–thin contrast, sturdier and wider letters. At headline size it looks heavy and
+newspaper-like. The **60pt display cut** has fine hairlines, high thick–thin contrast, sharper terminals and
+tighter spacing. That elegant, high-contrast italic is the Ekko emphasis look, so every Newsreader italic
+uses the 60pt cut at every size, including small UI text.
+
+How to get it in each tool:
+- **CSS:** `.ekko-italic`, or `font-family: var(--font-secondary); font-style: italic;
+  font-variation-settings: var(--font-secondary-settings);`. Tailwind: `font-secondary italic`
+  (v3 preset and v4 theme already add `'opsz' 60`).
+- **Figma / PowerPoint / Keynote / Canva:** install the `.ttf` files from `assets/fonts/newsreader-60pt/` and
+  pick the family **Newsreader 60pt**. In Figma with the Google variable Newsreader, set the
+  *Optical size* axis to 60 instead. Embed the fonts when sharing a PPTX.
+- **Native apps (Flutter, Swift, Compose):** bundle the 60pt `.ttf` files and register them as the
+  secondary italic family.
 
 Fallbacks: `system-ui, -apple-system, 'Segoe UI', sans-serif` / `Georgia, serif`.
 In tools that lack the fonts (PowerPoint on a machine without them, email), install the fonts or
@@ -36,7 +57,7 @@ Bricolage Grotesque has optical sizes. Browsers pick them automatically with `fo
 Letter-spacing is 0 for every style. Don't add tracking, except optional uppercase meta labels (see slides).
 
 Figma text style names: `<token>/<weight>`, for example `text-sm/Medium`, `display-lg/SemiBold`,
-`text-md/Italic` (Newsreader). In CSS use `.ekko-<token>` + `.ekko-<weight>`, or Tailwind
+`text-md/Italic` (Newsreader 60pt). In CSS use `.ekko-<token>` + `.ekko-<weight>`, or Tailwind
 `text-<token>` (`text-md`, `text-display-lg`) + `font-medium`.
 
 ## Weight usage
@@ -69,13 +90,14 @@ phrase in `text-brand-500` · sub `text-xl/Light` or `Regular` `text-secondary` 
 
 ## Newsreader emphasis (the Ekko signature)
 
-The brand's typographic signature is a sans headline with **one short phrase in Newsreader Italic**:
+The brand's typographic signature is a sans headline with **one short phrase in Newsreader 60pt Italic**:
 
 > Ekko exists to *make everyday* count.
 > Our business is to *make pay-day history.*
 > Early Access to Your *Pay.*
 
 Rules:
+- Always the **60pt** cut (see "Why Newsreader 60pt" above). Default Newsreader is off-brand.
 - Use 1–4 words, once per headline. Never set whole sentences or body text in it.
 - Match the size of the surrounding sans text. Newsreader looks smaller, so it can go
   ~5–10% larger if needed.
@@ -87,6 +109,6 @@ Rules:
 
 ## Vietnamese text
 
-Both fonts include Vietnamese diacritics. Vietnamese wraps longer than English. Leave
+Both fonts (including the Newsreader 60pt files) include Vietnamese diacritics. Vietnamese wraps longer than English. Leave
 10–20% more room, keep line-height at the token value (don't tighten), and check that stacked
 diacritics (ệ, ở, ữ) aren't clipped in fixed-height containers.

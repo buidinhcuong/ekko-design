@@ -129,7 +129,20 @@ spacing = [(n, resolve(v["values"]["Mode 1"])) for n, v in cols["3. Spacing"]["v
 radius = [(n, v["values"]["Mode 1"]) for n, v in cols["4. Radius"]["variables"].items()]
 
 FONT_PRIMARY = "'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif"
-FONT_SECONDARY = "'Newsreader', Georgia, 'Times New Roman', serif"
+# Brand rule: italic emphasis uses the "Newsreader 60pt" optical-size cut, not the default
+# Newsreader. The static 60pt italics ship in assets/fonts/newsreader-60pt/. If they fail to
+# load, Google's variable Newsreader is the fallback, pinned to opsz 60 by FONT_SECONDARY_SETTINGS.
+FONT_SECONDARY = "'Newsreader 60pt', 'Newsreader', Georgia, 'Times New Roman', serif"
+FONT_SECONDARY_SETTINGS = "'opsz' 60"
+NEWSREADER_60PT = [  # (css weight, file style suffix, local() full name)
+    (200, "ExtraLightItalic", "Newsreader 60pt ExtraLight Italic"),
+    (300, "LightItalic", "Newsreader 60pt Light Italic"),
+    (400, "Italic", "Newsreader 60pt Italic"),
+    (500, "MediumItalic", "Newsreader 60pt Medium Italic"),
+    (600, "SemiBoldItalic", "Newsreader 60pt SemiBold Italic"),
+    (700, "BoldItalic", "Newsreader 60pt Bold Italic"),
+    (800, "ExtraBoldItalic", "Newsreader 60pt ExtraBold Italic"),
+]
 
 WEIGHTS = {"Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
 
@@ -164,7 +177,13 @@ gradients = [(g["name"], "gradient-" + slug(g["name"].split("/")[-1]), gradient_
 L = []
 w = L.append
 w(f"/* {HEADER} */")
-w("@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Newsreader:ital,opsz,wght@1,6..72,300..600&display=swap');")
+w("@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Newsreader:ital,opsz,wght@1,6..72,200..800&display=swap');")
+w("")
+w("/* Newsreader 60pt (italic emphasis). Keep assets/fonts/ next to assets/tokens/ when copying. */")
+for wt, style, full in NEWSREADER_60PT:
+    ps = "Newsreader60pt-" + style
+    w(f"@font-face {{ font-family: 'Newsreader 60pt'; font-style: italic; font-weight: {wt}; font-display: swap; "
+      f"src: local('{full}'), local('{ps}'), url('../fonts/newsreader-60pt/Newsreader_60pt-{style}.ttf') format('truetype'); }}")
 w("")
 w(":root {")
 w("  /* ---- Primitive colors ---- */")
@@ -179,6 +198,7 @@ w("")
 w("  /* ---- Typography ---- */")
 w(f"  --font-primary: {FONT_PRIMARY};")
 w(f"  --font-secondary: {FONT_SECONDARY};")
+w(f"  --font-secondary-settings: {FONT_SECONDARY_SETTINGS};")
 for name, wt in WEIGHTS.items():
     w(f"  --font-weight-{slug(name)}: {wt};")
 for key, fs, lh, _, _ in type_scale:
@@ -251,7 +271,7 @@ for name, wt in WEIGHTS.items():
     if name == "Bold":
         continue
     w(f".ekko-{slug(name)} {{ font-weight: {wt}; }}")
-w(".ekko-italic { font-family: var(--font-secondary); font-style: italic; }")
+w(".ekko-italic { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); }")
 w("")
 (TOKENS / "ekko-tokens.css").write_text("\n".join(L) + "\n", encoding="utf-8")
 
@@ -267,8 +287,10 @@ t("")
 t("@theme inline {")
 t(f"  --font-primary: {FONT_PRIMARY};")
 t(f"  --font-secondary: {FONT_SECONDARY};")
+t(f"  --font-secondary--font-variation-settings: {FONT_SECONDARY_SETTINGS};")
 t("  --font-sans: var(--font-primary);")
 t("  --font-serif: var(--font-secondary);")
+t(f"  --font-serif--font-variation-settings: {FONT_SECONDARY_SETTINGS};")
 for n, v in prim_colors:
     t(f"  --color-{css_name('Primitives', n)}: {v['values']['Light']};")
 for key, fs, lh, _, _ in type_scale:
@@ -338,7 +360,7 @@ P = [
     "  darkMode: ['class', '[data-theme=\"dark\"]'],",
     "  theme: {",
     "    extend: {",
-    "      fontFamily: { primary: ['var(--font-primary)'], secondary: ['var(--font-secondary)'], sans: ['var(--font-primary)'], serif: ['var(--font-secondary)'] },",
+    "      fontFamily: { primary: ['var(--font-primary)'], secondary: [['var(--font-secondary)'], { fontVariationSettings: \"" + FONT_SECONDARY_SETTINGS + "\" }], sans: ['var(--font-primary)'], serif: [['var(--font-secondary)'], { fontVariationSettings: \"" + FONT_SECONDARY_SETTINGS + "\" }] },",
     "      colors: " + js_obj({css_name('Primitives', n): v['values']['Light'] for n, v in prim_colors}),
     "      textColor: " + js_obj(text_colors),
     "      backgroundColor: " + js_obj(bg_colors),
@@ -406,7 +428,8 @@ for key, fs, lh, mfs, mlh in type_scale:
 m("")
 m("Text styles in Figma are named `<size>/<weight>`, e.g. `text-sm/Medium`, `display-lg/SemiBold`.")
 m("Weights Light/Regular/Medium/SemiBold use **Bricolage Grotesque**; the Italic variants")
-m("(`Light Italic`, `Italic`, `Medium Italic`, `SemiBold Italic`) use **Newsreader**. Letter spacing is 0 everywhere.")
+m("(`Light Italic`, `Italic`, `Medium Italic`, `SemiBold Italic`) use **Newsreader 60pt** (the 60pt optical-size cut,")
+m("not default Newsreader; files in `assets/fonts/newsreader-60pt/`). Letter spacing is 0 everywhere.")
 m("")
 m("## Spacing")
 m("")

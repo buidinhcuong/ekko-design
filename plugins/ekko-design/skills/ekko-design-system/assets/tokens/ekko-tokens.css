@@ -1,5 +1,14 @@
 /* Generated from Figma "[Ekko UI] - Design System" (export 2026-10-26). DO NOT EDIT — run scripts/build_tokens.py */
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Newsreader:ital,opsz,wght@1,6..72,300..600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Newsreader:ital,opsz,wght@1,6..72,200..800&display=swap');
+
+/* Newsreader 60pt (italic emphasis). Keep assets/fonts/ next to assets/tokens/ when copying. */
+@font-face { font-family: 'Newsreader 60pt'; font-style: italic; font-weight: 200; font-display: swap; src: local('Newsreader 60pt ExtraLight Italic'), local('Newsreader60pt-ExtraLightItalic'), url('../fonts/newsreader-60pt/Newsreader_60pt-ExtraLightItalic.ttf') format('truetype'); }
+@font-face { font-family: 'Newsreader 60pt'; font-style: italic; font-weight: 300; font-display: swap; src: local('Newsreader 60pt Light Italic'), local('Newsreader60pt-LightItalic'), url('../fonts/newsreader-60pt/Newsreader_60pt-LightItalic.ttf') format('truetype'); }
+@font-face { font-family: 'Newsreader 60pt'; font-style: italic; font-weight: 400; font-display: swap; src: local('Newsreader 60pt Italic'), local('Newsreader60pt-Italic'), url('../fonts/newsreader-60pt/Newsreader_60pt-Italic.ttf') format('truetype'); }
+@font-face { font-family: 'Newsreader 60pt'; font-style: italic; font-weight: 500; font-display: swap; src: local('Newsreader 60pt Medium Italic'), local('Newsreader60pt-MediumItalic'), url('../fonts/newsreader-60pt/Newsreader_60pt-MediumItalic.ttf') format('truetype'); }
+@font-face { font-family: 'Newsreader 60pt'; font-style: italic; font-weight: 600; font-display: swap; src: local('Newsreader 60pt SemiBold Italic'), local('Newsreader60pt-SemiBoldItalic'), url('../fonts/newsreader-60pt/Newsreader_60pt-SemiBoldItalic.ttf') format('truetype'); }
+@font-face { font-family: 'Newsreader 60pt'; font-style: italic; font-weight: 700; font-display: swap; src: local('Newsreader 60pt Bold Italic'), local('Newsreader60pt-BoldItalic'), url('../fonts/newsreader-60pt/Newsreader_60pt-BoldItalic.ttf') format('truetype'); }
+@font-face { font-family: 'Newsreader 60pt'; font-style: italic; font-weight: 800; font-display: swap; src: local('Newsreader 60pt ExtraBold Italic'), local('Newsreader60pt-ExtraBoldItalic'), url('../fonts/newsreader-60pt/Newsreader_60pt-ExtraBoldItalic.ttf') format('truetype'); }
 
 :root {
   /* ---- Primitive colors ---- */
@@ -170,7 +179,8 @@
 
   /* ---- Typography ---- */
   --font-primary: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-secondary: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-secondary: 'Newsreader 60pt', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-secondary-settings: 'opsz' 60;
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -470,5 +480,5 @@ body {
 .ekko-regular { font-weight: 400; }
 .ekko-medium { font-weight: 500; }
 .ekko-semibold { font-weight: 600; }
-.ekko-italic { font-family: var(--font-secondary); font-style: italic; }
+.ekko-italic { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); }
 

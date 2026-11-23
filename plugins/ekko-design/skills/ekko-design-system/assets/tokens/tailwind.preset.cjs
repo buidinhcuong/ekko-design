@@ -5,7 +5,7 @@ module.exports = {
   darkMode: ['class', '[data-theme="dark"]'],
   theme: {
     extend: {
-      fontFamily: { primary: ['var(--font-primary)'], secondary: ['var(--font-secondary)'], sans: ['var(--font-primary)'], serif: ['var(--font-secondary)'] },
+      fontFamily: { primary: ['var(--font-primary)'], secondary: [['var(--font-secondary)'], { fontVariationSettings: "'opsz' 60" }], sans: ['var(--font-primary)'], serif: [['var(--font-secondary)'], { fontVariationSettings: "'opsz' 60" }] },
       colors: {
       'base-white': "#ffffff",
       'base-black': "#1b1c1d",
