@@ -181,7 +181,7 @@ Keep a deck mostly White with 1 in 4 or 5 slides on a dark/brand background for 
 ### Slide archetypes
 
 These are the 8 basic archetypes from the Brand Guideline. For real decks, use the **editorial layout system**
-(`slide-layouts.md`, 23 layouts on a 12-column grid with `assets/templates/slide-layouts.css`). It covers all of them
+(`slide-layouts.md`, 24 layouts on a 12-column grid with `assets/templates/slide-layouts.css`). It covers all of them
 and adds contents, statement-with-metrics, editorial, image band, bento, steps, timeline, table, people and
 framed-closing layouts.
 
