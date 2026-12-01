@@ -124,3 +124,7 @@ Type: `mega` (set `--mega`, 200–320 px), `d-160 d-128 d-96 d-72 d-60 d-48`, `t
 - [ ] One italic emphasis, one K-Wave, at most two devices (arrow, pill, crop marks, dots, fade)
 - [ ] Rhythm: light and brand backgrounds alternate, no layout three times in a row, a section divider every 4–7 slides
 - [ ] Header row on every slide except full-bleed covers and closers. Page numbers continuous
+- [ ] **Balance check:** render the slide and look for an empty band taller than ~25% of the slide. Fill it by scaling up
+      first: list text to 30–36, quotes and panel text to 48, KPI figures to 88–104, logo tiles to 80–170 px tall, donuts
+      to 250–300. Add content only if the slide is still empty after that. Re-check that nothing wraps into an extra
+      row or overflows the foot
