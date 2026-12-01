@@ -64,7 +64,9 @@
         strokeLinecap: "round", strokeLinejoin: "round", aspectRatio: `${l.w} / ${l.h}`, pointerEvents: "none" });
       if (!el.style.width && !el.getAttribute("width")) el.style.width = l.w + "px";
       if (!el.style.height) el.style.height = "auto";
-      fit(el, el.clientWidth || el.getBoundingClientRect().width);
+      // Hidden slides (display:none) have no layout box yet: fall back to the declared CSS width, so print and
+      // PDF export get the right stroke even before a ResizeObserver callback runs.
+      fit(el, el.clientWidth || parseFloat(getComputedStyle(el).width) || parseFloat(el.style.width) || l.w);
       ro && ro.observe(el);
     });
   }

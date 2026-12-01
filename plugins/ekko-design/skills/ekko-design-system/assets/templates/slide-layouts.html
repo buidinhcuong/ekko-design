@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekko Slide Layouts</title>
+<!-- 23 editorial layouts on the Ekko slide master. Copy tokens/, fonts/, templates/slide-layouts.css and
+     k-wave/lines/kwave.js with this file (or fix the paths). ← → to move, G for the overview grid, P to print.
+     Spec: references/slide-layouts.md. Grey boxes (.ph.demo) are image slots: swap in real photos/screens. -->
+<link rel="stylesheet" href="../tokens/ekko-tokens.css">
+<link rel="stylesheet" href="slide-layouts.css">
+<script src="../k-wave/lines/kwave.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hidden; }
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .deck .slide { display: none; transform-origin: center; }
+  .deck .slide.active { display: block; }
+  body.grid { overflow: auto; } body.grid .deck { position: static; display: grid; grid-template-columns: repeat(4, 480px); gap: 16px; padding: 16px; place-items: start; }
+  body.grid .deck .slide { display: block; position: relative; transform: scale(.25) !important; transform-origin: 0 0; margin: 0 -1440px -810px 0; }
+  .ph.demo { display: grid; place-items: center; color: var(--muted); font: 500 16px var(--font-primary); letter-spacing: .04em; text-transform: uppercase;
+    background: repeating-linear-gradient(135deg, var(--panel) 0 22px, transparent 22px 44px), var(--panel); }
+  .ph.demo.blue { background: var(--payday-blue-400); color: var(--base-white); } .ph.demo.jade { background: var(--jade-300); color: var(--ekko-midnight); }
+  .ph.demo.mid { background: var(--payday-blue-800); color: var(--payday-blue-200); }
+  .phone .scr.demo { background: linear-gradient(var(--payday-blue-500) 0 34%, var(--grey-50) 34%); box-shadow: 0 0 0 10px var(--ekko-midnight); }
+  /* real decks: use the frames from ekko-app-mockup, e.g. <img class="frame" src="phone-midnight-pill.svg"> after .scr */
+  .lbl { position: absolute; right: 56px; bottom: 18px; z-index: 9; font: 600 14px var(--font-primary); letter-spacing: .06em; color: var(--payday-blue-500);
+    background: var(--lime-300); padding: 4px 10px; border-radius: 999px; }
+  @media print { html, body { overflow: visible; background: none; } .deck { position: static; display: block; } .deck .slide { display: block !important; transform: none !important; } .lbl { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ekko-symbol" viewBox="0 0 189 190"><path fill="currentColor" d="M167.057 97.3356C179.155 97.3356 188.997 87.4414 188.997 75.2798C188.997 63.1181 179.155 53.2209 167.057 53.2209C157.676 53.2209 149.674 59.1835 146.541 67.5257C144.098 66.0827 142.422 63.882 141.544 61.751C140.073 58.1801 139.979 52.8814 144.122 48.7133C144.376 48.4587 147.445 45.0757 147.445 45.0757C156 36.4759 156 22.4803 147.445 13.8804C138.891 5.28056 124.969 5.28359 116.414 13.8804C108.701 21.6376 107.968 33.7659 114.168 42.3839L129.468 27.003C130.828 25.6359 133.032 25.6359 134.392 27.003C135.115 27.7305 135.426 28.6945 135.381 29.6463C135.342 30.4829 135.031 31.3135 134.392 31.9531L96.8173 69.7264V22.0559C96.8203 9.89422 86.9782 0 74.8805 0C62.7829 0 52.9408 9.89422 52.9408 22.0559C52.9408 31.4893 58.872 39.5314 67.1702 42.681C65.7349 45.1363 63.5458 46.8217 61.426 47.7039C57.8739 49.1862 52.603 49.2801 48.4569 45.1121C48.2036 44.8575 44.8385 41.7716 44.8385 41.7716C40.6954 37.6065 35.1833 35.3118 29.3244 35.3118C23.4656 35.3118 17.9535 37.6065 13.8104 41.7716C9.66726 45.9366 7.38463 51.4748 7.38463 57.3677C7.38463 63.2606 9.66726 68.7988 13.8104 72.9638C18.0862 77.2653 23.7068 79.4145 29.3244 79.4145C33.8384 79.4145 38.3434 78.0019 42.1608 75.2252L26.8609 59.8443C25.5009 58.4772 25.5009 56.2582 26.8609 54.8941C27.5846 54.1666 28.5434 53.8544 29.4903 53.8999C30.3225 53.9393 31.1487 54.2515 31.785 54.8941L69.3594 92.6674H21.9398C9.84215 92.6674 0 102.562 0 114.723C0 126.885 9.84215 136.779 21.9398 136.779C31.3206 136.779 39.3234 130.817 42.4563 122.474C44.8988 123.917 46.5753 126.118 47.4528 128.249C48.9243 131.82 49.0178 137.119 44.8746 141.287C44.6214 141.541 41.5517 144.924 41.5517 144.924C32.9971 153.524 32.9971 167.52 41.5517 176.12C45.8275 180.421 51.4481 182.57 57.0658 182.57C62.6834 182.57 68.304 180.421 72.5798 176.12C80.2931 168.365 81.0258 156.234 74.8293 147.619L59.5293 163C58.8478 163.685 57.9583 164.025 57.0658 164.025C56.1732 164.025 55.2837 163.682 54.6022 163C53.8785 162.273 53.5679 161.309 53.6132 160.357C53.6524 159.517 53.963 158.69 54.6022 158.05L92.1767 120.277V167.944C92.1767 180.106 102.019 190 114.116 190C126.214 190 136.056 180.106 136.056 167.944C136.056 158.514 130.125 150.469 121.827 147.319C123.262 144.864 125.451 143.178 127.571 142.296C131.12 140.817 136.394 140.72 140.54 144.888C140.793 145.143 144.162 148.228 144.162 148.228C148.305 152.393 153.814 154.691 159.676 154.691C165.537 154.691 171.047 152.396 175.19 148.228C183.744 139.629 183.744 125.636 175.19 117.036C167.476 109.279 155.409 108.542 146.839 114.775L162.139 130.156C163.499 131.523 163.499 133.742 162.139 135.106C161.458 135.791 160.568 136.13 159.676 136.13C159.618 136.13 159.564 136.1 159.51 136.097C158.678 136.058 157.851 135.745 157.215 135.103L119.641 97.3296H167.057V97.3356ZM117.602 167.944C117.602 169.878 116.043 171.445 114.119 171.445C113.091 171.445 112.178 170.991 111.541 170.278C110.987 169.657 110.637 168.844 110.637 167.944V114.523L117.602 121.526V167.944ZM68.1141 118.224H21.9398C20.016 118.224 18.457 116.657 18.457 114.723C18.457 113.69 18.9093 112.771 19.618 112.132C20.2361 111.574 21.0442 111.222 21.9398 111.222H75.0796L68.1141 118.224ZM71.3978 22.0559C71.3978 20.1219 72.9567 18.5547 74.8805 18.5547C75.9088 18.5547 76.8224 19.0094 77.4587 19.7218C78.0135 20.3432 78.3633 21.1556 78.3633 22.0559V75.4768L71.3978 68.4745V22.0559ZM120.886 71.7756H167.057C168.981 71.7756 170.54 73.3428 170.54 75.2767C170.54 76.3104 170.088 77.2289 169.379 77.8685C168.761 78.4263 167.953 78.7779 167.057 78.7779H113.917L120.883 71.7756H120.886Z"/></symbol></svg>
+<main class="deck">
+
+<!-- L01 cover-mega -->
+<section class="slide L-cover-mega bg-midnight" data-canvas="1920x1080">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Proposal</span><span></span><span class="num">01</span></header>
+  <div class="body">
+    <div class="a-meta t-20"><div><div class="muted t-16 caps">Prepared for</div>Client name</div><div><div class="muted t-16 caps">Date</div>01.07.2026</div><div><div class="muted t-16 caps">Hotline</div>028 9999 9582</div><div><div class="muted t-16 caps">Web</div>ekko.vn</div></div>
+    <div class="a-media ph demo blue">photo</div>
+    <p class="a-note t-30 light">Make every day <span class="em">count.</span></p>
+    <h1 class="a-title mega" style="--mega:250px">Financial<br>Health <span class="em">Package</span></h1>
+  </div>
+  <span class="lbl">L01 cover-mega</span>
+</section>
+
+<!-- L02 cover-split -->
+<section class="slide L-cover-split bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Ekko</span><span>Studio / Team</span><span></span><span></span><span class="num">02</span></header>
+  <div class="body">
+    <h1 class="a-title d-160">Our <span class="em">team</span></h1>
+    <div class="a-media ph demo">photo</div>
+    <div class="a-cta"><i class="arw se"></i></div>
+    <p class="a-lead t-20 muted">Built in Hà Nội, trusted by 66+ employers. We help people get paid for the work they have already done.</p>
+  </div>
+  <span class="lbl">L02 cover-split</span>
+</section>
+
+<!-- L03 intro-statement -->
+<section class="slide L-intro-statement bg-paper">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Introduction</span><span>How we work</span><span></span><span class="num">03</span></header>
+  <div class="body">
+    <h3 class="a-aside d-48 light">How we <span class="em plain">work</span></h3>
+    <p class="a-title d-96">We help employers pay people <span class="em">when the work is done,</span> not weeks later.</p>
+    <div class="a-list t-18"><div><b class="semi">Liquidity</b><p class="muted">Earned wage access in 15 seconds.</p></div><div><b class="semi">Literacy</b><p class="muted">Workshops and gamified courses.</p></div><div><b class="semi">HR DX</b><p class="muted">Tools that digitise payroll work.</p></div><div><b class="semi">Zero risk</b><p class="muted">Ekko funds every advance.</p></div></div>
+  </div>
+  <span class="lbl">L03 intro-statement</span>
+</section>
+
+<!-- L04 contents-index -->
+<section class="slide L-contents-index bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Contents</span><span></span><span></span><span class="num">04</span></header>
+  <div class="body">
+    <ol class="a-list"><li><span class="idx">03</span>Introduction</li><li><span class="idx">09</span>Earned Wage Access</li><li><span class="idx">18</span>Financial Education</li><li class="off"><span class="idx">21</span>HR Digital Tools</li><li class="off"><span class="idx">23</span>Roll-out</li></ol>
+    <div class="a-aside kicker" style="color:var(--payday-blue-500)">Contents</div>
+    <p class="a-note t-18 muted">Page numbers on the left. Dim the sections you are not covering in this meeting.</p>
+  </div>
+  <span class="lbl">L04 contents-index</span>
+</section>
+
+<!-- L05 contents-split -->
+<section class="slide L-contents-split bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Contents</span><span></span><span></span><span class="num">05</span></header>
+  <div class="body">
+    <h2 class="a-title d-96">Table of <span class="em">contents</span></h2>
+    <div class="a-list">
+      <div><h4><span class="idx">01</span>Earned Wage Access</h4><ul><li>How it works</li><li>Employee app</li><li>Advance limits</li><li>Pricing</li></ul></div>
+      <div><h4><span class="idx">02</span>Financial Education</h4><ul><li>Online courses</li><li>On-site workshops</li></ul></div>
+      <div><h4><span class="idx">03</span>HR Digital Tools</h4><ul><li>Internal communication</li><li>E-learning</li><li>Meal ordering</li></ul></div>
+      <div><h4><span class="idx">04</span>Appendix</h4><ul><li>Roll-out plan</li><li>Security</li><li>Clientele</li></ul></div>
+    </div>
+    <p class="a-note t-18 muted">One deck, three pillars.</p>
+  </div>
+  <span class="lbl">L05 contents-split</span>
+</section>
+
+<!-- L06 section-number -->
+<section class="slide L-section-number bg-blue">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>01</span><span>Earned Wage Access</span><span></span><span class="num">06</span></header>
+  <svg data-kw="twin-curl" data-on="payday-blue" data-weight="line" style="left:420px;top:250px;width:760px"></svg>
+  <div class="body">
+    <div class="a-cta"><span class="pill">Section 1</span></div>
+    <div class="a-num">01</div>
+    <h2 class="a-title d-128">Earned wage <span class="em">access</span></h2>
+    <p class="a-lead t-24 light">Employees take part of the wages they have already earned, any day, in 15 seconds.</p>
+  </div>
+  <span class="lbl">L06 section-number</span>
+</section>
+
+<!-- L07 statement-fade -->
+<section class="slide L-statement-fade framed bg-midnight">
+  <div class="sheet">
+    <header class="head"><svg><use href="#ekko-symbol"/></svg><span>The solution</span><span></span><span></span><span></span><span class="num">©2026</span></header>
+    <div class="body">
+      <p class="a-title d-96 fade">Unlike payday loans, <span class="em">Ekko</span> is built for scale <span class="off">— safe, interest-free and live in two weeks.</span></p>
+      <div class="a-cta"><span class="pill sm">Key metrics</span></div>
+      <div class="a-stats dotline"><div class="kpi" style="--n:72px"><div class="n">66<span class="accent">+</span></div><div class="l">Employers</div></div><div class="kpi" style="--n:72px"><div class="n">125k</div><div class="l">Employees onboarded</div></div><div class="kpi" style="--n:72px"><div class="n">15s</div><div class="l">To disburse</div></div></div>
+    </div>
+    <footer class="foot"><span>Page (N°007)</span><span></span><span></span><span>ekko.vn</span></footer>
+  </div>
+  <span class="lbl">L07 statement-fade</span>
+</section>
+
+<!-- L08 hero-number -->
+<section class="slide L-hero-number bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Impact</span><span></span><span></span><span class="num">08</span></header>
+  <div class="body">
+    <h2 class="a-title d-60">Lower <span class="em">turnover</span></h2>
+    <div class="a-num">–15%</div>
+    <p class="a-lead t-24 muted">Employee turnover after one year with Ekko, across client studies.</p>
+    <div class="a-media ph demo">photo</div>
+  </div>
+  <span class="lbl">L08 hero-number</span>
+</section>
+
+<!-- L09 kpi-grid -->
+<section class="slide L-kpi-grid bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Appendix</span><span>Clientele</span><span></span><span class="num">09</span></header>
+  <div class="body">
+    <h2 class="a-title d-96">Ekko in <span class="em">numbers</span></h2>
+    <p class="a-aside t-20 muted" style="align-self:end">Last update 11.09.2025. Averages across all active clients.</p>
+    <div class="a-cells"><div class="kpi"><div class="n">66+</div><div class="l">Clients</div></div><div class="kpi"><div class="n">125k</div><div class="l">Employees onboarded</div></div><div class="kpi"><div class="n accent">60–80%</div><div class="l">Register in 3 months</div></div><div class="kpi"><div class="n">25%</div><div class="l">Use an advance monthly</div></div><div class="kpi"><div class="n">52%</div><div class="l">Within 6 months</div></div><div class="kpi"><div class="n">~$200</div><div class="l">Avg. disbursed / month</div></div></div>
+  </div>
+  <span class="lbl">L09 kpi-grid</span>
+</section>
+
+<!-- L10 columns-numbered -->
+<section class="slide L-columns-numbered bg-midnight" style="--cols:4">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Benefits</span><span>For your company</span><span></span><span class="num">10</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">Stronger teams start with <span class="em">financial stability</span></h2>
+    <div class="a-cells">
+      <div class="col"><div class="top"><i class="arw"></i><span class="idx">01.</span></div><h3 class="t-30">Lower turnover</h3><p class="t-20 muted">10–15% fewer leavers after one year.</p><div class="ph demo mid">image</div></div>
+      <div class="col"><div class="top"><i class="arw"></i><span class="idx">02.</span></div><h3 class="t-30">More applicants</h3><p class="t-20 muted">Daily pay stands out in job ads.</p><div class="ph demo mid">image</div></div>
+      <div class="col"><div class="top"><i class="arw"></i><span class="idx">03.</span></div><h3 class="t-30">Engagement</h3><p class="t-20 muted">Less money stress, more focus.</p><div class="ph demo mid">image</div></div>
+      <div class="col"><div class="top"><i class="arw"></i><span class="idx">04.</span></div><h3 class="t-30">Digital HR</h3><p class="t-20 muted">Training and comms tools included.</p><div class="ph demo mid">image</div></div>
+    </div>
+  </div>
+  <span class="lbl">L10 columns-numbered</span>
+</section>
+
+<!-- L11 editorial -->
+<section class="slide L-editorial bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Recognition</span><span>UNICEF</span><span></span><span class="num">11</span></header>
+  <div class="body">
+    <div class="a-aside kicker">Case study · 2025</div>
+    <h2 class="a-title d-72">UNICEF names Ekko an advanced <span class="em">wage protection</span> policy</h2>
+    <div class="a-media ph demo">publication image</div>
+    <div class="a-lead"><p class="t-24">Featured in the 2025 Family Friendly Workplace publication as a model for on-demand pay in Viet Nam.</p><p class="t-20 muted">The report highlights interest-free access and safe limits based on wages already earned.</p><div class="mark d-128 accent" style="text-align:right">U</div></div>
+  </div>
+  <span class="lbl">L11 editorial</span>
+</section>
+
+<!-- L12 image-band -->
+<section class="slide L-image-band bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Trust</span><span>Security</span><span></span><span class="num">12</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">Security &amp; <span class="em">data protection</span></h2>
+    <p class="a-aside t-20 muted" style="align-self:end">Audited, certified and compliant with Vietnamese law.</p>
+    <div class="a-media ph sq demo">full-width photo band</div>
+    <div class="a-cells t-20"><div class="rule-l"><b class="semi t-24">Penetration testing</b><p class="muted">Regular tests with CyRadar.</p></div><div class="rule-l"><b class="semi t-24">ISO 27001</b><p class="muted">Information security standard.</p></div><div class="rule-l"><b class="semi t-24">Decree 356</b><p class="muted">Personal data protection.</p></div></div>
+  </div>
+  <span class="lbl">L12 image-band</span>
+</section>
+
+<!-- L13 split-media -->
+<section class="slide L-split-media bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Benefits</span><span>Back office</span><span></span><span class="num">13</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">Less paperwork for <span class="em">HR and payroll</span></h2>
+    <ol class="a-list ruled t-24"><li><span class="idx">01</span><span><b class="semi">No reimbursement forms.</b> Advances are managed digitally.</span></li><li><span class="idx">02</span><span><b class="semi">Automated approvals</b> with real-time tracking.</span></li><li><span class="idx">03</span><span><b class="semi">Better data.</b> Correct attendance, precise payroll.</span></li></ol>
+    <div class="a-lead"><span class="pill">Talk to us <i class="arw"></i></span></div>
+    <div class="a-media ph demo">photo, dashboard or phones</div>
+  </div>
+  <span class="lbl">L13 split-media</span>
+</section>
+
+<!-- L14 gallery-row -->
+<section class="slide L-gallery-row bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Education</span><span>Workshops</span><span></span><span class="num">14</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">Workshops that <span class="em">engage</span></h2>
+    <p class="a-lead t-24 muted" style="align-self:end">90-minute sessions on budgeting and saving, held on the factory floor.</p>
+    <div class="a-cells"><figure><div class="ph demo">photo</div><figcaption class="cap"><span>Biti's</span><span>2025</span></figcaption></figure><figure><div class="ph demo">photo</div><figcaption class="cap"><span>Workshop</span><span>HCMC</span></figcaption></figure><figure><div class="ph demo">photo</div><figcaption class="cap"><span>Onboarding</span><span>Bình Dương</span></figcaption></figure><figure><div class="ph demo">photo</div><figcaption class="cap"><span>Go-live</span><span>Hà Nội</span></figcaption></figure></div>
+  </div>
+  <span class="lbl">L14 gallery-row</span>
+</section>
+
+<!-- L15 device-row -->
+<section class="slide L-device-row bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Employee app</span><span></span><span></span><span class="num">15</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">Salary advance in <span class="em">15 seconds</span></h2>
+    <p class="a-aside t-20 muted" style="align-self:end">Five taps from request to money in the account.</p>
+    <div class="a-media"><div class="phone" style="--pw:250px"><div class="scr demo"></div></div><div class="phone" style="--pw:250px"><div class="scr demo"></div></div><div class="phone" style="--pw:250px"><div class="scr demo"></div></div><div class="phone" style="--pw:250px"><div class="scr demo"></div></div><div class="phone" style="--pw:250px"><div class="scr demo"></div></div></div>
+    <div class="a-cells dotline t-20"><div><b class="semi">01</b> Start</div><div><b class="semi">02</b> Amount</div><div><b class="semi">03</b> Confirm</div><div><b class="semi">04</b> Passcode</div><div><b class="semi">05</b> Done</div></div>
+  </div>
+  <span class="lbl">L15 device-row</span>
+</section>
+
+<!-- L16 index-cells -->
+<section class="slide L-index-cells bg-paper">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Recognition</span><span></span><span></span><span class="num">16</span></header>
+  <div class="body">
+    <h2 class="a-title mega" style="--mega:220px">Recognised</h2>
+    <div class="a-cells"><div><div class="hd">Media <i class="arw e"></i></div><p class="t-18 muted">VTV1, VTV4, ANTV, Dân Trí</p></div><div><div class="hd">Clients <i class="arw e"></i></div><p class="t-18 muted">66+ employers</p></div><div><div class="hd">Awards <i class="arw e"></i></div><p class="t-18 muted">Japan, Nordic, Luxembourg, Korea, US</p></div><div><div class="hd">Investors <i class="arw e"></i></div><p class="t-18 muted">Botnar, IIX, Sagana, Impact Square</p></div></div>
+    <div class="a-list"><div><h3 class="t-30">Latest coverage</h3><p class="t-20 muted" style="margin-top:8px">“An innovative technology product to support workers in vulnerable times.”</p></div><div><h3 class="t-30">Recently added</h3><p class="t-20 muted" style="margin-top:8px">UNICEF Family Friendly Workplace 2025.</p></div></div>
+  </div>
+  <span class="lbl">L16 index-cells</span>
+</section>
+
+<!-- L17 bento -->
+<section class="slide L-bento bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Education</span><span></span><span></span><span class="num">17</span></header>
+  <div class="body">
+    <div class="card jade w2"><div class="kicker">Case study</div><h2 class="d-60" style="margin-top:16px">Workshops with <span class="em">Biti's</span></h2></div>
+    <div class="ph demo">photo</div>
+    <div class="card lime"><div class="d-96">90'</div><p class="t-20">per session</p></div>
+    <div class="ph demo">photo</div>
+    <div class="card blue w2"><p class="t-30">Theory, tools and games, tuned to the money worries of factory workers aged 30–60.</p></div>
+    <div class="ph demo">photo</div>
+  </div>
+  <span class="lbl">L17 bento</span>
+</section>
+
+<!-- L18 steps-cards (zigzag) -->
+<section class="slide L-steps-cards zigzag bg-paper">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>01 EWA</span><span>How it works</span><span></span><span class="num">18</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">How earned wage access <span class="em">works</span></h2>
+    <div class="a-cells">
+      <div class="card white step"><span class="idx">01/ Request</span><p class="t-20 muted">The employee asks for an advance in the app.</p></div>
+      <div class="card white step"><span class="idx">02/ Disburse</span><p class="t-20 muted">Ekko sends the money in 15 seconds.</p></div>
+      <div class="card white step"><span class="idx">03/ Reconcile</span><p class="t-20 muted">HR deducts it on payday.</p></div>
+      <div class="card white step"><span class="idx">04/ Reimburse</span><p class="t-20 muted">The employer repays Ekko 3–5 days later.</p></div>
+    </div>
+  </div>
+  <span class="lbl">L18 steps-cards · zigzag</span>
+</section>
+
+<!-- L19 timeline -->
+<section class="slide L-timeline bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Implementation</span><span></span><span></span><span class="num">19</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">A smooth <span class="em">roll-out</span></h2>
+    <div class="a-cells dotline"><div><b class="t-30">Quick setup</b><div class="accent t-20 med">1–2 days</div></div><div><b class="t-30">Integration</b><div class="accent t-20 med">7–14 days</div></div><div><b class="t-30">Go live</b><div class="accent t-20 med">Every month</div></div></div>
+    <div class="a-list"><div class="ph demo">photo</div><div class="ph demo">photo</div><div class="ph demo">photo</div></div>
+  </div>
+  <span class="lbl">L19 timeline</span>
+</section>
+
+<!-- L20 table-ruled -->
+<section class="slide L-table-ruled bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Platform</span><span></span><span></span><span class="num">20</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">One platform, <span class="em">every team</span></h2>
+    <div class="a-list" style="align-self:end"><table class="t-24"><tr><th></th><th>Blue collar</th><th>White collar</th></tr><tr><td class="semi">Advance allocation</td><td>Actual days worked</td><td>Salary structure</td></tr><tr><td class="semi">Advance cap</td><td><b class="accent semi">70%</b> of salary, max 8.000.000đ</td><td><b class="accent semi">100%</b> of salary</td></tr><tr><td class="semi">Access</td><td>24/7</td><td>24/7</td></tr></table></div>
+  </div>
+  <span class="lbl">L20 table-ruled</span>
+</section>
+
+<!-- L21 quote-photo -->
+<section class="slide L-quote-photo bg-blue">
+  <header class="head" style="left:1016px"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span class="num">21</span></header>
+  <div class="body">
+    <div class="a-media ph demo jade">photo</div>
+    <p class="a-title d-96 light">Together, we can make <span class="em">every day</span> count.</p>
+    <p class="a-lead t-20 muted">Ekko · 21 Tràng Tiền, Hà Nội</p>
+  </div>
+  <span class="lbl">L21 quote-photo</span>
+</section>
+
+<!-- L22 people-row -->
+<section class="slide L-people-row bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>Team</span><span></span><span></span><span class="num">22</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">Your <span class="em">Ekko</span> team</h2>
+    <div class="a-cells"><div><div class="ph demo">portrait</div><span class="pill sm">Account lead</span><p class="t-24 semi" style="margin-top:10px">Name</p></div><div><div class="ph demo">portrait</div><span class="pill sm">Onboarding</span><p class="t-24 semi" style="margin-top:10px">Name</p></div><div><div class="ph demo">portrait</div><span class="pill sm">Payroll</span><p class="t-24 semi" style="margin-top:10px">Name</p></div><div><div class="ph demo">portrait</div><span class="pill sm">Support</span><p class="t-24 semi" style="margin-top:10px">Name</p></div></div>
+  </div>
+  <span class="lbl">L22 people-row</span>
+</section>
+
+<!-- L23 closing-framed -->
+<section class="slide L-closing-framed bg-midnight">
+  <div class="ph bleed demo mid">full-bleed photo</div>
+  <div class="body">
+    <img class="a-aside" src="../logos/ekko-primary-payday-blue.svg" alt="ekko" style="width:180px">
+    <div class="a-meta t-18 muted">ekko.vn · 028 9999 9582</div>
+    <h2 class="a-title mega" style="--mega:200px;align-self:center">Let's <span class="em">talk</span></h2>
+    <div class="a-lead t-24"><b class="semi">Nguyễn Sơn Trà (Richard)</b><br><span class="muted">CBDO · tranguyen@ekko.vn</span></div>
+    <div class="a-cta"><span class="pill blue">Book a demo <i class="arw"></i></span></div>
+  </div>
+  <span class="lbl">L23 closing-framed</span>
+</section>
+
+</main>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1);
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); slides.forEach(el => el.style.transform = `scale(${s})`); };
+  const show = n => { i = (n + slides.length) % slides.length; slides.forEach((el, k) => el.classList.toggle('active', k === i)); history.replaceState(null, '', '#' + (i + 1)); };
+  addEventListener('resize', fit);
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key.toLowerCase() === 'g') document.body.classList.toggle('grid'); if (e.key.toLowerCase() === 'p') print(); });
+  if (location.search.includes('grid')) document.body.classList.add('grid');
+  fit(); show(i);
+</script>
+</body>
+</html>

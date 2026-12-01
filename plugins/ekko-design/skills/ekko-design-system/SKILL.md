@@ -16,6 +16,7 @@ whether it is an app screen or a pitch deck, uses the same tokens. If a value is
 |---|---|
 | App / web UI, dashboard, component, HTML/React/Tailwind/Flutter code | `color-usage.md`, `typography.md`, `layout-and-effects.md`, `components.md` |
 | Slides, pitch deck, presentation, one-pager, poster, social post | `brand-and-slides.md`, `color-usage.md`, `typography.md` |
+| A deck with real content (more than a cover): choose a layout per slide | `slide-layouts.md` (23 editorial layouts + CSS + live template) |
 | Anything with a K-Wave (choosing a shape, its colour on a background, its thickness) | `k-wave.md` |
 | Anything that needs an icon | `icons.md` |
 | You need an exact value that isn't in the cheat sheet below | `tokens.md` (generated, has every token) |
@@ -138,6 +139,7 @@ references/
   components.md               every component: variants, sizes, states, specs
   icons.md                    icon set (4,500+), styles, finding & using icons
   brand-and-slides.md         logo, K-Wave, voice & tone, slide master & deck recipes
+  slide-layouts.md            23 editorial slide layouts: grid, devices, when to use, content limits
   k-wave.md                   K-Wave line library: 15 shapes, colour per background, thickness, placing, code
   tokens.md                   GENERATED: every token value
   component-inventory.md      GENERATED: every Figma component set, its variants and key
@@ -155,6 +157,8 @@ assets/
   k-wave/lines/               line library: k-wave-lines.json (source), 15 SVGs, sprite, kwave.js, preview.html
   templates/ui-starter.html   product UI starter using the tokens
   templates/slide-template.html  1920×1080 deck master
+  templates/slide-layouts.css    layout system (master + 12-col grid + devices + 23 layouts)
+  templates/slide-layouts.html   every layout filled with Ekko copy (← →, G = overview grid)
 scripts/
   export-figma.js             re-export tokens from Figma
   build_tokens.py             regenerate CSS/Tailwind/tokens.md from tokens.json

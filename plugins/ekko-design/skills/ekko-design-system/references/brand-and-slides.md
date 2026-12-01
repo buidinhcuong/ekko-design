@@ -180,6 +180,11 @@ Keep a deck mostly White with 1 in 4 or 5 slides on a dark/brand background for 
 
 ### Slide archetypes
 
+These are the 8 basic archetypes from the Brand Guideline. For real decks, use the **editorial layout system**
+(`slide-layouts.md`, 23 layouts on a 12-column grid with `assets/templates/slide-layouts.css`). It covers all of them
+and adds contents, statement-with-metrics, editorial, image band, bento, steps, timeline, table, people and
+framed-closing layouts.
+
 1. **Cover**: Black or Midnight. Header row in white. Title 128 bottom-left ("Brand / Guideline *for* Ekko"
    style, with a Newsreader italic connector word). Colophon block bottom-right (4 lines, uppercase 20).
 2. **Section divider**: big number "01" + section name, Payday Blue or Midnight background, K-Wave line.

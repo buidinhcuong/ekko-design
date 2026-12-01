@@ -20,6 +20,12 @@ Sources: the Brand Guideline pages and the "[Ekko UI] - User Interface" Figma fi
 - `ekko-design-system` updates from the Brand Guideline: Vietnamese positioning line, hashtag pills, line text, glass
   icons, one K-Wave running across a story/carousel series; the app is designed at 402×874; money format is
   `12.000.000đ` only, and the button example now says "Ứng lương".
+- **Slide layout system** in `ekko-design-system` (`references/slide-layouts.md`, `assets/templates/slide-layouts.css`,
+  `slide-layouts.html`): 23 editorial layouts on a 12-column grid (cover-mega, intro-statement, contents, section-number,
+  statement-fade, hero-number, kpi-grid, columns-numbered, editorial, image-band, split-media, gallery-row, device-row,
+  index-cells, bento, steps-cards, timeline, table-ruled, quote-photo, people-row, closing-framed…), plus shared devices
+  (hairlines, arrows, pills, dotted rules, crop marks, fading statements, framed sheets). Distilled from a 101-pin
+  moodboard of editorial decks and rebuilt with Ekko tokens; includes content limits per layout and do/don't rules.
 - **K-Wave line library** in `ekko-design-system` (`assets/k-wave/lines/`, `references/k-wave.md`): 15 hand-drawn
   shapes from the "[Ekko] - Graphic Design" Figma file as centre-line paths. Colour follows the background (default,
   allowed and never pairings from DS primitives), thickness is set in px at the final size (hairline / line / bold /
