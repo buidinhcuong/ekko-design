@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.2.0 (2026-12-01)
+
+Four new skills, all built on `ekko-design-system` (they reference its tokens, fonts and logos instead of copying them).
+Sources: the Brand Guideline pages and the "[Ekko UI] - User Interface" Figma file (app screens, App Store page).
+
+- **`ekko-social-post`**: platform sizes and safe zones (Facebook, Instagram, LinkedIn, TikTok, Zalo OA, YouTube),
+  layout rules, 10 post recipes, copywriting and hashtags. Templates: square, 3-slide carousel with one K-Wave running
+  across all slides, story, LinkedIn, line text. `scripts/render.py` renders HTML to PNG/PDF at exact size with headless Chrome.
+- **`ekko-app-mockup`**: Ekko's own generic phone frames (Midnight, Black, Silver, Payday Blue; punch-hole or pill camera),
+  sample app screens at the app's real 402×874 size built from tokens, a drag-and-drop mockup composer that exports PNG,
+  and templates for a product slide, a social post and App Store screenshots (a brand-v2 redo of the current v1 store set).
+- **`ekko-motion`**: a proposed motion scale (durations, easings as CSS + GSAP; Figma has no motion tokens), UI
+  micro-interactions, video scenes (intro, "Bước 1/4" tutorial, KPI, outro), Reels/TikTok safe zones, audio and voice-script
+  rules, tool routes (CSS/WAAPI, GSAP, Lottie, Rive, Remotion, ffmpeg) and a GSAP 1920×1080 brand-sequence demo.
+- **`ekko-ux-writing`**: Vietnamese/English glossary taken from the real app, the "not a loan" rule, copy patterns per
+  component, notifications/SMS/OTP, formatting (`1.000.000đ`, `31/01/2026`, hotline `028 9999 9582`), an audit of
+  inconsistencies in the current app copy, a copy-deck template and `scripts/lint_copy.py`.
+- `ekko-design-system` updates from the Brand Guideline: Vietnamese positioning line, hashtag pills, line text, glass
+  icons, one K-Wave running across a story/carousel series; the app is designed at 402×874; money format is
+  `12.000.000đ` only, and the button example now says "Ứng lương".
+
 ## 1.1.0 (2026-11-23)
 
 - Italic emphasis now uses **Newsreader 60pt** (the 60pt optical-size cut) instead of default Newsreader.

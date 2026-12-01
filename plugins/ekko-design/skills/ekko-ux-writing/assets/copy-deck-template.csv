@@ -1,0 +1,37 @@
+key,screen,component,vi,en,max_length,notes
+home.limit.label,home,label,Hạn mức khả dụng,Available limit,30,Above the big amount. Variant: Hạn mức khả dụng trong {days} ngày
+home.limit.amount,home,amount,{amount},{amount},,"Format vi 1.000.000đ / en 1,000,000 VND. Screen reader: {amount_words}"
+home.cta.advance,home,button-lg,Ứng lương,Get paid early,24,Primary. One per screen. EN proposed
+home.limit.details,home,link,Xem chi tiết hạn mức,See limit details,30,
+advance.title,ung-luong-amount,screen-title,Yêu cầu ứng lương,Advance request,28,
+advance.amount.label,ung-luong-amount,input-label,Số tiền,Amount,30,Input addon suffix: đ
+advance.amount.helper,ung-luong-amount,helper,Tối thiểu {min_amount},Minimum {min_amount},100,
+advance.amount.error.min,ung-luong-amount,error,Số tiền tối thiểu là {min_amount}.,The minimum is {min_amount}.,100,
+advance.amount.error.max,ung-luong-amount,error,Bạn có thể ứng tối đa {available} lúc này.,You can access up to {available} right now.,100,
+advance.fee.label,ung-luong-amount,row-label,Phí giao dịch,Transaction fee,30,Value: {fee} or Miễn phí / Free. Never hide the row
+advance.fee.free,ung-luong-amount,row-value,Miễn phí,Free,16,
+advance.net.label,ung-luong-amount,row-label,Tổng thực nhận,You receive,30,Largest number on the screen
+advance.cta.continue,ung-luong-amount,button-md,Tiếp tục,Continue,20,
+confirm.title,ung-luong-confirm,screen-title,Xác nhận yêu cầu ứng lương,Confirm your advance,28,
+confirm.deduction,ung-luong-confirm,note,Lương kỳ {period} sẽ tự động trừ {amount} (số tiền bạn ứng).,We'll deduct {amount} from your pay for {period}.,140,"{amount} = requested amount, not net. Confirm with product"
+confirm.cta,ung-luong-confirm,button-lg,Xác nhận,Confirm,24,
+passcode.title,ung-luong-passcode,screen-title,Nhập mật khẩu để xác nhận,Enter your passcode,28,
+passcode.biometric,ung-luong-passcode,link,Dùng Face ID,Use Face ID,30,
+success.title,ung-luong-success,title,Ứng lương thành công!,You've been paid early!,40,The only screen where ! is allowed
+success.body,ung-luong-success,body,{net} đang được chuyển về tài khoản {bank} ••{last4}.,{net} is on its way to your {bank} account ••{last4}.,160,
+success.cta.home,ung-luong-success,button-lg,Về trang chủ,Back to home,24,
+failed.title,ung-luong-failed,title,Chưa ứng lương được,We couldn't process your advance,40,No ! on bad news
+failed.body,ung-luong-failed,body,Tiền chưa bị trừ. Bạn thử lại sau ít phút hoặc gọi tổng đài 028 9999 9582.,No money has been taken. Try again in a few minutes or call 028 9999 9582.,160,
+push.success.title,notification,push,Ứng lương thành công,Advance sent,40,
+push.success.body,notification,push,{net} đang về tài khoản ngân hàng của bạn. Chạm để xem chi tiết.,{net} is on its way to your bank account. Tap for details.,110,No account number. No available balance
+sms.otp,otp,sms,Mã OTP Ekko: {otp}. Không chia sẻ mã này cho bất kỳ ai.,Your Ekko code: {otp}. Don't share it with anyone.,70,Unicode SMS = 70 characters per segment. Confirm provider mode
+otp.helper,otp,helper,"Ekko đã gửi mã OTP gồm 6 chữ số đến số {phone_masked}. Không chia sẻ mã này cho bất kỳ ai, kể cả nhân viên Ekko.","We sent a 6-digit code to {phone_masked}. Never share it with anyone, including Ekko staff.",160,
+otp.resend.countdown,otp,link,Gửi lại mã sau {seconds} giây,Resend code in {seconds}s,30,
+otp.resend,otp,link,Gửi lại mã OTP,Resend code,30,
+history.empty.title,lich-su,empty-title,Chưa có giao dịch nào,No transactions yet,40,
+history.empty.body,lich-su,empty-body,"Khi bạn ứng lương hoặc thanh toán, lịch sử sẽ hiện ở đây.",Your advances and payments will show up here.,100,
+hr.requests.title,hr-portal,page-title,Yêu cầu ứng lương,Advance requests,40,B2B
+hr.requests.bulk,hr-portal,toolbar,Đã chọn {n} yêu cầu,{n} requests selected,30,B2B
+hr.requests.approve,hr-portal,button-sm,Duyệt,Approve,14,B2B
+hr.requests.decline,hr-portal,button-sm,Từ chối,Decline,14,B2B
+hr.status.pending,hr-portal,badge,Chờ duyệt,Pending,16,B2B. Yellow badge + text

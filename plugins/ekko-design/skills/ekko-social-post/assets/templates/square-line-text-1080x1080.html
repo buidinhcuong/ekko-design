@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="artboard" content="1080x1080">
+<title>Ekko Social Line Text</title>
+<!--
+  Ekko social post · 1080×1080 · brand moment with LINE TEXT (Brand Guideline v2, "Elements · Line text").
+  A short brand phrase set along the K-Wave path with SVG <textPath>, Payday Blue Bricolage on White.
+  The text IS the wave here, so there is no separate K-Wave stroke (one wave per layout).
+  Line text is for marketing/social only, never for information people must read to act (dates, prices, CTAs).
+
+  The path is one gentle S taken from the K-Wave's rhythm. Keep line-text paths open and smooth: no
+  self-crossing loops (letters collide where the line crosses itself) and no bends tighter than about 2×
+  the font size (letters on the inside of a tight bend pile up). Enter and exit off the canvas edges.
+  startOffset moves the phrase along the path; check the end of the phrase isn't cut off by the edge.
+
+  Paths point at the sibling ekko-design-system skill so this renders inside the repo.
+  When you ship: copy ekko-tokens.css (into tokens/), the fonts/ folder next to tokens/, and the
+  SVGs you use next to this file, then fix the href/src paths.
+
+  Export:  python3 ../../scripts/render.py square-line-text-1080x1080.html line-text.png
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<style>
+  :root { --w: 1080px; --h: 1080px; --m: 64px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-300); font-family: var(--font-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { display: flex; gap: 40px; flex: none; transform-origin: center center; }
+  .artboard { position: relative; width: var(--w); height: var(--h); overflow: hidden; flex: none; }
+  html.render body { display: block; background: transparent; }
+  html.render .stage { display: block; transform: none !important; }
+  html.render .artboard:not(.on) { display: none; }
+  @media print {
+    @page { size: 1080px 1080px; margin: 0; }
+    html, body { height: auto; overflow: visible; background: none; display: block; }
+    .stage { display: block; transform: none !important; }
+    .artboard { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  .guide { position: absolute; inset: var(--m); outline: 2px dashed var(--payday-blue-300); pointer-events: none; z-index: 99; display: none; }
+  html.guides .guide { display: block; }
+
+  .em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--accent); }
+
+  .bg-white { background: var(--base-white); color: var(--base-black); --accent: var(--payday-blue-500); }
+  .symbol { position: absolute; left: var(--m); top: var(--m); width: 72px; height: 72px; }
+  .headline { position: absolute; left: var(--m); right: var(--m); top: 168px; font-size: 96px; line-height: 112px; font-weight: 500; }
+  .line-text { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .line-text text { font-family: var(--font-primary); font-size: 44px; font-weight: 500; fill: var(--payday-blue-500); }
+  .foot { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
+  .foot p { max-width: 620px; font-size: 30px; line-height: 38px; font-weight: 300; color: var(--grey-600); }
+  .foot .wordmark { width: 200px; flex: none; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="artboard bg-white" data-artboard>
+    <img class="symbol" src="../../../ekko-design-system/assets/logos/ekko-symbol-payday-blue.svg" alt="Ekko">
+    <h1 class="headline">Có Ekko <span class="em">là Ok!</span></h1>
+
+    <svg class="line-text" viewBox="0 0 1080 1080" aria-label="Lương đã làm, nhận ngay khi cần. Không phải chờ ngày lĩnh lương.">
+      <path id="wave-path" fill="none" d="M -40 720 C 180 380, 470 380, 600 610 S 880 880, 1140 470"/>
+      <text><textPath href="#wave-path" startOffset="110">Lương đã làm, nhận ngay khi cần · Không phải chờ ngày lĩnh lương</textPath></text>
+    </svg>
+
+    <footer class="foot">
+      <p>Ekko – Công nghệ an sinh tài chính toàn diện, dẫn lối tới tương lai thịnh vượng.</p>
+      <img class="wordmark" src="../../../ekko-design-system/assets/logos/ekko-primary-payday-blue.svg" alt="ekko">
+    </footer>
+    <div class="guide"></div>
+  </section>
+</main>
+
+<script>
+  // ?render=1&slide=N (used by scripts/render.py): one artboard at 1:1. Otherwise scale to fit the window.
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var boards = [].slice.call(document.querySelectorAll('[data-artboard]'));
+    if (q.has('guides')) root.classList.add('guides');
+    if (q.has('print')) return;
+    if (q.has('render')) {
+      var n = Math.min(boards.length, Math.max(1, parseInt(q.get('slide') || '1', 10)));
+      root.classList.add('render');
+      boards.forEach(function (b, i) { b.classList.toggle('on', i === n - 1); });
+      return;
+    }
+    var stage = document.querySelector('.stage');
+    function fit() {
+      var s = Math.min((innerWidth - 48) / stage.offsetWidth, (innerHeight - 48) / stage.offsetHeight, 1);
+      stage.style.transform = 'scale(' + s + ')';
+    }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>

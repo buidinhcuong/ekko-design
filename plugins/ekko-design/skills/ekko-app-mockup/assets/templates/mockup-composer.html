@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekko Mockup Composer</title>
+<!--
+  Ekko mockup composer: drop / pick / paste app screenshots, put them in the generic Ekko phone frame,
+  pick a layout, canvas size, background and headline, then export a PNG (1× or 2×) in the browser.
+  Works offline (file:// is fine) except Google Fonts: Bricolage Grotesque needs a connection the first time.
+
+  Depends on: ../frames/frames.js (frame SVGs + geometry, inline so canvas export is never "tainted")
+              ekko-tokens.css (UI + every canvas color is read from the DS CSS variables)
+  Shipping: copy ekko-tokens.css + fonts/ (side by side) and frames.js next to this file and fix the 2 paths.
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<script src="../frames/frames.js"></script>
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg-secondary); color: var(--text-primary); font-family: var(--font-primary); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: var(--spacing-24) var(--spacing-16) var(--spacing-64); display: flex; flex-direction: column; gap: var(--spacing-20); }
+.top { display: flex; align-items: center; gap: var(--spacing-12); }
+.top .logo { height: 28px; width: auto; display: block; color: var(--text-highlight); }
+.top .sep { width: 1px; height: 24px; background: var(--border-primary); }
+.top .tool { font-weight: 500; color: var(--text-secondary); }
+h1 { margin: 0; font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); font-weight: 600; letter-spacing: -0.01em; }
+h1 em { font-family: var(--font-secondary); font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--text-highlight); }
+.lead { margin: var(--spacing-6) 0 0; color: var(--text-secondary); max-width: 70ch; }
+kbd { font: inherit; font-size: var(--font-size-text-xs); padding: 1px 6px; border-radius: var(--radius-6); border: 1px solid var(--border-primary); background: var(--bg-primary); }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--spacing-20); align-items: start; }
+@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 981px) { .stage-wrap { position: sticky; top: var(--spacing-16); } }
+.panel { background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-24); padding: var(--spacing-20); }
+.stage-wrap { display: flex; flex-direction: column; gap: var(--spacing-12); }
+.stage { border-radius: var(--radius-16); padding: var(--spacing-16); min-height: 360px; display: grid; place-items: center;
+  background: conic-gradient(var(--bg-grey-200) 25%, var(--bg-secondary) 0 50%, var(--bg-grey-200) 0 75%, var(--bg-secondary) 0) 0 0 / 16px 16px; }
+.stage canvas { display: block; max-width: 100%; max-height: 72vh; width: auto; height: auto; box-shadow: var(--shadow-sm); }
+.stage-meta { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-12); flex-wrap: wrap; }
+.dim { color: var(--text-tertiary); font-size: var(--font-size-text-sm); font-variant-numeric: tabular-nums; }
+
+.opts { display: flex; flex-direction: column; gap: var(--spacing-20); }
+.opt { display: flex; flex-direction: column; gap: var(--spacing-8); }
+.lbl { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: 500; }
+.hint { font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); color: var(--text-tertiary); }
+.hint.warn { color: var(--text-warning); }
+
+.drop { border: 1.5px dashed var(--border-primary); border-radius: var(--radius-16); background: var(--bg-grey-50); padding: var(--spacing-16);
+  display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); text-align: center; cursor: pointer; }
+.drop:hover { border-color: var(--border-tertiary); }
+.drop:focus-visible { outline: none; box-shadow: var(--focus-ring-brand); }
+.drop.is-over { border-color: var(--border-brand); background: var(--bg-brand-50); }
+.drop strong { font-size: var(--font-size-text-sm); font-weight: 600; }
+.drop span { font-size: var(--font-size-text-xs); color: var(--text-secondary); }
+.shots { display: flex; flex-direction: column; gap: var(--spacing-8); }
+.shot { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: var(--spacing-8); align-items: center; padding: var(--spacing-8); border: 1px solid var(--border-secondary); border-radius: var(--radius-14); }
+.shot img { width: 40px; height: 56px; object-fit: cover; object-position: top; border-radius: var(--radius-6); background: var(--bg-secondary); }
+.shot .nm { font-size: var(--font-size-text-sm); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shot .sub { display: flex; gap: var(--spacing-6); align-items: center; flex-wrap: wrap; margin-top: var(--spacing-2); }
+
+.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--border-primary); border-radius: var(--radius-14); overflow: hidden; background: var(--bg-primary); }
+.seg button { flex: 1 1 auto; min-width: 0; height: 36px; padding: var(--spacing-6) var(--spacing-10); border: 0; border-left: 1px solid var(--border-primary);
+  background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--font-size-text-sm); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-6); white-space: nowrap; }
+.seg button:first-child { border-left: 0; }
+.seg button:hover { background: var(--bg-secondary); }
+.seg button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--bg-brand-500); }
+.seg button[aria-pressed="true"] { background: var(--bg-brand-50); color: var(--text-brand-500); font-weight: 600; }
+.seg.sm button { height: 28px; padding: 2px var(--spacing-8); font-size: var(--font-size-text-xs); }
+.grid-seg { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-6); }
+.grid-seg button { height: 36px; border: 1px solid var(--border-primary); border-radius: var(--radius-12); background: var(--bg-primary); color: var(--text-secondary);
+  font: inherit; font-size: var(--font-size-text-sm); cursor: pointer; display: flex; align-items: center; gap: var(--spacing-6); padding: 0 var(--spacing-10); }
+.grid-seg button:hover { background: var(--bg-secondary); }
+.grid-seg button:focus-visible { outline: none; box-shadow: var(--focus-ring-brand); }
+.grid-seg button[aria-pressed="true"] { border-color: var(--bg-brand-500); box-shadow: inset 0 0 0 1px var(--bg-brand-500); background: var(--bg-brand-50); color: var(--text-brand-500); font-weight: 600; }
+.sw { width: 14px; height: 14px; border-radius: var(--radius-full); border: 1px solid var(--border-primary); flex: none; }
+.sw.none { background: conic-gradient(var(--bg-grey-200) 25%, var(--bg-primary) 0 50%, var(--bg-grey-200) 0 75%, var(--bg-primary) 0) 0 0 / 8px 8px; }
+
+input[type="text"], textarea { width: 100%; font: inherit; font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--text-primary);
+  background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-16); padding: var(--spacing-10) var(--spacing-14); resize: vertical; }
+input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-shadow: var(--focus-ring-brand); }
+.check { display: flex; align-items: center; gap: var(--spacing-8); font-size: var(--font-size-text-sm); cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--bg-brand-500); margin: 0; }
+.checks { display: flex; flex-wrap: wrap; gap: var(--spacing-8) var(--spacing-20); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-8); height: 40px; padding: var(--spacing-8) var(--spacing-16);
+  border-radius: var(--radius-14); font: inherit; font-size: var(--font-size-text-sm); border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring-brand); }
+.btn-brand { background: var(--bg-brand-500); color: var(--text-white); }
+.btn-brand:hover { background: var(--bg-brand-600); }
+.btn-secondary { background: var(--bg-primary); color: var(--text-primary); border-color: var(--border-primary); }
+.btn-secondary:hover { background: var(--bg-secondary); }
+.btn-clear { background: transparent; color: var(--text-secondary); height: 32px; padding: var(--spacing-4) var(--spacing-8); border-radius: var(--radius-12); }
+.btn-clear:hover { background: var(--bg-tertiary); }
+.actions { display: flex; gap: var(--spacing-8); flex-wrap: wrap; }
+.toast { position: fixed; left: 50%; bottom: var(--spacing-24); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  display: flex; gap: var(--spacing-12); align-items: center; padding: var(--spacing-12) var(--spacing-16); border-radius: var(--radius-24); background: var(--bg-primary);
+  border: 1px solid var(--border-secondary); box-shadow: var(--shadow-lg); font-size: var(--font-size-text-sm); max-width: calc(100% - 32px); z-index: 10; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast i { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--bg-success-500); flex: none; }
+.toast.err i { background: var(--bg-error-500); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 347 149" aria-label="Ekko" role="img"><use href="#ekko-logo"/></svg>
+    <span class="sep" aria-hidden="true"></span><span class="tool">Mockup Composer</span>
+  </header>
+  <section>
+    <h1>Đặt màn hình app vào <em>khung điện thoại</em></h1>
+    <p class="lead">Thả ảnh chụp màn hình vào (tối đa 3 ảnh), hoặc dán <kbd>⌘ V</kbd> / <kbd>Ctrl V</kbd>. Chọn bố cục, khổ ảnh, nền và tiêu đề rồi tải PNG. Nhớ thay tên, số điện thoại, số tài khoản và số tiền thật bằng dữ liệu mẫu trước khi xuất.</p>
+  </section>
+
+  <div class="main">
+    <div class="stage-wrap">
+      <div class="panel">
+        <div class="stage"><canvas id="out" role="img" aria-label="Xem trước mockup"></canvas></div>
+      </div>
+      <div class="stage-meta">
+        <span class="dim" id="size-hint"></span>
+        <div class="actions">
+          <button class="btn btn-secondary" id="copy" type="button">Copy PNG</button>
+          <button class="btn btn-brand" id="download" type="button">Tải PNG</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel opts" aria-label="Tuỳ chọn">
+      <div class="opt">
+        <span class="lbl">Ảnh màn hình</span>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Chọn ảnh chụp màn hình">
+          <strong>Thả ảnh vào đây, bấm để chọn, hoặc dán</strong>
+          <span>PNG/JPG/WebP · tỉ lệ đẹp nhất 402 × 874 (ví dụ 1206 × 2622)</span>
+        </div>
+        <input class="vh" type="file" id="file" accept="image/*" multiple>
+        <div class="shots" id="shots"></div>
+        <span class="hint" id="shots-hint">Chưa có ảnh: đang dùng màn hình mẫu dựng bằng token Ekko.</span>
+      </div>
+
+      <div class="opt">
+        <span class="lbl" id="l-layout">Bố cục</span>
+        <div class="seg" role="group" aria-labelledby="l-layout" data-opt="layout">
+          <button type="button" data-v="single">Một máy</button><button type="button" data-v="duo">Hai máy</button><button type="button" data-v="trio">Ba máy</button>
+        </div>
+      </div>
+
+      <div class="opt">
+        <span class="lbl" id="l-size">Khổ ảnh</span>
+        <div class="grid-seg" role="group" aria-labelledby="l-size" data-opt="size">
+          <button type="button" data-v="phone">Chỉ điện thoại</button>
+          <button type="button" data-v="slide">Slide 1920×1080</button>
+          <button type="button" data-v="square">Vuông 1080×1080</button>
+          <button type="button" data-v="portrait">Dọc 1080×1350</button>
+          <button type="button" data-v="story">Story / Play 1080×1920</button>
+          <button type="button" data-v="store">App Store 1290×2796</button>
+          <button type="button" data-v="feature">Play feature 1024×500</button>
+        </div>
+      </div>
+
+      <div class="opt">
+        <span class="lbl" id="l-bg">Nền</span>
+        <div class="grid-seg" role="group" aria-labelledby="l-bg" data-opt="bg">
+          <button type="button" data-v="none"><i class="sw none"></i>Trong suốt</button>
+          <button type="button" data-v="white"><i class="sw" style="background:var(--base-white)"></i>Trắng</button>
+          <button type="button" data-v="secondary"><i class="sw" style="background:var(--grey-100)"></i>Xám nhạt</button>
+          <button type="button" data-v="jade"><i class="sw" style="background:var(--jade-200)"></i>Jade</button>
+          <button type="button" data-v="midnight"><i class="sw" style="background:var(--ekko-midnight)"></i>Midnight</button>
+          <button type="button" data-v="blue"><i class="sw" style="background:var(--payday-blue-500)"></i>Payday Blue</button>
+          <button type="button" data-v="black"><i class="sw" style="background:var(--base-black)"></i>Đen</button>
+        </div>
+        <span class="hint">Màu chữ, chữ nghiêng và logo tự đổi theo nền (quy tắc brand).</span>
+      </div>
+
+      <div class="opt">
+        <span class="lbl" id="l-frame">Khung máy</span>
+        <div class="grid-seg" role="group" aria-labelledby="l-frame" data-opt="finish">
+          <button type="button" data-v="midnight"><i class="sw" style="background:var(--ekko-midnight)"></i>Midnight</button>
+          <button type="button" data-v="black"><i class="sw" style="background:var(--base-black)"></i>Đen</button>
+          <button type="button" data-v="silver"><i class="sw" style="background:var(--grey-200)"></i>Bạc</button>
+          <button type="button" data-v="payday-blue"><i class="sw" style="background:var(--payday-blue-500)"></i>Payday Blue</button>
+        </div>
+        <div class="seg sm" role="group" aria-label="Camera" data-opt="camera">
+          <button type="button" data-v="punch">Camera chấm</button><button type="button" data-v="pill">Camera viên</button>
+        </div>
+      </div>
+
+      <div class="opt">
+        <label class="lbl" for="headline">Tiêu đề</label>
+        <textarea id="headline" rows="2" placeholder="Nhận lương *linh hoạt*"></textarea>
+        <input type="text" id="subline" placeholder="Dòng phụ (không bắt buộc)">
+        <span class="hint">Bọc chữ trong *dấu sao* để in nghiêng Newsreader. Xuống dòng bằng Enter. Khổ "Chỉ điện thoại" không có chữ.</span>
+      </div>
+
+      <div class="opt">
+        <span class="lbl">Thêm</span>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="o-logo">Logo</label>
+          <label class="check"><input type="checkbox" id="o-wave">K-Wave</label>
+          <label class="check"><input type="checkbox" id="o-toast">Thẻ nổi</label>
+        </div>
+        <input type="text" id="toast-title" placeholder="Ứng lương thành công">
+        <input type="text" id="toast-sub" placeholder="+1.000.000đ đã về tài khoản">
+      </div>
+
+      <div class="opt">
+        <span class="lbl" id="l-scale">Độ phân giải</span>
+        <div class="seg" role="group" aria-labelledby="l-scale" data-opt="scale">
+          <button type="button" data-v="1">1×</button><button type="button" data-v="2">2×</button>
+        </div>
+        <span class="hint">App Store / Google Play: xuất 1× (đúng kích thước yêu cầu).</span>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toast-text"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ekko-logo" viewBox="0 0 347 149"><g clip-path="url(#clip0_3014_599)"><path d="M72.2361 45.2659C68.6554 41.5639 64.3181 38.6125 59.2271 36.4117C54.1332 34.2139 48.3581 33.109 41.9051 33.109C35.4521 33.109 29.6257 34.2109 24.4318 36.4117C19.2379 38.6125 14.828 41.5879 11.1959 45.3409C7.56684 49.094 4.78829 53.4445 2.8754 58.3955C0.956448 63.3495 0 68.6248 0 74.2274C0 79.8299 0.983689 84.7839 2.94804 89.6839C4.91542 94.5869 7.71515 98.8894 11.3442 102.588C14.9763 106.29 19.362 109.218 24.5075 111.367C29.6499 113.517 35.4007 114.595 41.7538 114.595C50.6282 114.595 58.2677 112.671 64.6722 108.818C71.0738 104.969 75.738 100.039 78.6648 94.0374L61.2672 89.2365C59.9536 92.4401 57.508 95.0132 53.9304 96.9648C50.3497 98.9164 46.5421 99.8922 42.5075 99.8922C39.8833 99.8922 37.365 99.4418 34.9437 98.5411C32.5223 97.6403 30.3521 96.3403 28.4392 94.6379C26.5233 92.9385 24.9615 90.8849 23.7508 88.4859C22.5401 86.084 21.7834 83.3337 21.4807 80.2322H82.7509C82.9537 79.4336 83.0778 78.4308 83.1293 77.2328C83.1807 76.0318 83.2049 74.7828 83.2049 73.4797C83.2049 68.1774 82.2727 63.0763 80.4082 58.1733C78.5407 53.2734 75.8167 48.9709 72.2391 45.2689L72.2361 45.2659ZM21.1781 67.1746C21.3809 64.2743 22.0619 61.6231 23.2211 59.2212C24.3804 56.8192 25.8695 54.7716 27.6825 53.0692C29.4986 51.3698 31.59 50.0457 33.96 49.094C36.3299 48.1452 38.8784 47.6678 41.5994 47.6678C47.1474 47.6678 51.8631 49.4452 55.7464 52.9941C59.6267 56.546 61.8211 61.2748 62.3265 67.1746H21.1781Z" fill="currentColor"/><path d="M166.322 36.1505H145.398L114.674 70.2942V6.10809H95.0698V112.055H114.674V94.1395L126.557 81.1059L147.447 112.055H168.368L137.792 68.3696L166.322 36.1505Z" fill="currentColor"/><path d="M258.093 102.366C261.673 106.119 266.035 109.095 271.177 111.295C276.323 113.493 282.119 114.598 288.575 114.598C295.031 114.598 300.83 113.496 305.973 111.295C311.115 109.095 315.452 106.119 318.981 102.366C322.511 98.6131 325.232 94.2896 327.151 89.3836C329.067 84.4837 330.026 79.3315 330.026 73.9271C330.026 68.5227 329.067 63.2234 327.151 58.3204C325.235 53.4205 322.483 49.091 318.906 45.3409C315.325 41.5879 310.985 38.6125 305.897 36.4117C300.803 34.2139 295.028 33.109 288.572 33.109C282.116 33.109 276.32 34.2109 271.174 36.4117C266.029 38.6125 261.667 41.5879 258.09 45.3409C254.509 49.094 251.758 53.4205 249.845 58.3204C247.929 63.2234 246.972 68.4266 246.972 73.9271C246.972 79.4276 247.929 84.4837 249.845 89.3836C251.761 94.2866 254.509 98.6131 258.09 102.366H258.093ZM269.44 64.4724C270.499 61.5721 271.958 59.0711 273.826 56.9693C275.69 54.8676 277.884 53.2163 280.406 52.0153C282.924 50.8144 285.648 50.2139 288.575 50.2139C291.502 50.2139 294.223 50.7903 296.744 51.9403C299.265 53.0902 301.46 54.7175 303.324 56.8162C305.192 58.9179 306.654 61.419 307.71 64.3193C308.769 67.2227 309.299 70.3752 309.299 73.774C309.299 77.1727 308.769 80.4784 307.71 83.3788C306.651 86.2821 305.189 88.7801 303.324 90.8819C301.457 92.9836 299.265 94.6109 296.744 95.7578C294.223 96.9077 291.499 97.4842 288.575 97.4842C285.651 97.4842 282.927 96.9077 280.406 95.7578C277.884 94.6079 275.69 92.9806 273.826 90.8819C271.958 88.7801 270.496 86.3061 269.44 83.4538C268.381 80.6015 267.851 77.4279 267.851 73.9241C267.851 70.4203 268.381 67.3728 269.44 64.4694V64.4724Z" fill="currentColor"/><path d="M328.134 110.971C318.019 122.383 306.999 129.902 291.402 131.328C283.89 132.015 276.986 129.926 269.985 127.052C266.459 125.605 263.296 123.536 260.039 121.059C256.782 118.582 252.157 113.805 249.648 110.596C240.023 98.2979 222.314 74.7498 218.264 69.3634L247.938 36.0454H227.017L196.293 70.2972V6H176.689V111.947H196.293V94.0314L205.754 83.4088C214.311 94.2866 235.752 121.489 238.495 124.416C252.539 139.419 270.678 150.093 291.932 148.91C316.645 147.535 332.865 134.105 347.006 115.367C340.677 113.778 334.43 112.415 328.14 110.968L328.134 110.971Z" fill="currentColor"/></g><defs><clipPath id="clip0_3014_599"><rect width="347" height="149" fill="white"/></clipPath></defs></symbol>
+</svg>
+
+<script>
+(() => {
+  const P = window.EKKO_PHONE;
+  if (!P) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px">Không tìm thấy ../frames/frames.js</p>'); return; }
+  const $ = (s) => document.querySelector(s);
+  const css = getComputedStyle(document.documentElement);
+  // DS token → value. Fallbacks are the DS hex values, used only if ekko-tokens.css failed to load.
+  const tok = (name, fb) => (css.getPropertyValue(name).trim() || fb);
+
+  // Official primary logo (ekko-design-system/assets/logos/ekko-primary-*.svg), recolored only to official colors.
+  const LOGO_SVG = "<svg width=\"347\" height=\"149\" viewBox=\"0 0 347 149\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_3014_599)\"><path d=\"M72.2361 45.2659C68.6554 41.5639 64.3181 38.6125 59.2271 36.4117C54.1332 34.2139 48.3581 33.109 41.9051 33.109C35.4521 33.109 29.6257 34.2109 24.4318 36.4117C19.2379 38.6125 14.828 41.5879 11.1959 45.3409C7.56684 49.094 4.78829 53.4445 2.8754 58.3955C0.956448 63.3495 0 68.6248 0 74.2274C0 79.8299 0.983689 84.7839 2.94804 89.6839C4.91542 94.5869 7.71515 98.8894 11.3442 102.588C14.9763 106.29 19.362 109.218 24.5075 111.367C29.6499 113.517 35.4007 114.595 41.7538 114.595C50.6282 114.595 58.2677 112.671 64.6722 108.818C71.0738 104.969 75.738 100.039 78.6648 94.0374L61.2672 89.2365C59.9536 92.4401 57.508 95.0132 53.9304 96.9648C50.3497 98.9164 46.5421 99.8922 42.5075 99.8922C39.8833 99.8922 37.365 99.4418 34.9437 98.5411C32.5223 97.6403 30.3521 96.3403 28.4392 94.6379C26.5233 92.9385 24.9615 90.8849 23.7508 88.4859C22.5401 86.084 21.7834 83.3337 21.4807 80.2322H82.7509C82.9537 79.4336 83.0778 78.4308 83.1293 77.2328C83.1807 76.0318 83.2049 74.7828 83.2049 73.4797C83.2049 68.1774 82.2727 63.0763 80.4082 58.1733C78.5407 53.2734 75.8167 48.9709 72.2391 45.2689L72.2361 45.2659ZM21.1781 67.1746C21.3809 64.2743 22.0619 61.6231 23.2211 59.2212C24.3804 56.8192 25.8695 54.7716 27.6825 53.0692C29.4986 51.3698 31.59 50.0457 33.96 49.094C36.3299 48.1452 38.8784 47.6678 41.5994 47.6678C47.1474 47.6678 51.8631 49.4452 55.7464 52.9941C59.6267 56.546 61.8211 61.2748 62.3265 67.1746H21.1781Z\" fill=\"#B3F42C\"/><path d=\"M166.322 36.1505H145.398L114.674 70.2942V6.10809H95.0698V112.055H114.674V94.1395L126.557 81.1059L147.447 112.055H168.368L137.792 68.3696L166.322 36.1505Z\" fill=\"#B3F42C\"/><path d=\"M258.093 102.366C261.673 106.119 266.035 109.095 271.177 111.295C276.323 113.493 282.119 114.598 288.575 114.598C295.031 114.598 300.83 113.496 305.973 111.295C311.115 109.095 315.452 106.119 318.981 102.366C322.511 98.6131 325.232 94.2896 327.151 89.3836C329.067 84.4837 330.026 79.3315 330.026 73.9271C330.026 68.5227 329.067 63.2234 327.151 58.3204C325.235 53.4205 322.483 49.091 318.906 45.3409C315.325 41.5879 310.985 38.6125 305.897 36.4117C300.803 34.2139 295.028 33.109 288.572 33.109C282.116 33.109 276.32 34.2109 271.174 36.4117C266.029 38.6125 261.667 41.5879 258.09 45.3409C254.509 49.094 251.758 53.4205 249.845 58.3204C247.929 63.2234 246.972 68.4266 246.972 73.9271C246.972 79.4276 247.929 84.4837 249.845 89.3836C251.761 94.2866 254.509 98.6131 258.09 102.366H258.093ZM269.44 64.4724C270.499 61.5721 271.958 59.0711 273.826 56.9693C275.69 54.8676 277.884 53.2163 280.406 52.0153C282.924 50.8144 285.648 50.2139 288.575 50.2139C291.502 50.2139 294.223 50.7903 296.744 51.9403C299.265 53.0902 301.46 54.7175 303.324 56.8162C305.192 58.9179 306.654 61.419 307.71 64.3193C308.769 67.2227 309.299 70.3752 309.299 73.774C309.299 77.1727 308.769 80.4784 307.71 83.3788C306.651 86.2821 305.189 88.7801 303.324 90.8819C301.457 92.9836 299.265 94.6109 296.744 95.7578C294.223 96.9077 291.499 97.4842 288.575 97.4842C285.651 97.4842 282.927 96.9077 280.406 95.7578C277.884 94.6079 275.69 92.9806 273.826 90.8819C271.958 88.7801 270.496 86.3061 269.44 83.4538C268.381 80.6015 267.851 77.4279 267.851 73.9241C267.851 70.4203 268.381 67.3728 269.44 64.4694V64.4724Z\" fill=\"#B3F42C\"/><path d=\"M328.134 110.971C318.019 122.383 306.999 129.902 291.402 131.328C283.89 132.015 276.986 129.926 269.985 127.052C266.459 125.605 263.296 123.536 260.039 121.059C256.782 118.582 252.157 113.805 249.648 110.596C240.023 98.2979 222.314 74.7498 218.264 69.3634L247.938 36.0454H227.017L196.293 70.2972V6H176.689V111.947H196.293V94.0314L205.754 83.4088C214.311 94.2866 235.752 121.489 238.495 124.416C252.539 139.419 270.678 150.093 291.932 148.91C316.645 147.535 332.865 134.105 347.006 115.367C340.677 113.778 334.43 112.415 328.14 110.968L328.134 110.971Z\" fill=\"#B3F42C\"/></g><defs><clipPath id=\"clip0_3014_599\"><rect width=\"347\" height=\"149\" fill=\"white\"/></clipPath></defs></svg>";
+  const LOGO_FILL = '#B3F42C';
+
+  const SIZES = {
+    phone:    { w: 0,    h: 0,    head: 0,   sub: 0,  logo: 0,   m: 0,   bleed: false },
+    slide:    { w: 1920, h: 1080, head: 72,  sub: 28, logo: 180, m: 56,  bleed: false },
+    square:   { w: 1080, h: 1080, head: 72,  sub: 30, logo: 160, m: 64,  bleed: false },
+    portrait: { w: 1080, h: 1350, head: 80,  sub: 30, logo: 160, m: 64,  bleed: false },
+    story:    { w: 1080, h: 1920, head: 96,  sub: 36, logo: 200, m: 80,  bleed: true  },
+    store:    { w: 1290, h: 2796, head: 144, sub: 54, logo: 300, m: 114, bleed: true  },
+    feature:  { w: 1024, h: 500,  head: 44,  sub: 18, logo: 110, m: 40,  bleed: false },
+  };
+  // Background → headline, accent (italic), logo and K-Wave colors (brand-and-slides.md)
+  const BG = {
+    none:      { bg: null,                                   fg: ['--base-black', '#1B1C1D'],    accent: ['--payday-blue-500', '#3E58F1'], logo: ['--payday-blue-500', '#3E58F1'], wave: ['--payday-blue-500', '#3E58F1'] },
+    white:     { bg: ['--base-white', '#FFFFFF'],            fg: ['--base-black', '#1B1C1D'],    accent: ['--payday-blue-500', '#3E58F1'], logo: ['--payday-blue-500', '#3E58F1'], wave: ['--payday-blue-500', '#3E58F1'] },
+    secondary: { bg: ['--grey-100', '#F5F5F5'],              fg: ['--base-black', '#1B1C1D'],    accent: ['--payday-blue-500', '#3E58F1'], logo: ['--payday-blue-500', '#3E58F1'], wave: ['--payday-blue-500', '#3E58F1'] },
+    jade:      { bg: ['--jade-200', '#AEDFDA'],              fg: ['--ekko-midnight', '#00034F'], accent: ['--payday-blue-500', '#3E58F1'], logo: ['--payday-blue-500', '#3E58F1'], wave: ['--jade-300', '#77C1BB'] },
+    midnight:  { bg: ['--ekko-midnight', '#00034F'],         fg: ['--base-white', '#FFFFFF'],    accent: ['--lime-500', '#B3F42C'],        logo: ['--lime-500', '#B3F42C'],        wave: ['--payday-blue-500', '#3E58F1'] },
+    blue:      { bg: ['--payday-blue-500', '#3E58F1'],       fg: ['--base-white', '#FFFFFF'],    accent: ['--lime-500', '#B3F42C'],        logo: ['--lime-500', '#B3F42C'],        wave: ['--payday-blue-400', '#6076EE'] },
+    black:     { bg: ['--base-black', '#1B1C1D'],            fg: ['--base-white', '#FFFFFF'],    accent: ['--lime-500', '#B3F42C'],        logo: ['--lime-500', '#B3F42C'],        wave: ['--lime-500', '#B3F42C'] },
+  };
+  const c = (pair) => tok(pair[0], pair[1]);
+  // Thick K-Wave ribbon (ekko-design-system/assets/k-wave/k-wave-loop-jade.svg), viewBox 888×467
+  const WAVE = { w: 888, h: 467, width: 150.215, d: 'M-107 284.546C-25.4838 201.874 59.479 121.845 159.675 85.4933C197.049 71.9257 264.738 58.9273 264.765 134.348C264.793 195.356 225.765 234.847 189.563 262.882C127.747 310.781 44.7142 352.035 20.5888 451.525C13.5718 480.477 15.3088 514.754 29.9909 538.071C59.8098 585.456 110.763 562.801 145.145 539.576C207.636 497.35 261.953 437.333 312.92 373.938C345.772 333.07 417.541 215.845 468.08 287.887C499.843 333.18 466.757 400.412 444.534 439.609C421.815 479.67 399.468 519.436 378.596 560.947C369.718 578.608 361.06 602.806 370.958 619.476C377.341 630.217 388.908 632.401 399.178 631.74C426.598 629.978 452.309 614.207 476.862 597.831C515.628 571.999 553.553 544.001 591.12 515.232C622.359 491.309 655.28 469.59 683.72 439.866C736.134 385.082 776.554 306.118 784.564 216.671C786.37 196.476 786.439 175.216 779.973 156.783C771.219 131.814 751.34 115.952 730.895 111.802C703.255 106.203 674.621 119.936 653.101 143.711C631.582 167.468 616.624 200.423 606.519 235.122C587.398 300.776 585.261 377.555 609.634 440.05C624.551 478.293 650.248 509.375 680.356 525.238C712.96 542.404 738.864 535.262 769.689 517.123C828.596 482.46 875.22 413.007 888 327.929' };
+
+  const defaults = { layout: 'single', size: 'portrait', bg: 'jade', finish: 'midnight', camera: 'punch', scale: '1',
+    headline: 'Nhận lương\n*linh hoạt*', subline: 'Vì bạn xứng đáng hưởng thụ thành quả lao động của mình!',
+    logo: true, wave: true, toast: false, toastTitle: 'Ứng lương thành công', toastSub: '+1.000.000đ đã về tài khoản' };
+  const opts = { ...defaults };
+  try { Object.assign(opts, JSON.parse(localStorage.getItem('ekko-mockup-composer-v1') || '{}')); } catch {}
+  const save = () => { try { localStorage.setItem('ekko-mockup-composer-v1', JSON.stringify(opts)); } catch {} };
+
+  const shots = []; // { img, name, align, url }
+  const out = $('#out');
+
+  // ---------- assets ----------
+  const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const svgURL = (s) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+  const frameCache = {}, logoCache = {};
+  const frameImg = (finish, camera) => frameCache[finish + camera] ||= loadImg(svgURL(P.svg[finish + '/' + camera]));
+  const logoImg = (color) => logoCache[color] ||= loadImg(svgURL(LOGO_SVG.split(LOGO_FILL).join(color)));
+  const fontsReady = (async () => {
+    const vi = 'Nhận lương linh hoạt Ứng đ ĐÃ';
+    try {
+      await Promise.all([300, 400, 500, 600].map(w => document.fonts.load(`${w} 40px "Bricolage Grotesque"`, vi)).concat(
+        document.fonts.load('italic 400 40px "Newsreader 60pt"', vi), document.fonts.load('italic 400 40px "Newsreader"', vi)));
+    } catch {}
+  })();
+
+  // ---------- sample screens (drawn with DS tokens, 402×874 @3x) ----------
+  function sample(kind) {
+    const S = 3, W = 402 * S, H = 874 * S, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const x = cv.getContext('2d'); x.scale(S, S);
+    const F = (w, s) => `${w} ${s}px "Bricolage Grotesque", system-ui, sans-serif`;
+    const rr = (X, Y, w, h, r, fill) => { x.beginPath(); x.roundRect(X, Y, w, h, r); x.fillStyle = fill; x.fill(); };
+    const t = (s, X, Y, font, fill, align = 'left') => { x.font = font; x.fillStyle = fill; x.textAlign = align; x.fillText(s, X, Y); };
+    const g9 = tok('--grey-900', '#141414'), g6 = tok('--grey-600', '#5E5E5E'), g4 = tok('--grey-400', '#A5A5A5'), wh = tok('--base-white', '#FFFFFF'),
+      blue = tok('--payday-blue-500', '#3E58F1'), b50 = tok('--payday-blue-50', '#EDF0FE'), mid = tok('--ekko-midnight', '#00034F');
+    x.fillStyle = kind === 'success' ? wh : tok('--grey-100', '#F5F5F5'); x.fillRect(0, 0, 402, 874);
+    t('9:41', 40, 34, F(600, 17), g9);
+    if (kind === 'success') {
+      x.beginPath(); x.arc(201, 150, 40, 0, 7); x.fillStyle = tok('--success-50', '#F4FBEA'); x.fill();
+      x.beginPath(); x.arc(201, 150, 28, 0, 7); x.fillStyle = tok('--success-500', '#7CC731'); x.fill();
+      x.strokeStyle = wh; x.lineWidth = 3; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.beginPath(); x.moveTo(189, 151); x.lineTo(197, 159); x.lineTo(214, 141); x.stroke();
+      t('Ứng lương thành công', 201, 232, F(600, 22), g9, 'center');
+      t('1.000.000đ', 201, 282, F(600, 32), blue, 'center');
+      t('Tiền đã về tài khoản của bạn', 201, 312, F(400, 14), g6, 'center');
+      rr(20, 340, 362, 176, 24, tok('--grey-100', '#F5F5F5'));
+      [['Mã yêu cầu', 'EK2612A4F7'], ['Thời gian', '05/12/2026 · 09:41'], ['Tài khoản nhận', 'VCB •••• 6868'], ['Phí giao dịch', '0đ']].forEach(([k, v], i) => {
+        t(k, 36, 376 + i * 38, F(400, 14), g6); t(v, 366, 376 + i * 38, F(500, 14), g9, 'right'); });
+      rr(20, 762, 362, 48, 18, blue); t('Về trang chủ', 201, 792, F(500, 16), wh, 'center');
+    } else {
+      x.beginPath(); x.arc(42, 92, 22, 0, 7); x.fillStyle = tok('--jade-200', '#AEDFDA'); x.fill();
+      t('MA', 42, 98, F(600, 15), mid, 'center');
+      t('Chào buổi sáng,', 76, 86, F(400, 14), g6); t('Minh Anh', 76, 108, F(600, 18), g9);
+      rr(20, 130, 362, 52, 16, wh); t('Dự án Sao Mai', 36, 162, F(500, 16), g9);
+      rr(20, 194, 362, 232, 24, mid);
+      t('Có thể ứng ngay · Kỳ lương T12', 40, 228, F(400, 14), tok('--payday-blue-200', '#BCC6F8'));
+      t('4.400.000đ', 40, 272, F(600, 32), wh);
+      rr(40, 296, 322, 48, 18, blue); t('+  Ứng lương', 201, 326, F(500, 16), wh, 'center');
+      rr(40, 362, 322, 8, 4, tok('--payday-blue-800', '#192465')); rr(40, 362, 206, 8, 4, tok('--payday-blue-400', '#6076EE')); rr(40, 362, 64, 8, 4, tok('--lime-500', '#B3F42C'));
+      [['Đã ứng', '2.000.000đ'], ['Đã cấp', '6.400.000đ'], ['Hạn mức', '10.000.000đ']].forEach(([k, v], i) => {
+        t(k, 40 + i * 108, 392, F(400, 12), tok('--payday-blue-200', '#BCC6F8')); t(v, 40 + i * 108, 410, F(500, 12), wh); });
+      t('Chức năng', 20, 466, F(600, 18), g9);
+      rr(20, 482, 362, 104, 24, wh);
+      ['Thanh toán', 'Chuyển tiền', 'Chấm công', 'Giới thiệu'].forEach((s, i) => {
+        const cx = 20 + 45 + i * 90.6; x.beginPath(); x.arc(cx, 522, 24, 0, 7); x.fillStyle = b50; x.fill(); t(s, cx, 570, F(400, 12), g9, 'center'); });
+      t('Lịch sử giao dịch', 20, 626, F(600, 18), g9); t('Xem tất cả', 382, 626, F(400, 14), blue, 'right');
+      rr(20, 642, 362, 136, 24, wh);
+      [['Ứng lương', '09:41 hôm nay', '+1.000.000đ'], ['Thanh toán tiền điện', 'Hôm qua', '−356.000đ']].forEach(([a, b, v], i) => {
+        const y = 642 + 16 + i * 60; x.beginPath(); x.arc(56, y + 24, 20, 0, 7); x.fillStyle = tok('--grey-50', '#FBFBFB'); x.fill();
+        t(a, 88, y + 20, F(500, 14), g9); t(b, 88, y + 38, F(400, 12), g4);
+        t(v, 366, y + 30, F(600, 14), v.startsWith('+') ? tok('--success-600', '#629C28') : g9, 'right'); });
+      x.fillStyle = wh; x.fillRect(0, 786, 402, 88);
+      ['Trang chủ', 'Lịch sử', '', 'Học tập', 'Cá nhân'].forEach((s, i) => { if (s) t(s, 40 + i * 80.5, 830, F(i ? 400 : 600, 12), i ? g4 : blue, 'center'); });
+      x.beginPath(); x.arc(201, 790, 28, 0, 7); x.fillStyle = blue; x.fill(); t('+', 201, 800, F(400, 30), wh, 'center');
+    }
+    rr(134, 861, 134, 5, 3, g9);
+    return loadImg(cv.toDataURL('image/png'));
+  }
+  const samples = fontsReady.then(() => Promise.all([sample('home'), sample('success')]));
+
+  // ---------- geometry ----------
+  const FW = P.width, FH = P.height, SCR = P.screen, CLIP = P.clip, BODY = P.body;
+  // Phone positions in frame units (1 = native 444×910 frame). Draw order = array order (back → front).
+  function groupFor(layout) {
+    if (layout === 'duo') return { w: FW + 275, h: FH + 64, phones: [{ slot: 1, x: 0, y: 0, s: 1 }, { slot: 0, x: 275, y: 64, s: 1 }] };
+    if (layout === 'trio') return { w: 984, h: FH, phones: [
+      { slot: 1, x: 0, y: 103, s: .86 }, { slot: 2, x: 984 - FW * .86, y: 103, s: .86 }, { slot: 0, x: 270, y: 0, s: 1 }] };
+    return { w: FW, h: FH, phones: [{ slot: 0, x: 0, y: 0, s: 1 }] };
+  }
+
+  // Shadow: parse the DS shadow token into canvas layers
+  function shadowLayers(name) {
+    return tok(name, '0px 22px 6px 0px #00000000, 0px 14px 6px 0px #00000003, 0px 8px 5px 0px #0000000d, 0px 3px 3px 0px #00000017, 0px 1px 2px 0px #0000001a')
+      .split(/,(?![^(]*\))/).map(s => s.trim().split(/\s+/)).map(p => ({ x: parseFloat(p[0]), y: parseFloat(p[1]), blur: parseFloat(p[2]), color: p[4] || p[3] }));
+  }
+  function withShadow(ctx, name, k, paint) {
+    for (const L of shadowLayers(name)) {
+      ctx.save(); ctx.shadowColor = L.color; ctx.shadowOffsetX = L.x * k; ctx.shadowOffsetY = L.y * k; ctx.shadowBlur = L.blur * k; paint(); ctx.restore();
+    }
+  }
+
+  async function drawPhone(ctx, img, align, x, y, k, frame) {
+    // 1. DS shadow-xl under the body (k = px per frame unit, so the shadow scales with the phone)
+    withShadow(ctx, '--shadow-xl', k, () => { ctx.beginPath(); ctx.roundRect(x + BODY.x * k, y, BODY.w * k, BODY.h * k, BODY.r * k); ctx.fillStyle = tok('--grey-900', '#141414'); ctx.fill(); });
+    // 2. Screenshot: cover-fit into the 402×874 screen (never stretched), clipped to the rounded screen
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(x + CLIP.x * k, y + CLIP.y * k, CLIP.w * k, CLIP.h * k, CLIP.r * k); ctx.clip();
+    ctx.fillStyle = tok('--grey-900', '#141414'); ctx.fillRect(x + CLIP.x * k, y + CLIP.y * k, CLIP.w * k, CLIP.h * k);
+    const iw = img.naturalWidth, ih = img.naturalHeight, sw = SCR.w * k, sh = SCR.h * k;
+    const s = Math.max(sw / iw, sh / ih), dw = iw * s, dh = ih * s, free = sh - dh;
+    const dy = align === 'bottom' ? free : align === 'center' ? free / 2 : 0;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, x + SCR.x * k + (sw - dw) / 2, y + SCR.y * k + dy, dw, dh);
+    ctx.restore();
+    // 3. Frame on top (camera sits over the screenshot)
+    ctx.drawImage(frame, x, y, FW * k, FH * k);
+  }
+
+  // Rich headline: *word* → Newsreader 60pt italic in the accent color
+  function layoutText(ctx, text, size, weight, maxW, lh) {
+    const runs = [];
+    text.split('\n').forEach((line, li) => {
+      if (li) runs.push({ br: true });
+      line.split(/(\*[^*]+\*)/).filter(Boolean).forEach(part => {
+        const em = part.startsWith('*') && part.endsWith('*');
+        (em ? part.slice(1, -1) : part).split(/(\s+)/).filter(Boolean).forEach(w => runs.push({ w, em }));
+      });
+    });
+    const font = (em) => em ? `italic 400 ${size * 1.04}px "Newsreader 60pt", "Newsreader", Georgia, serif` : `${weight} ${size}px "Bricolage Grotesque", system-ui, sans-serif`;
+    const lines = [[]]; let cur = 0;
+    for (const r of runs) {
+      if (r.br) { lines.push([]); cur = 0; continue; }
+      ctx.font = font(r.em); const w = ctx.measureText(r.w).width;
+      const isSpace = /^\s+$/.test(r.w);
+      if (!isSpace && cur + w > maxW && lines[lines.length - 1].length) { lines.push([]); cur = 0; }
+      if (isSpace && !lines[lines.length - 1].length) continue;
+      lines[lines.length - 1].push({ ...r, width: w }); cur += w;
+    }
+    lines.forEach(l => { while (l.length && /^\s+$/.test(l[l.length - 1].w)) l.pop(); });
+    return { lines, height: lines.length * lh, font };
+  }
+  function drawText(ctx, lay, x, y, lh, size, fg, accent) {
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    lay.lines.forEach((l, i) => {
+      let cx = x; const base = y + i * lh + (lh + size * .72) / 2;
+      for (const r of l) { ctx.font = lay.font(r.em); ctx.fillStyle = r.em ? accent : fg; ctx.fillText(r.w, cx, base); cx += r.width; }
+    });
+  }
+
+  function drawToast(ctx, x, y, k) {
+    const w = 300 * k, h = 66 * k;
+    withShadow(ctx, '--shadow-lg', k, () => { ctx.beginPath(); ctx.roundRect(x, y, w, h, 24 * k); ctx.fillStyle = tok('--base-white', '#FFFFFF'); ctx.fill(); });
+    ctx.beginPath(); ctx.roundRect(x + .5 * k, y + .5 * k, w - k, h - k, 23.5 * k); ctx.strokeStyle = tok('--grey-200', '#ECECEC'); ctx.lineWidth = k; ctx.stroke();
+    const cx = x + 36 * k, cy = y + h / 2;
+    ctx.beginPath(); ctx.arc(cx, cy, 20 * k, 0, 7); ctx.fillStyle = tok('--success-500', '#7CC731'); ctx.fill();
+    ctx.strokeStyle = tok('--base-white', '#FFFFFF'); ctx.lineWidth = 2.4 * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(cx - 8 * k, cy + .5 * k); ctx.lineTo(cx - 2.5 * k, cy + 6 * k); ctx.lineTo(cx + 8.5 * k, cy - 6 * k); ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.font = `600 ${16 * k}px "Bricolage Grotesque", system-ui, sans-serif`; ctx.fillStyle = tok('--grey-900', '#141414');
+    ctx.fillText(opts.toastTitle || defaults.toastTitle, x + 68 * k, y + 29 * k, w - 80 * k);
+    ctx.font = `400 ${14 * k}px "Bricolage Grotesque", system-ui, sans-serif`; ctx.fillStyle = tok('--grey-600', '#5E5E5E');
+    ctx.fillText(opts.toastSub || '', x + 68 * k, y + 49 * k, w - 80 * k);
+  }
+
+  // ---------- render ----------
+  async function render(scale = 1) {
+    await fontsReady;
+    const smp = await samples;
+    const imgs = [0, 1, 2].map(i => shots[i] ? shots[i] : { img: smp[i === 2 ? 0 : i], align: 'top' });
+    const theme = BG[opts.bg], size = SIZES[opts.size], group = groupFor(opts.layout);
+    const fg = c(theme.fg), accent = c(theme.accent);
+    const frame = await frameImg(opts.finish, opts.camera);
+
+    let W, H, gk, gx, gy, text = null;
+    const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+    if (opts.size === 'phone') {
+      const pad = theme.bg ? Math.round(group.w * .12) : 24; // 24 keeps the soft shadow inside the PNG
+      W = group.w + pad * 2; H = group.h + pad * 2; gk = 1; gx = pad; gy = pad;
+    } else {
+      W = size.w; H = size.h;
+      const m = size.m, landscape = W > H * 1.2;
+      const head = (opts.headline || '').trim(), sub = (opts.subline || '').trim();
+      const weight = opts.size === 'store' ? 400 : 500, lh = Math.round(size.head * 1.12), slh = Math.round(size.sub * 1.3);
+      const textW = landscape ? W * .4 : W - m * 2;
+      let ty = m, logoH = 0;
+      if (opts.logo) { logoH = size.logo * 149 / 347; ty = m + logoH + m * .9; }
+      if (head || sub) {
+        const hl = head ? layoutText(ctx, head, size.head, weight, textW, lh) : null;
+        const sl = sub ? layoutText(ctx, sub, size.sub, 300, textW * .92, slh) : null;
+        const gap = hl && sl ? size.head * .45 : 0;
+        const total = (hl ? hl.height : 0) + gap + (sl ? sl.height : 0);
+        if (landscape) ty = H - m - total; // slide master: copy sits bottom-left
+        text = { hl, sl, x: m, y: ty, gap, lh, slh, total };
+      }
+      // Phone region
+      let rx, ry, rw, rh;
+      if (landscape) {
+        rx = text ? W * .47 : m; rw = W - m - rx; ry = m * 1.6; rh = H - ry - m;
+      } else {
+        rx = m; rw = W - m * 2; ry = text ? text.y + text.total + m * 1.1 : (opts.logo ? m + logoH + m : m); rh = H - ry - m;
+      }
+      if (size.bleed && !landscape) {
+        gk = Math.min((W - m) / group.w, (H - ry) * 1.18 / group.h); // phone(s) run off the bottom edge
+        gx = rx + (rw - group.w * gk) / 2; gy = ry;
+      } else {
+        gk = Math.min(rw / group.w, rh / group.h);
+        gx = rx + (rw - group.w * gk) / 2; gy = ry + (rh - group.h * gk) / 2;
+      }
+      text && (text.logoH = logoH);
+    }
+    cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
+    ctx.scale(scale, scale);
+    if (theme.bg) { ctx.fillStyle = c(theme.bg); ctx.fillRect(0, 0, W, H); }
+
+    // K-Wave (one per layout), behind the phones, entering and leaving off the edges
+    if (opts.wave && opts.size !== 'phone') {
+      const landscape = W > H * 1.2;
+      const ww = landscape ? W * .78 : W * 1.9, k = ww / WAVE.w;
+      const wx = landscape ? W * .36 : -W * .45, wy = landscape ? H * .2 : gy + Math.min(H - gy, group.h * gk) * .05;
+      ctx.save(); ctx.translate(wx, wy); ctx.scale(k, k);
+      ctx.strokeStyle = c(theme.wave); ctx.lineWidth = WAVE.width; ctx.lineCap = 'round'; ctx.miterLimit = 10;
+      ctx.stroke(new Path2D(WAVE.d)); ctx.restore();
+    }
+    // Logo
+    if (opts.logo && opts.size !== 'phone') {
+      const logo = await logoImg(c(theme.logo));
+      ctx.drawImage(logo, size.m, size.m, size.logo, size.logo * 149 / 347);
+    }
+    // Headline + subline
+    if (text) {
+      if (text.hl) drawText(ctx, text.hl, text.x, text.y, text.lh, size.head, fg, accent);
+      if (text.sl) drawText(ctx, text.sl, text.x, text.y + (text.hl ? text.hl.height : 0) + text.gap, text.slh, size.sub, fg, accent);
+    }
+    // Phones, back to front
+    let front = null;
+    for (const ph of group.phones) {
+      const shot = imgs[ph.slot], k = gk * ph.s, x = gx + ph.x * gk, y = gy + ph.y * gk;
+      await drawPhone(ctx, shot.img, shot.align, x, y, k, frame);
+      if (ph.slot === 0) front = { x, y, k };
+    }
+    // Floating toast, pulled out of the front phone (shadow-lg)
+    if (opts.toast && front) {
+      const tk = front.k * 1.25;
+      let tx = front.x - 40 * tk, ty = front.y + FH * front.k * .58;
+      tx = Math.max(8, Math.min(tx, W - 308 * tk)); ty = Math.min(ty, H - 80 * tk);
+      drawToast(ctx, tx, ty, tk);
+    }
+    return cv;
+  }
+
+  // ---------- UI ----------
+  let pending = 0;
+  async function refresh() {
+    const id = ++pending;
+    const cv = await render(1);
+    if (id !== pending) return;
+    out.width = cv.width; out.height = cv.height;
+    out.getContext('2d').drawImage(cv, 0, 0);
+    const sc = +opts.scale;
+    $('#size-hint').textContent = `${cv.width * sc} × ${cv.height * sc} px` + (sc > 1 ? ` (${sc}×)` : '');
+  }
+
+  function syncControls() {
+    document.querySelectorAll('[data-opt]').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(String(opts[g.dataset.opt]) === b.dataset.v))));
+    $('#headline').value = opts.headline; $('#subline').value = opts.subline;
+    $('#o-logo').checked = opts.logo; $('#o-wave').checked = opts.wave; $('#o-toast').checked = opts.toast;
+    $('#toast-title').value = opts.toastTitle; $('#toast-sub').value = opts.toastSub;
+    $('#toast-title').hidden = $('#toast-sub').hidden = !opts.toast;
+  }
+  document.querySelectorAll('[data-opt]').forEach(g => g.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    opts[g.dataset.opt] = b.dataset.v; save(); syncControls(); refresh();
+  }));
+  [['#headline', 'headline'], ['#subline', 'subline'], ['#toast-title', 'toastTitle'], ['#toast-sub', 'toastSub']].forEach(([s, k]) =>
+    $(s).addEventListener('input', (e) => { opts[k] = e.target.value; save(); refresh(); }));
+  [['#o-logo', 'logo'], ['#o-wave', 'wave'], ['#o-toast', 'toast']].forEach(([s, k]) =>
+    $(s).addEventListener('change', (e) => { opts[k] = e.target.checked; save(); syncControls(); refresh(); }));
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  function renderShots() {
+    const ratio = SCR.h / SCR.w;
+    $('#shots').innerHTML = shots.map((s, i) => {
+      const r = s.img.naturalHeight / s.img.naturalWidth;
+      const tall = r > ratio * 1.01, wide = r < ratio * .97;
+      return `<div class="shot"><img src="${s.url}" alt="">
+        <div style="min-width:0"><div class="nm" title="${esc(s.name)}">${i + 1}. ${esc(s.name)}</div>
+          <div class="sub"><span class="hint">${s.img.naturalWidth}×${s.img.naturalHeight}</span>
+          ${tall ? `<div class="seg sm" role="group" aria-label="Giữ phần" data-shot="${i}">${[['top', 'Đầu'], ['center', 'Giữa'], ['bottom', 'Cuối']].map(([v, l]) =>
+            `<button type="button" data-align="${v}" aria-pressed="${s.align === v}">${l}</button>`).join('')}</div>` : ''}
+          ${wide ? '<span class="hint warn">Ảnh rộng hơn màn hình: hai bên sẽ bị cắt</span>' : ''}</div></div>
+        <button class="btn btn-clear" type="button" data-remove="${i}" aria-label="Xoá ảnh ${i + 1}">Xoá</button></div>`;
+    }).join('');
+    $('#shots-hint').textContent = shots.length ? (shots.length < { single: 1, duo: 2, trio: 3 }[opts.layout] ? 'Máy còn thiếu ảnh sẽ dùng màn hình mẫu.' : 'Ảnh 1 là máy phía trước.') : 'Chưa có ảnh: đang dùng màn hình mẫu dựng bằng token Ekko.';
+  }
+  $('#shots').addEventListener('click', (e) => {
+    const rm = e.target.closest('[data-remove]');
+    if (rm) { const [s] = shots.splice(+rm.dataset.remove, 1); URL.revokeObjectURL(s.url); renderShots(); refresh(); return; }
+    const al = e.target.closest('[data-align]');
+    if (al) { shots[+al.parentElement.dataset.shot].align = al.dataset.align; renderShots(); refresh(); }
+  });
+
+  function addFiles(list) {
+    const files = [...list].filter(f => f.type && f.type.startsWith('image/'));
+    if (!files.length) { toast('Không tìm thấy ảnh. Hãy thử PNG hoặc JPG.', true); return; }
+    files.forEach(f => {
+      const url = URL.createObjectURL(f);
+      loadImg(url).then(img => {
+        if (shots.length >= 3) { URL.revokeObjectURL(shots.pop().url); toast('Tối đa 3 ảnh: ảnh cuối đã được thay.'); }
+        shots.push({ img, url, name: (f.name || 'Ảnh dán').replace(/\.[^.]+$/, ''), align: 'top' });
+        renderShots(); refresh();
+      }).catch(() => { URL.revokeObjectURL(url); toast(`Không đọc được “${f.name || 'ảnh'}”.`, true); });
+    });
+  }
+  const drop = $('#drop'), fileIn = $('#file');
+  drop.addEventListener('click', () => fileIn.click());
+  drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileIn.click(); } });
+  fileIn.addEventListener('change', () => { addFiles(fileIn.files); fileIn.value = ''; });
+  ['dragenter', 'dragover'].forEach(ev => addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach(ev => addEventListener(ev, (e) => { e.preventDefault(); if (ev === 'drop' || !e.relatedTarget) drop.classList.remove('is-over'); }));
+  addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+  document.addEventListener('paste', (e) => {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    const files = [...(e.clipboardData?.items || [])].filter(i => i.kind === 'file').map(i => i.getAsFile()).filter(Boolean);
+    if (files.length) { e.preventDefault(); addFiles(files); }
+  });
+
+  // ---------- export ----------
+  const fileName = () => `ekko-mockup-${opts.size}-${opts.layout}${opts.scale === '2' ? '@2x' : ''}.png`;
+  const blob = async () => { const cv = await render(+opts.scale); return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png')); };
+  $('#download').addEventListener('click', async () => {
+    try {
+      const url = URL.createObjectURL(await blob()), a = document.createElement('a');
+      a.href = url; a.download = fileName(); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000); toast(`Đã tải ${a.download}`);
+    } catch { toast('Không tạo được PNG.', true); }
+  });
+  $('#copy').addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard || !window.ClipboardItem) throw 0;
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob() })]);
+      toast('Đã copy PNG. Dán vào Figma, Slides hoặc Slack.');
+    } catch { toast('Trình duyệt chặn clipboard: hãy dùng "Tải PNG".', true); }
+  });
+
+  let tt;
+  function toast(msg, err = false) {
+    $('#toast-text').textContent = msg; $('#toast').classList.toggle('err', err); $('#toast').classList.add('show');
+    clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('show'), 2600);
+  }
+
+  // Test hook: window.ekkoMockup.render(scale) → canvas
+  window.ekkoMockup = { render, opts, shots, refresh };
+  syncControls(); renderShots(); refresh();
+})();
+</script>
+</body>
+</html>

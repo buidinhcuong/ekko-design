@@ -3,7 +3,9 @@
 This repo is a Claude Code plugin marketplace of **Ekko design skills**.
 
 - Skills live in `plugins/ekko-design/skills/<skill>/SKILL.md` (+ `references/`, `assets/`, `scripts/`).
-- `ekko-design-system` is the foundation. Other design skills reference it for tokens instead of copying values.
+- `ekko-design-system` is the foundation. The other skills (`ekko-social-post`, `ekko-app-mockup`, `ekko-motion`,
+  `ekko-ux-writing`) reference it for tokens instead of copying values. Their HTML templates link the sibling skill's
+  assets via `../../../ekko-design-system/assets/...`, so keep the skills side by side.
 - The token source of truth is `plugins/ekko-design/skills/ekko-design-system/assets/tokens/tokens.json`, exported
   from Figma by `scripts/export-figma.js` (run it through the figma-console MCP `figma_execute` tool). After
   updating it, run `python3 plugins/ekko-design/skills/ekko-design-system/scripts/build_tokens.py`.

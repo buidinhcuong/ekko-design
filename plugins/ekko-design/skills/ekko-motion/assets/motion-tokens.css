@@ -1,0 +1,53 @@
+/*
+ * Ekko motion tokens — PROPOSED BY THE ekko-motion SKILL, NOT FROM FIGMA.
+ * The "[Ekko UI] - Design System" Figma file has no motion variables (tokens.json has none).
+ * Values are aligned with the team's Remotion videos (Video HDSD, 2026) and the FLOW / K-Wave idea.
+ * If Figma ever adds motion variables, those win: replace this file and update references/principles-and-tokens.md.
+ *
+ * Use together with ekko-design-system/assets/tokens/ekko-tokens.css (colors, type, spacing, radius).
+ */
+:root {
+  /* Durations: UI (product) */
+  --motion-duration-xs: 100ms;   /* press feedback, color/state change */
+  --motion-duration-sm: 200ms;   /* hover, toggle, checkbox, tooltip, small fades */
+  --motion-duration-md: 300ms;   /* dropdown, toast, modal, card enter */
+  --motion-duration-lg: 450ms;   /* bottom sheet, page/screen transition */
+  --motion-duration-xl: 600ms;   /* hero entrance, video "rise" (team default) */
+  --motion-duration-count: 1000ms; /* money count-up */
+
+  /* Durations: brand video (at 30 fps) */
+  --motion-video-rise: 600ms;      /* 18 frames: text/element enters */
+  --motion-video-scene-out: 600ms; /* 18 frames: scene fades out */
+  --motion-video-wave-draw: 2000ms;/* 60 frames: K-Wave line draws on */
+
+  /* Easing curves ("flow" family = cubic; GSAP power2 = cubic) */
+  --motion-ease-flow: cubic-bezier(0.65, 0, 0.35, 1);      /* GSAP "power2.inOut" — moving between two states */
+  --motion-ease-flow-out: cubic-bezier(0.33, 1, 0.68, 1);  /* GSAP "power2.out"   — entering, default */
+  --motion-ease-flow-in: cubic-bezier(0.32, 0, 0.67, 0);   /* GSAP "power2.in"    — leaving */
+  --motion-ease-flow-soft: cubic-bezier(0.25, 1, 0.5, 1);  /* GSAP "power3.out"   — long glides, count-up, big type */
+  --motion-ease-settle: cubic-bezier(0.34, 1.25, 0.64, 1); /* ~2% overshoot; GSAP "back.out(1)" (~4%) — success, notification drop */
+  --motion-ease-linear: linear;                             /* loops only: spinner, shimmer, wave drift */
+
+  /* Choreography */
+  --motion-stagger: 60ms;        /* UI lists: per item, cap the total at ~300ms */
+  --motion-stagger-word: 90ms;   /* kinetic type: per word */
+  --motion-distance-sm: 8px;     /* UI enter offset */
+  --motion-distance-md: 16px;    /* UI enter offset, toasts */
+  --motion-scale-from: 0.96;     /* UI scale-in start (never from 0) */
+  --motion-press-scale: 0.97;    /* button press */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    /* Keep feedback, drop travel: movement becomes a short crossfade. */
+    --motion-duration-lg: 200ms;
+    --motion-duration-xl: 200ms;
+    --motion-duration-count: 0ms;
+    --motion-stagger: 0ms;
+    --motion-stagger-word: 0ms;
+    --motion-distance-sm: 0px;
+    --motion-distance-md: 0px;
+    --motion-scale-from: 1;
+    --motion-press-scale: 1;
+  }
+}

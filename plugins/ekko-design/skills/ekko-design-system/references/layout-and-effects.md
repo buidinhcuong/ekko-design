@@ -47,7 +47,8 @@ full-bleed imagery.
 | Mobile (<768) | 4 | 20 | 20 |
 
 - Max content width on web: 1280 (`spacing-1280`); text column ≤ 720.
-- Mobile app: 375–393pt frames, 20 side margin, top bar 64, tab bar per platform.
+- Mobile app: the Ekko app is designed at **402×874** (iPhone 17 frame, in the "[Ekko UI] - User Interface" file);
+  layouts must still work from 375pt wide. 20 side margin, top bar 64, tab bar per platform.
 - Desktop app shell (Figma Page template): **Top bar 64h** (padding 16/32) and **Sidebar 300w**
   (items 40h, padding 8/16, r12) on `bg-primary`. Content area on `bg-secondary` holds `bg-primary` cards.
 - Slides: 1920×1080, 56 margin (see `brand-and-slides.md`).

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="artboard" content="1080x1920">
+<title>Ekko Social Story</title>
+<!--
+  Ekko story · 1080×1920 (9:16) for Facebook / Instagram Stories, Reels cover, TikTok, Zalo
+  Archetype: event / webinar (employer-facing B2B). Background: Midnight. Accent: Lime. Wave: Payday Blue ribbon.
+  Safe zones: keep text, logo and CTA out of the top 250 px and bottom 340 px (story UI: progress bar,
+  avatar, reply bar). For Reels/TikTok keep the bottom 480 px and right 140 px clear too (see references/formats.md).
+  Only decoration (the K-Wave) may run into those zones.
+  The account avatar already shows the Ekko symbol in stories, so this layout leads with the wordmark.
+
+  Paths point at the sibling ekko-design-system skill so this renders inside the repo.
+  When you ship: copy ekko-tokens.css (into tokens/), the fonts/ folder next to tokens/, the icons sprite
+  and the SVGs you use next to this file, then fix the href/src paths.
+
+  Export:  python3 ../../scripts/render.py story-1080x1920.html story.png
+  Review:  python3 ../../scripts/render.py story-1080x1920.html check.png --guides   (shows the unsafe zones)
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<style>
+  :root { --w: 1080px; --h: 1920px; --m: 64px; --safe-top: 250px; --safe-bottom: 340px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-300); font-family: var(--font-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { display: flex; gap: 40px; flex: none; transform-origin: center center; }
+  .artboard { position: relative; width: var(--w); height: var(--h); overflow: hidden; flex: none; }
+  html.render body { display: block; background: transparent; }
+  html.render .stage { display: block; transform: none !important; }
+  html.render .artboard:not(.on) { display: none; }
+  @media print {
+    @page { size: 1080px 1920px; margin: 0; }
+    html, body { height: auto; overflow: visible; background: none; display: block; }
+    .stage { display: block; transform: none !important; }
+    .artboard { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  /* Guides: margin box + platform UI zones (review only) */
+  .guide { position: absolute; pointer-events: none; z-index: 99; display: none; }
+  .guide.margin { left: var(--m); right: var(--m); top: var(--safe-top); bottom: var(--safe-bottom); outline: 2px dashed var(--lime-500); }
+  .guide.ui { left: 0; right: 0; background: var(--black-alpha-50); }
+  .guide.ui.top { top: 0; height: var(--safe-top); }
+  .guide.ui.bottom { bottom: 0; height: var(--safe-bottom); }
+  html.guides .guide { display: block; }
+
+  /* ---- Brand pieces ---- */
+  .em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--accent); }
+  .wave { position: absolute; pointer-events: none; overflow: visible; fill: none; stroke: currentColor; stroke-width: 40; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- This layout ---- */
+  .bg-midnight { background: var(--ekko-midnight); color: var(--base-white); --accent: var(--lime-500); }
+  .safe { position: absolute; left: var(--m); right: var(--m); top: calc(var(--safe-top) + 24px); bottom: calc(var(--safe-bottom) + 24px); display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; justify-content: space-between; }
+  .wordmark { width: 200px; }
+  /* Hashtag/label pill (Brand Guideline "Hashtag Elements": h72 r24 pad 40, icon 32 + Regular 24 on a 1920 page; ×1.1 here) */
+  .pill { height: 80px; padding: 0 40px; border-radius: var(--radius-24); display: inline-flex; align-items: center; gap: 12px; font-size: 28px; line-height: 36px; font-weight: 400; }
+  .pill svg { width: 36px; height: 36px; }
+  .pill.lime { background: var(--lime-500); color: var(--ekko-midnight); }
+  .pill.blue { background: var(--payday-blue-500); color: var(--base-white); }
+  .headline { margin-top: auto; font-size: 96px; line-height: 112px; font-weight: 500; }
+  .sub { margin-top: 32px; font-size: 36px; line-height: 48px; font-weight: 300; max-width: 860px; }
+  .details { margin-top: 56px; margin-bottom: 40px; }
+  .details div { display: grid; grid-template-columns: 200px 1fr; align-items: baseline; padding: 20px 0; border-top: 2px solid var(--payday-blue-800); }
+  .details dt { font-size: 30px; line-height: 38px; font-weight: 300; color: var(--jade-200); }
+  .details dd { font-size: 36px; line-height: 44px; font-weight: 500; }
+  .cta-wrap { margin-top: auto; display: flex; align-items: center; gap: 32px; }
+  .cta { height: 96px; padding: 0 48px; border-radius: var(--radius-24); background: var(--lime-500); color: var(--ekko-midnight);
+         font-size: 36px; line-height: 44px; font-weight: 500; display: inline-flex; align-items: center; gap: 16px; }
+  .cta svg { width: 40px; height: 40px; }
+  .hint { font-size: 30px; line-height: 38px; font-weight: 300; color: var(--jade-200); }
+</style>
+</head>
+<body>
+
+<!-- K-Wave line, copied from ekko-design-system/assets/k-wave/k-wave-line-payday-blue.svg (stroke styles live in .wave) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="k-wave-line" viewBox="-16 -16 1080 282" style="overflow:visible"><path d="M 0.952 75.859 C -12.307 36.140 115.545 -56.841 219.968 48.704 C 319.935 149.747 245.135 295.979 180.111 238.348 C 97.571 165.189 235.295 -14.573 374.604 20.612 C 492.472 50.375 404.896 245.952 555.661 234.144 C 711.222 221.953 753.960 28.398 664.148 25.205 C 571.036 21.900 586.218 214.242 732.648 221.485 C 890.453 229.280 836.966 8.730 1049.337 41.855"/></symbol>
+</svg>
+
+<main class="stage">
+  <section class="artboard bg-midnight" data-artboard>
+    <!-- Thick ribbon: Payday Blue on Midnight; it lives in the bottom UI zone, where decoration is fine -->
+    <svg class="wave" style="left:-260px; top:1590px; width:1700px; height:444px; color:var(--payday-blue-500)"><use href="#k-wave-line"/></svg>
+
+    <div class="safe">
+      <div class="brand">
+        <img class="wordmark" src="../../../ekko-design-system/assets/logos/ekko-primary-lime.svg" alt="ekko">
+        <span class="pill blue"><svg viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-user-group"/></svg>Webinar cho doanh nghiệp</span>
+      </div>
+
+      <h1 class="headline">Giữ chân nhân sự <span class="em">bằng dòng tiền</span> linh hoạt</h1>
+      <p class="sub">Doanh nghiệp giảm nghỉ việc ra sao khi người lao động được nhận phần lương đã làm đúng lúc cần.</p>
+
+      <dl class="details">
+        <div><dt>Ngày</dt><dd>Thứ Năm, 14.01.2027</dd></div>
+        <div><dt>Giờ</dt><dd>15:00 – 16:00</dd></div>
+        <div><dt>Hình thức</dt><dd>Trực tuyến qua Zoom</dd></div>
+      </dl>
+
+      <div class="cta-wrap">
+        <span class="cta">Đăng ký tham dự
+          <svg viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-arrow-right-02"/></svg></span>
+        <span class="hint">Chạm vào link<br>trong story</span>
+      </div>
+    </div>
+
+    <div class="guide ui top"></div><div class="guide ui bottom"></div><div class="guide margin"></div>
+  </section>
+</main>
+
+<script>
+  // ?render=1&slide=N (used by scripts/render.py): one artboard at 1:1. Otherwise scale to fit the window.
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var boards = [].slice.call(document.querySelectorAll('[data-artboard]'));
+    if (q.has('guides')) root.classList.add('guides');
+    if (q.has('print')) return;
+    if (q.has('render')) {
+      var n = Math.min(boards.length, Math.max(1, parseInt(q.get('slide') || '1', 10)));
+      root.classList.add('render');
+      boards.forEach(function (b, i) { b.classList.toggle('on', i === n - 1); });
+      return;
+    }
+    var stage = document.querySelector('.stage');
+    function fit() {
+      var s = Math.min((innerWidth - 48) / stage.offsetWidth, (innerHeight - 48) / stage.offsetHeight, 1);
+      stage.style.transform = 'scale(' + s + ')';
+    }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>

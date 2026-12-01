@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="artboard" content="1080x1080">
+<title>Ekko Social Square</title>
+<!--
+  Ekko social post · 1080×1080 (Facebook / Instagram / LinkedIn / Zalo feed)
+  Archetype: announcement / feature (worker-facing). Background: Payday Blue. Accent: Lime.
+
+  Paths point at the sibling ekko-design-system skill so this renders inside the repo.
+  When you ship: copy ekko-tokens.css (into tokens/), the fonts/ folder next to tokens/, and the
+  logo + K-Wave SVGs you use next to this file, then fix the href/src paths below.
+  data-theme="light" pins the palette: artwork is a fixed bitmap and must not flip with the OS dark mode.
+
+  Export:  python3 ../../scripts/render.py square-1080x1080.html post.png
+  Review:  open in a browser (scales to fit) · add ?guides to see the 64px margin.
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<style>
+  :root { --w: 1080px; --h: 1080px; --m: 64px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-300); font-family: var(--font-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { display: flex; gap: 40px; flex: none; transform-origin: center center; }
+  .artboard { position: relative; width: var(--w); height: var(--h); overflow: hidden; flex: none; }
+  html.render body { display: block; background: transparent; }
+  html.render .stage { display: block; transform: none !important; }
+  html.render .artboard:not(.on) { display: none; }
+  @media print {
+    @page { size: 1080px 1080px; margin: 0; }
+    html, body { height: auto; overflow: visible; background: none; display: block; }
+    .stage { display: block; transform: none !important; }
+    .artboard { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  .guide { position: absolute; inset: var(--m); outline: 2px dashed var(--lime-500); pointer-events: none; z-index: 99; display: none; }
+  html.guides .guide { display: block; }
+
+  /* ---- Brand pieces ---- */
+  .em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--accent); }
+  .logo-white { filter: brightness(0) invert(1); } /* the only allowed recolor (see brand-and-slides.md) */
+  /* Styles inherit into <use>; stroke-width is in the symbol's 1080-wide viewBox units (×1.2 at 1320px wide) */
+  .wave { position: absolute; pointer-events: none; overflow: visible; fill: none; stroke: currentColor; stroke-width: 40; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- This layout ---- */
+  .bg-blue { background: var(--payday-blue-500); color: var(--base-white); --accent: var(--lime-500); }
+  .head { position: absolute; top: var(--m); left: var(--m); right: var(--m); height: 72px; display: flex; align-items: center; justify-content: space-between; }
+  .head .symbol { width: 72px; height: 72px; }
+  .chip { height: 64px; padding: 0 32px; border-radius: var(--radius-24); background: var(--lime-500); color: var(--ekko-midnight);
+          font-size: 30px; line-height: 38px; font-weight: 500; display: inline-flex; align-items: center; }
+  .copy { position: absolute; left: var(--m); right: var(--m); top: 208px; }
+  .headline { font-size: 96px; line-height: 112px; font-weight: 500; }
+  .sub { margin-top: 32px; max-width: 820px; font-size: 36px; line-height: 48px; font-weight: 300; }
+  .foot { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); height: 80px; display: flex; align-items: center; justify-content: space-between; }
+  .cta { height: 80px; padding: 0 40px; border-radius: var(--radius-24); background: var(--base-white); color: var(--payday-blue-500);
+         font-size: 32px; line-height: 40px; font-weight: 500; display: inline-flex; align-items: center; gap: 16px; }
+  .cta svg { width: 36px; height: 36px; }
+  .foot .logo { width: 200px; }
+</style>
+</head>
+<body>
+
+<!-- K-Wave line, copied from ekko-design-system/assets/k-wave/k-wave-line-payday-blue.svg with the stroke styles moved to CSS (.wave) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="k-wave-line" viewBox="-16 -16 1080 282" style="overflow:visible"><path d="M 0.952 75.859 C -12.307 36.140 115.545 -56.841 219.968 48.704 C 319.935 149.747 245.135 295.979 180.111 238.348 C 97.571 165.189 235.295 -14.573 374.604 20.612 C 492.472 50.375 404.896 245.952 555.661 234.144 C 711.222 221.953 753.960 28.398 664.148 25.205 C 571.036 21.900 586.218 214.242 732.648 221.485 C 890.453 229.280 836.966 8.730 1049.337 41.855"/></symbol>
+</svg>
+
+<main class="stage">
+  <section class="artboard bg-blue" data-artboard>
+    <!-- One K-Wave per layout: enters left, exits right, never under text -->
+    <svg class="wave" style="left:-70px; top:600px; width:1180px; height:308px; color:var(--lime-500)"><use href="#k-wave-line"/></svg>
+
+    <header class="head">
+      <img class="symbol logo-white" src="../../../ekko-design-system/assets/logos/ekko-symbol-payday-blue.svg" alt="Ekko">
+      <span class="chip">Tính năng mới</span>
+    </header>
+
+    <div class="copy">
+      <h1 class="headline">Làm hôm nay,<br>nhận lương <span class="em">hôm nay.</span></h1>
+      <p class="sub">Rút phần lương bạn đã làm ngay trên app Ekko. Không phải chờ đến ngày lĩnh lương.</p>
+    </div>
+
+    <footer class="foot">
+      <span class="cta">Tải app Ekko
+        <svg viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-arrow-right-02"/></svg></span>
+      <img class="logo logo-white" src="../../../ekko-design-system/assets/logos/ekko-primary-payday-blue.svg" alt="ekko">
+    </footer>
+    <div class="guide"></div>
+  </section>
+</main>
+
+<script>
+  // ?render=1&slide=N (used by scripts/render.py): one artboard at 1:1. Otherwise scale to fit the window.
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var boards = [].slice.call(document.querySelectorAll('[data-artboard]'));
+    if (q.has('guides')) root.classList.add('guides');
+    if (q.has('print')) return;
+    if (q.has('render')) {
+      var n = Math.min(boards.length, Math.max(1, parseInt(q.get('slide') || '1', 10)));
+      root.classList.add('render');
+      boards.forEach(function (b, i) { b.classList.toggle('on', i === n - 1); });
+      return;
+    }
+    var stage = document.querySelector('.stage');
+    function fit() {
+      var s = Math.min((innerWidth - 48) / stage.offsetWidth, (innerHeight - 48) / stage.offsetHeight, 1);
+      stage.style.transform = 'scale(' + s + ')';
+    }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>

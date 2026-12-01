@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="ekko:size" content="1080x1350">
+<title>Ekko social post: tilted phone (1080×1350)</title>
+<!--
+  Social portrait post 1080×1350 (also works at 1080×1080 / 1080×1920: change the size + positions).
+  Payday Blue background, Lime logo, one thick K-Wave in payday-blue-400, one phone with a subtle
+  3D tilt bleeding off the bottom, one floating toast.
+  Render:  python3 ../../scripts/render.py social-post.html --scale 2
+  Shipping: copy ekko-tokens.css + fonts/ (side by side), the logo SVG, ../frames/*.svg,
+  mockup.css and screen-starter.html next to your file, then fix the paths below.
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  html, body { width: 1080px; height: 1350px; }
+  .canvas { width: 1080px; height: 1350px; }
+  .logo { position: absolute; left: 64px; top: 64px; width: 160px; }
+  h1 { position: absolute; left: 64px; top: 180px; width: 900px; font-size: 80px; line-height: 88px; font-weight: 500; letter-spacing: -0.01em; }
+  .sub { position: absolute; left: 64px; top: 380px; width: 860px; font-size: 30px; line-height: 38px; font-weight: 300; }
+</style>
+</head>
+<body>
+<main class="canvas bg-blue">
+  <svg class="wave" style="left:-80px; top:520px; width:1300px; height:684px" viewBox="0 0 888 467"><!-- k-wave-loop path from ekko-design-system/assets/k-wave/ --><path d="M-107 284.546C-25.4838 201.874 59.479 121.845 159.675 85.4933C197.049 71.9257 264.738 58.9273 264.765 134.348C264.793 195.356 225.765 234.847 189.563 262.882C127.747 310.781 44.7142 352.035 20.5888 451.525C13.5718 480.477 15.3088 514.754 29.9909 538.071C59.8098 585.456 110.763 562.801 145.145 539.576C207.636 497.35 261.953 437.333 312.92 373.938C345.772 333.07 417.541 215.845 468.08 287.887C499.843 333.18 466.757 400.412 444.534 439.609C421.815 479.67 399.468 519.436 378.596 560.947C369.718 578.608 361.06 602.806 370.958 619.476C377.341 630.217 388.908 632.401 399.178 631.74C426.598 629.978 452.309 614.207 476.862 597.831C515.628 571.999 553.553 544.001 591.12 515.232C622.359 491.309 655.28 469.59 683.72 439.866C736.134 385.082 776.554 306.118 784.564 216.671C786.37 196.476 786.439 175.216 779.973 156.783C771.219 131.814 751.34 115.952 730.895 111.802C703.255 106.203 674.621 119.936 653.101 143.711C631.582 167.468 616.624 200.423 606.519 235.122C587.398 300.776 585.261 377.555 609.634 440.05C624.551 478.293 650.248 509.375 680.356 525.238C712.96 542.404 738.864 535.262 769.689 517.123C828.596 482.46 875.22 413.007 888 327.929" stroke-width="150.215" stroke-miterlimit="10"/></svg>
+
+  <img class="logo" src="../../../ekko-design-system/assets/logos/ekko-primary-lime.svg" alt="Ekko">
+  <h1>Cần tiền gấp? <span class="em">Ứng lương</span><br>ngay trên app.</h1>
+  <p class="sub">Phần lương đã làm, nhận về khi bạn cần. Đơn giản, an toàn, tức thì.</p>
+
+  <!-- Subtle tilt: keep each angle at or under 15deg -->
+  <div class="device" style="--s:1.32; left:247px; top:500px">
+    <div class="phone"><div class="body" style="--ry:-12deg; --rx:6deg; --rz:2deg">
+      <div class="screen"><iframe src="screen-starter.html#home" title="Màn hình trang chủ" scrolling="no"></iframe></div>
+      <img class="frame" src="../frames/phone-black.svg" alt="">
+    </div></div>
+  </div>
+  <!-- Floating toast pulled out of the screen (shadow-lg) -->
+  <div class="float" style="--s:1.3; left:600px; top:1130px">
+    <div class="toast"><span class="ok"><svg viewBox="0 0 24 24" fill="none"><path d="M19 6.5L8.5 17.5L5 14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
+      <div><b>Ứng lương thành công</b><span>+1.000.000đ đã về tài khoản</span></div></div>
+  </div>
+</main>
+</body>
+</html>

@@ -6,16 +6,16 @@
   },
   "metadata": {
     "description": "Ekko design skills for Claude: the design system, brand and slides, and more to come.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "ekko-design",
       "source": "./plugins/ekko-design",
-      "description": "Ekko Design System (tokens, components, icons, logos, K-Wave, slide master) for designing Ekko apps, websites, slides and pitch decks.",
-      "version": "1.1.0",
+      "description": "Ekko Design System (tokens, components, icons, logos, K-Wave, slide master) plus skills for social posts, app mockups, motion/video and UX writing.",
+      "version": "1.2.0",
       "category": "design",
-      "tags": ["design-system", "ekko", "figma", "tokens", "slides", "brand"]
+      "tags": ["design-system", "ekko", "figma", "tokens", "slides", "brand", "social", "mockup", "motion", "ux-writing"]
     }
   ]
 }

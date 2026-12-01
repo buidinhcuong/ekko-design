@@ -10,7 +10,11 @@ app, website, dashboard, slide, pitch deck, poster, social post… Mọi màu, f
 
 | Skill | Dùng khi |
 |---|---|
-| [`ekko-design-system`](plugins/ekko-design/skills/ekko-design-system/SKILL.md) | Bất kỳ thiết kế nào cho Ekko: UI app/web (HTML, React, Tailwind, Flutter, Figma) và truyền thông brand (slide, pitch deck, poster, social) |
+| [`ekko-design-system`](plugins/ekko-design/skills/ekko-design-system/SKILL.md) | Bất kỳ thiết kế nào cho Ekko: UI app/web (HTML, React, Tailwind, Flutter, Figma) và truyền thông brand (slide, pitch deck, poster, social). **Nền tảng**, các skill khác lấy token từ đây |
+| [`ekko-social-post`](plugins/ekko-design/skills/ekko-social-post/SKILL.md) | Bài đăng social: Facebook, Instagram, LinkedIn, TikTok, Zalo, YouTube thumbnail, story, carousel, banner, ảnh bìa |
+| [`ekko-app-mockup`](plugins/ekko-design/skills/ekko-app-mockup/SKILL.md) | Đặt màn hình app Ekko vào khung điện thoại cho slide, social, landing page, ảnh App Store / Google Play |
+| [`ekko-motion`](plugins/ekko-design/skills/ekko-motion/SKILL.md) | Chuyển động & video: hoạt ảnh UI, logo reveal, K-Wave động, video hướng dẫn, reel/TikTok (CSS, GSAP, Lottie, Rive, Remotion) |
+| [`ekko-ux-writing`](plugins/ekko-design/skills/ekko-ux-writing/SKILL.md) | Câu chữ trong app (Việt/Anh): nút, lỗi, thông báo, push/SMS, OTP, onboarding, thuật ngữ ứng lương, định dạng tiền & ngày |
 
 Skill `ekko-design-system` gồm:
 - **Token** (302 biến Figma): màu primitive + semantic (light/dark), typography (Bricolage Grotesque + Newsreader 60pt cho chữ nghiêng),
@@ -21,6 +25,16 @@ Skill `ekko-design-system` gồm:
 - **Logo SVG** (primary / secondary / symbol × 4 màu), **K-Wave**, giọng văn, tagline.
 - **Slide master 1920×1080** với 8 layout mẫu, và **UI starter** (dashboard có light/dark).
 - **Script cập nhật**: export từ Figma → `tokens.json` → sinh lại CSS/Tailwind/tài liệu.
+
+Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
+- **`ekko-social-post`**: kích thước & vùng an toàn từng nền tảng, công thức 10 dạng post, K-Wave chạy liền qua carousel,
+  hashtag pill, line text, copy & hashtag theo giọng Ekko. 5 template HTML + `scripts/render.py` xuất PNG/PDF đúng kích thước.
+- **`ekko-app-mockup`**: khung điện thoại riêng của Ekko (4 màu, không dùng hình thiết bị có bản quyền), màn hình mẫu 402×874
+  dựng từ token, công cụ **mockup composer** (kéo thả ảnh chụp màn hình → xuất PNG), template slide/social/App Store (brand v2).
+- **`ekko-motion`**: thang chuyển động đề xuất (thời lượng, easing CSS + GSAP), hoạt ảnh UI, cảnh video (intro, "Bước 1/4", outro
+  "Có Ekko là Ok!"), vùng an toàn Reels/TikTok, âm thanh (-14 LUFS, nhạc có bản quyền), mẫu kịch bản voice, demo GSAP 1920×1080.
+- **`ekko-ux-writing`**: bảng thuật ngữ lấy từ app thật (ứng lương, hạn mức, kỳ lương…), quy tắc "không phải khoản vay",
+  mẫu câu theo component, định dạng `1.000.000đ` / `31/01/2026`, danh sách lỗi câu chữ hiện có trong app, và `lint_copy.py` kiểm tra copy tự động.
 
 ## Cài đặt
 
@@ -60,8 +74,10 @@ Có thể bật *auto-update* cho marketplace này trong `/plugin` → *Marketpl
 
 ### 2. Claude.ai / app Claude (Chat, Cowork)
 
-1. Tải file `ekko-design-system.zip` từ mục **Releases** của repo (hoặc tự tạo bằng `./scripts/package-skills.sh`).
+1. Tải các file `.zip` từ mục **Releases** của repo (hoặc tự tạo bằng `./scripts/package-skills.sh`).
 2. Vào **Settings → Capabilities → Skills** (hoặc *Customize → Skills*) → **Upload skill** → chọn file zip.
+   Luôn upload `ekko-design-system.zip`; các skill còn lại (`ekko-social-post`, `ekko-app-mockup`, `ekko-motion`,
+   `ekko-ux-writing`) upload thêm tuỳ nhu cầu. Chúng cần `ekko-design-system` để lấy token, logo và font.
 3. Bật skill. Từ đó Claude tự dùng khi bạn nhờ thiết kế cho Ekko.
 
 Khi có bản mới thì upload lại file zip mới.
@@ -78,13 +94,18 @@ Skill chỉ là Markdown + file tài nguyên, nên AI nào cũng đọc được
 
 ## Cách dùng (ví dụ prompt)
 
-- "Thiết kế màn hình **rút lương** cho app Ekko (mobile, light + dark), xuất HTML."
+- "Thiết kế màn hình **ứng lương** cho app Ekko (mobile, light + dark), xuất HTML."
 - "Làm **pitch deck 10 slide** giới thiệu Ekko cho nhà đầu tư."
 - "Tạo **landing page** cho tính năng ứng lương bằng React + Tailwind."
 - "Review màn hình này xem có đúng Ekko Design System không." *(đính kèm ảnh)*
 - "Dựng **dashboard HR** trong Figma bằng component của thư viện Ekko."
+- "Làm **carousel 3 slide** Facebook về mẹo quản lý chi tiêu cho công nhân." *(ekko-social-post)*
+- "Đặt 3 ảnh chụp màn hình này vào **khung điện thoại** làm ảnh App Store." *(ekko-app-mockup)*
+- "Dựng **video hướng dẫn ứng lương** dọc 1080×1920 bằng Remotion, kèm kịch bản voice." *(ekko-motion)*
+- "Viết lại **thông báo lỗi** và nội dung nút cho màn hình xác nhận ứng lương." *(ekko-ux-writing)*
 
-Trong Claude Code có thể gọi trực tiếp bằng `/ekko-design:ekko-design-system`.
+Trong Claude Code có thể gọi trực tiếp bằng `/ekko-design:ekko-design-system`, `/ekko-design:ekko-social-post`,
+`/ekko-design:ekko-app-mockup`, `/ekko-design:ekko-motion`, `/ekko-design:ekko-ux-writing`.
 
 ## Cấu trúc repo
 
@@ -94,11 +115,15 @@ ekko-design-skills/
 ├── plugins/ekko-design/
 │   ├── .claude-plugin/plugin.json
 │   └── skills/
-│       └── ekko-design-system/
-│           ├── SKILL.md                 # điểm vào: quy tắc + cheat sheet
-│           ├── references/              # màu, chữ, layout, component, icon, brand & slide, token
-│           ├── assets/                  # tokens (CSS/Tailwind/JSON), logos, k-wave, icons, templates
-│           └── scripts/                 # export-figma.js, build_tokens.py
+│       ├── ekko-design-system/          # nền tảng
+│       │   ├── SKILL.md                 # điểm vào: quy tắc + cheat sheet
+│       │   ├── references/              # màu, chữ, layout, component, icon, brand & slide, token
+│       │   ├── assets/                  # tokens (CSS/Tailwind/JSON), fonts, logos, k-wave, icons, templates
+│       │   └── scripts/                 # export-figma.js, build_tokens.py
+│       ├── ekko-social-post/            # template post + render.py
+│       ├── ekko-app-mockup/             # khung điện thoại, composer, template + render.py
+│       ├── ekko-motion/                 # motion tokens, demo GSAP, tài liệu video/âm thanh
+│       └── ekko-ux-writing/             # thuật ngữ, mẫu câu, lint_copy.py
 ├── scripts/package-skills.sh            # đóng gói .zip cho claude.ai
 ├── docs/CONTRIBUTING.md                 # cập nhật token, thêm skill mới, phát hành
 ├── AGENTS.md                            # hướng dẫn cho AI khi bảo trì repo

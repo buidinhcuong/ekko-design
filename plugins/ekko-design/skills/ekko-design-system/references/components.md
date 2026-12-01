@@ -52,7 +52,7 @@ Icon ↔ label gap 8, icons 20px (sm/md) or 24px (lg/xl).
 
 Rules: one Brand button per view/section. Secondary for the alternative action, Clear for low-emphasis
 actions (Cancel, toolbar). Alert only for destructive confirmations. Labels are sentence case and verb-first
-("Rút lương", "Save changes").
+("Ứng lương", "Save changes"; see ekko-ux-writing for wording).
 
 **Text link:** no padding, radius 4, `text-brand-500` (Secondary type uses `text-secondary`). Sizes md/lg/xl use
 `text-sm/md/lg`. Underline on hover.
@@ -175,7 +175,7 @@ Away `warning-500`, Offline `grey-400`. Optional white outline ring (on avatars)
 card grid gap 24.
 **Mobile app screen**: canvas `bg-secondary` or `bg-primary`, 20 side margin, screen title `display-xs/SemiBold`,
 cards r24, primary CTA = full-width **lg** Brand button (48h) pinned above the safe area.
-**Money amounts (VN)**: `12.000.000đ` or `12.000.000 ₫`, with a dot as the thousands separator. Use tabular figures
+**Money amounts (VN)**: `12.000.000đ` (dot thousands separator, lowercase đ, no space; never "VND"/"VNĐ"/"₫" in the Vietnamese UI, see ekko-ux-writing). Use tabular figures
 (`font-variant-numeric: tabular-nums`) in tables.
 **Empty state**: icon (Duotone Brand style, 48–64), `text-lg/SemiBold` title, `text-sm` `text-secondary` description,
 one Brand button. A Newsreader italic word is allowed here.

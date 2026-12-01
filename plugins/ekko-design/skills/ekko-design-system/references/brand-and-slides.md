@@ -15,6 +15,9 @@ Use this for slides, pitch decks, one-pagers, social posts, posters and any mark
 - **Who for:** first the hardworking Vietnamese workforce (frontline, factory, construction, delivery,
   office), then the enterprises that employ them. B2B2C.
 - **Purpose:** technology for good that democratizes financial services.
+- **Positioning (EN / VI):** "Ekko – Financial wellness and inclusive fintech that paves the way for the future of
+  prosperity." / "Ekko – Công nghệ an sinh tài chính toàn diện - dẫn lối tới tương lai thịnh vượng." Use the Vietnamese line
+  as written in the guideline; don't re-translate it.
 - **Mission:** Ekko exists to *make everyday count*. Break the cycle of living paycheck-to-paycheck.
   "Make every day, pay."
 - **Vision:** Boosting financial wellness and nurturing prosperous workforces across South-East Asian enterprises.
@@ -98,9 +101,22 @@ How to use it:
 - Thick-ribbon backgrounds: a slightly darker tone of the panel color (Jade on Jade, `payday-blue-400` on
   Payday Blue, Payday Blue on Midnight). Text sits on top in Midnight or White with ≥ 4.5:1 contrast.
 - Thin line: Payday Blue over photos/white, or Lime over Midnight/Payday Blue.
-- **Line text:** a short brand phrase set along the wave path, for marketing/social only.
+- **Line text:** a short brand phrase set along the wave path, for marketing/social only. In the guideline it is
+  Bricolage Regular/Medium in Payday Blue on white (or Lime on Payday Blue), one phrase per path, e.g. "Access your
+  earned wages anytime. No more waiting for payday." In HTML/SVG use `<textPath>` on the wave's centre line.
+- **Across a series:** in story sets and carousels one thick wave can run continuously from frame to frame (Lime
+  ribbon on Payday Blue in the guideline's Instagram stories), ending in the wordmark on the last frame.
 - Recolor the SVG fill to the needed brand color. Scale and crop freely, but never distort, skew or
   break the curve.
+
+## Other brand elements
+
+- **Hashtag pills** (guideline "Hashtag Elements"): height 72, radius 24, padding 40/20, a Hugeicons icon + the
+  hashtag without `#` in Bricolage Regular 24. Fills: Lime with Midnight text, Payday Blue with white text, or
+  Midnight with white text. Mix the three fills in a cluster; use them in social posts and event materials.
+- **Glass icons** (guideline "Glass icon", Figma only): frosted 3D icons in Payday Blue / Jade / Lime gradients.
+  They are decorative (floating around a phone mockup, on social posts and covers), never UI icons; in product UI
+  use the Hugeicons set from `icons.md`. Export them from Figma; don't redraw them.
 
 ## Photography
 

@@ -1,9 +1,9 @@
 {
   "name": "ekko-design",
-  "version": "1.1.0",
-  "description": "Ekko Design System (tokens, components, icons, logos, K-Wave, slide master) for designing Ekko apps, websites, slides and pitch decks.",
+  "version": "1.2.0",
+  "description": "Ekko Design System (tokens, components, icons, logos, K-Wave, slide master) plus skills for social posts, app mockups, motion/video and UX writing.",
   "author": {
     "name": "Ekko Design Team"
   },
-  "keywords": ["design-system", "ekko", "figma", "tokens", "slides", "brand"]
+  "keywords": ["design-system", "ekko", "figma", "tokens", "slides", "brand", "social", "mockup", "motion", "ux-writing"]
 }

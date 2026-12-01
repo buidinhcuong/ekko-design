@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekko Brand Sequence</title>
+<!--
+  Ekko brand motion sequence — 1920×1080, scaled to the viewport. Built with GSAP 3.13.0 (pinned).
+  Sequence: K-Wave line draws on → kinetic headline with a Newsreader 60pt italic phrase →
+  scene hands over → logo mask reveal → "Có Ekko là Ok!" → hold.
+
+  PATHS: this demo links straight into the sibling ekko-design-system skill so it works in place.
+  When you ship it, copy into your project:
+    - ekko-design-system/assets/tokens/ekko-tokens.css  AND  ekko-design-system/assets/fonts/ (keep tokens/ and fonts/ side by side)
+    - ekko-motion/assets/motion-tokens.css
+    - ekko-design-system/assets/logos/ekko-primary-lime.svg and ekko-symbol-lime.svg
+  then fix the href/src paths below. The K-Wave path is inlined (copied from
+  ekko-design-system/assets/k-wave/k-wave-line-payday-blue.svg) because an <img> can't be animated.
+
+  URL options:  ?t=3.2  freeze at 3.2 s (for screenshots / frame export)
+                ?reduced=1  preview the prefers-reduced-motion version
+                ?clean=1  hide the control bar (for screen capture)
+  Keys: R = replay, Space = pause/play.
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<link rel="stylesheet" href="../motion-tokens.css">
+<style>
+  :root { --stage-w: 1920px; --stage-h: 1080px; --m: 56px; --bar-h: 72px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-900); color: var(--base-white); font-family: var(--font-primary); overflow: hidden; }
+  body.clean { --bar-h: 0px; }
+
+  /* Stage: fixed 1920×1080 canvas, scaled by JS to fit above the control bar */
+  .viewport { position: fixed; left: 0; right: 0; top: 0; bottom: var(--bar-h); display: grid; place-items: center; }
+  .stage {
+    position: absolute; left: 50%; top: 50%; width: var(--stage-w); height: var(--stage-h);
+    margin-left: calc(var(--stage-w) / -2); margin-top: calc(var(--stage-h) / -2);
+    background: var(--ekko-midnight); overflow: hidden; transform-origin: center center;
+  }
+  /* Hide everything until fonts + logos are ready, so nothing swaps mid-animation */
+  .stage:not(.ready) > * { visibility: hidden; }
+
+  /* K-Wave: one continuous line entering and leaving off the edges */
+  .kwave { position: absolute; left: -200px; top: 600px; width: 2400px; height: auto; overflow: visible; }
+  .kwave path { fill: none; stroke: var(--lime-500); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Scene A: header + headline */
+  .scene { position: absolute; inset: 0; }
+  .symbol { position: absolute; left: var(--m); top: var(--m); width: 54px; height: 54px; }
+  .eyebrow {
+    position: absolute; left: var(--m); top: 236px;
+    font-weight: var(--font-weight-medium); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl);
+    text-transform: uppercase; color: var(--lime-500);
+  }
+  .headline {
+    position: absolute; left: var(--m); top: 290px; width: 1400px;
+    font-weight: var(--font-weight-medium); font-size: 128px; line-height: 1.2; color: var(--base-white);
+  }
+  .headline .line { display: block; }
+  .w { display: inline-block; will-change: transform, opacity; }
+  .em {
+    font-family: var(--font-secondary); font-style: italic; font-weight: var(--font-weight-regular);
+    font-variation-settings: var(--font-secondary-settings); color: var(--lime-500);
+  }
+  .sub {
+    position: absolute; right: var(--m); top: 474px; width: 560px;
+    font-weight: var(--font-weight-light); font-size: var(--font-size-display-xs); line-height: var(--line-height-display-xs);
+    color: var(--jade-200);
+  }
+
+  /* Scene B: logo + tagline */
+  .logo-wrap { position: absolute; left: 50%; top: 180px; width: 520px; margin-left: -260px; }
+  .logo-wrap img { display: block; width: 100%; height: auto; }
+  .tagline {
+    position: absolute; left: 0; right: 0; top: 440px; text-align: center;
+    font-weight: var(--font-weight-medium); font-size: 96px; line-height: 1.2; color: var(--base-white);
+  }
+  .tagline .em { font-size: 104px; } /* Newsreader reads smaller; the DS allows ~5–10% larger */
+  .contact {
+    position: absolute; left: 0; right: 0; top: 582px; text-align: center;
+    font-weight: var(--font-weight-light); font-size: var(--font-size-display-xs); line-height: var(--line-height-display-xs);
+    color: var(--jade-200);
+  }
+
+  /* Control bar (not part of the video frame) */
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar-h);
+    display: flex; align-items: center; gap: var(--spacing-16); padding: 0 var(--spacing-24);
+    font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--grey-400);
+  }
+  body.clean .bar { display: none; }
+  .btn {
+    height: 40px; padding: var(--spacing-8) var(--spacing-16); border: 0; border-radius: var(--radius-14);
+    background: var(--payday-blue-500); color: var(--base-white);
+    font: inherit; font-weight: var(--font-weight-medium); cursor: pointer;
+    transition: background-color var(--motion-duration-sm) var(--motion-ease-flow-out),
+                transform var(--motion-duration-sm) var(--motion-ease-flow-out);
+  }
+  .btn:hover { background: var(--payday-blue-600); }
+  .btn:active { transform: scale(var(--motion-press-scale)); transition-duration: var(--motion-duration-xs); }
+  .btn:focus-visible { outline: none; box-shadow: var(--focus-ring-brand); }
+  .btn.secondary { background: var(--grey-800); color: var(--base-white); }
+  .btn.secondary:hover { background: var(--grey-700); }
+  .time { font-variant-numeric: tabular-nums; color: var(--grey-300); min-width: 7ch; }
+  .note { margin-left: auto; }
+  .note b { color: var(--lime-500); font-weight: var(--font-weight-medium); }
+</style>
+</head>
+<body>
+<div class="viewport">
+  <div class="stage" id="stage" aria-label="Ekko brand animation">
+
+    <!-- K-Wave line (path from ekko-design-system/assets/k-wave/k-wave-line-payday-blue.svg, recolored Lime for Midnight) -->
+    <svg class="kwave" id="kwave" viewBox="-16 -16 1080 282" aria-hidden="true">
+      <path pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"
+        d="M 0.952 75.859 C -12.307 36.140 115.545 -56.841 219.968 48.704 C 319.935 149.747 245.135 295.979 180.111 238.348 C 97.571 165.189 235.295 -14.573 374.604 20.612 C 492.472 50.375 404.896 245.952 555.661 234.144 C 711.222 221.953 753.960 28.398 664.148 25.205 C 571.036 21.900 586.218 214.242 732.648 221.485 C 890.453 229.280 836.966 8.730 1049.337 41.855"/>
+    </svg>
+
+    <section class="scene" id="sceneA">
+      <img class="symbol" src="../../../ekko-design-system/assets/logos/ekko-symbol-lime.svg" alt="">
+      <p class="eyebrow">Ekko · Earned Wage Access</p>
+      <!-- Split by WORD (never by letter: Vietnamese diacritics). The italic phrase is one unit. -->
+      <h1 class="headline">
+        <span class="line"><span class="w">Ứng</span> <span class="w">lương</span></span>
+        <span class="line"><span class="w em" id="emA">linh hoạt.</span></span>
+      </h1>
+      <p class="sub">Nhận trước phần lương đã làm. Dễ dàng, nhanh chóng, mọi lúc mọi nơi.</p>
+    </section>
+
+    <section class="scene" id="sceneB">
+      <div class="logo-wrap" id="logo">
+        <img src="../../../ekko-design-system/assets/logos/ekko-primary-lime.svg" alt="Ekko">
+      </div>
+      <p class="tagline">
+        <span class="w">Có</span> <span class="w">Ekko</span> <span class="w">là</span> <span class="w em" id="emB">Ok!</span>
+      </p>
+      <p class="contact">Make every day, pay. · ekko.vn</p>
+    </section>
+
+  </div>
+</div>
+
+<div class="bar" role="toolbar" aria-label="Playback">
+  <button class="btn" id="replay" type="button">Replay</button>
+  <button class="btn secondary" id="toggle" type="button">Pause</button>
+  <span class="time" id="time">0.0 s</span>
+  <span class="note" id="mode"></span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script>
+(() => {
+  // ---- Proposed Ekko motion scale (see references/principles-and-tokens.md; not from Figma) ----
+  const EASE = { flow: 'power2.inOut', flowOut: 'power2.out', flowIn: 'power2.in', flowSoft: 'power3.out' };
+  const RISE = 0.6;          // s, team default "rise"
+  const WORD_STAGGER = 0.09; // s
+  const DIST = 40;           // px rise at 1920 wide
+
+  const params = new URLSearchParams(location.search);
+  const seekTo = params.has('t') ? parseFloat(params.get('t')) : null;
+  if (params.get('clean') === '1') document.body.classList.add('clean');
+
+  const stage = document.getElementById('stage');
+  const wave = document.querySelector('#kwave path');
+  const $ = (s) => stage.querySelectorAll(s);
+  const timeEl = document.getElementById('time');
+  const toggleBtn = document.getElementById('toggle');
+  const modeEl = document.getElementById('mode');
+
+  // ---- Fit the 1920×1080 stage into the viewport ----
+  const viewport = document.querySelector('.viewport');
+  function fit() {
+    const s = Math.min(viewport.clientWidth / 1920, viewport.clientHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // ---- Timeline ----
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const isReduced = () => params.get('reduced') === '1' || mq.matches;
+  let tl;
+
+  function build(reduced) {
+    if (tl) tl.kill();
+    gsap.set([...$('.scene'), ...$('.scene *'), '#logo', '#kwave'], { clearProps: 'all' });
+    wave.setAttribute('stroke-dashoffset', '1');
+    tl = gsap.timeline({ paused: true, onUpdate: () => { timeEl.textContent = tl.time().toFixed(1) + ' s'; } });
+
+    if (reduced) {
+      // Reduced motion: same story, no travel. Finished wave, short crossfades, holds unchanged.
+      gsap.set(wave, { attr: { 'stroke-dashoffset': 0 } });
+      gsap.set('#sceneB', { autoAlpha: 0 });
+      tl.from('#sceneA', { autoAlpha: 0, duration: 0.2, ease: 'none' }, 0)
+        .to('#sceneA', { autoAlpha: 0, duration: 0.2, ease: 'none' }, 4.6)
+        .to('#sceneB', { autoAlpha: 1, duration: 0.2, ease: 'none' }, 4.8)
+        .set({}, {}, 10);
+      modeEl.innerHTML = 'Mode: <b>reduced motion</b>';
+      return tl;
+    }
+    modeEl.innerHTML = 'Mode: full motion <span aria-hidden="true">·</span> add <b>?reduced=1</b> to preview reduced';
+
+    gsap.set('#sceneB', { autoAlpha: 1 });
+    gsap.set('#logo', { clipPath: 'inset(0% 100% 0% 0%)', autoAlpha: 0, y: 20 });
+    gsap.set('#sceneB .w, #sceneB .contact', { autoAlpha: 0, y: DIST });
+
+    tl
+      // 1. K-Wave draws on (2 s, flow)
+      .to(wave, { attr: { 'stroke-dashoffset': 0 }, duration: 2, ease: EASE.flow }, 0.2)
+      // 2. Header + eyebrow rise
+      .from('#sceneA .symbol', { autoAlpha: 0, y: 20, duration: RISE, ease: EASE.flowOut }, 0.1)
+      .from('#sceneA .eyebrow', { autoAlpha: 0, y: 24, duration: RISE, ease: EASE.flowOut }, 0.4)
+      // 3. Headline word by word; the italic phrase gets an extra beat and a softer, longer rise
+      .from('#sceneA .headline .w:not(.em)', { autoAlpha: 0, y: DIST, duration: RISE, ease: EASE.flowOut, stagger: WORD_STAGGER }, 0.6)
+      .from('#emA', { autoAlpha: 0, y: DIST, duration: 0.9, ease: EASE.flowSoft }, '>-0.25')
+      .from('#sceneA .sub', { autoAlpha: 0, y: 24, duration: RISE, ease: EASE.flowOut }, 1.6)
+      // hold for reading time (≈ 3 s), then the scene leaves together (exits are faster)
+      .to('#sceneA', { autoAlpha: 0, y: -16, duration: 0.45, ease: EASE.flowIn }, 4.6)
+      // 4. The wave keeps flowing: it travels left and sinks a little, never breaks
+      .to('#kwave', { x: -260, y: 60, duration: 3.2, ease: EASE.flow }, 4.6)
+      // 5. Logo: mask wipe in reading direction + fade + small rise. Never scaled non-uniformly, rotated or redrawn
+      .to('#logo', { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: EASE.flow }, 5.1)
+      .to('#logo', { autoAlpha: 1, duration: 0.4, ease: 'none' }, 5.1)
+      .to('#logo', { y: 0, duration: 0.9, ease: EASE.flowOut }, 5.1)
+      // 6. "Có Ekko là Ok!" with the italic word last
+      .to('#sceneB .tagline .w:not(.em)', { autoAlpha: 1, y: 0, duration: RISE, ease: EASE.flowOut, stagger: WORD_STAGGER }, 5.9)
+      .to('#emB', { autoAlpha: 1, y: 0, duration: 0.9, ease: EASE.flowSoft }, '>-0.25')
+      .to('#sceneB .contact', { autoAlpha: 1, y: 0, duration: RISE, ease: EASE.flowOut }, 6.9)
+      // 7. Hold the end frame ≥ 3 s
+      .set({}, {}, 10);
+    return tl;
+  }
+
+  function seek(t) { tl.pause(t); timeEl.textContent = tl.time().toFixed(1) + ' s'; }
+
+  function start() {
+    build(isReduced());
+    stage.classList.add('ready');
+    if (seekTo !== null) { seek(seekTo); toggleBtn.textContent = 'Play'; }
+    else { tl.play(0); toggleBtn.textContent = 'Pause'; }
+  }
+
+  // Follow OS changes to the reduced-motion setting
+  mq.addEventListener('change', start);
+
+  // Controls
+  const replay = () => { tl.play(0); toggleBtn.textContent = 'Pause'; };
+  const toggle = () => {
+    if (tl.progress() === 1) return replay();
+    tl.paused(!tl.paused()); toggleBtn.textContent = tl.paused() ? 'Play' : 'Pause';
+  };
+  document.getElementById('replay').addEventListener('click', replay);
+  toggleBtn.addEventListener('click', toggle);
+  addEventListener('keydown', (e) => {
+    if (e.target.closest('button')) return;
+    if (e.key === 'r' || e.key === 'R') replay();
+    if (e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+
+  // Seek API for frame-by-frame export (e.g. headless Chrome + ffmpeg)
+  window.ekko = { get timeline() { return tl; }, seek, duration: () => tl.duration() };
+
+  // Wait for fonts (Bricolage + Newsreader 60pt) and the logo SVGs before starting
+  const imgs = [...stage.querySelectorAll('img')].map((img) =>
+    img.complete ? Promise.resolve() : new Promise((r) => { img.onload = img.onerror = r; }));
+  const fontsWanted = [
+    document.fonts.load('500 128px "Bricolage Grotesque"', 'Ứng lương'),
+    document.fonts.load('300 24px "Bricolage Grotesque"', 'Nhận'),
+    document.fonts.load('italic 400 128px "Newsreader 60pt"', 'linh hoạt'),
+  ];
+  const timeout = new Promise((r) => setTimeout(r, 3000)); // never block forever on a slow font CDN
+  Promise.race([Promise.all([...imgs, ...fontsWanted, document.fonts.ready]), timeout]).then(start);
+})();
+</script>
+</body>
+</html>

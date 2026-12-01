@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="ekko:size" content="1920x1080">
+<title>Ekko slide: product screens (1920×1080)</title>
+<!--
+  Slide archetype 7 "Product screens" (ekko-design-system references/brand-and-slides.md):
+  Jade background, header row, two staggered phones + one floating toast, 1–2 lines of copy.
+  Render:  python3 ../../scripts/render.py slide-product-screens.html --scale 2
+  Swap a screen: replace an <iframe> with <img src="your-screenshot.png" alt=""> (cover-fit, top aligned).
+  Shipping: copy ekko-tokens.css + fonts/ (side by side), the logo/K-Wave SVGs, ../frames/*.svg,
+  mockup.css and screen-starter.html next to your file, then fix the paths below.
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  html, body { width: 1920px; height: 1080px; }
+  .canvas { width: 1920px; height: 1080px; }
+  /* Header row: same measurements as the DS slide master */
+  .head { position: absolute; top: 56px; left: 56px; right: 56px; height: 54px; color: var(--ekko-midnight); }
+  .head svg { position: absolute; left: 0; top: 0; width: 54px; height: 54px; }
+  .head span { position: absolute; top: 14px; width: 192px; font-weight: 300; font-size: 20px; line-height: 26px; }
+  .head span:nth-of-type(1) { left: 118px; font-weight: 600; }
+  .head span:nth-of-type(2) { left: 374px; }
+  .head span:nth-of-type(3) { left: 630px; }
+  .head span:nth-of-type(4) { left: 886px; }
+  .head .num { left: auto; right: 0; width: auto; }
+  .copy { position: absolute; left: 56px; bottom: 56px; width: 720px; }
+  .copy h1 { font-size: 60px; line-height: 68px; font-weight: 500; }
+  .copy p { margin-top: 24px; font-size: 24px; line-height: 32px; font-weight: 300; max-width: 600px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Ekko symbol from ekko-design-system (fill = currentColor = Midnight here) -->
+  <symbol id="ekko-symbol" viewBox="0 0 189 190"><path fill="currentColor" d="M167.057 97.3356C179.155 97.3356 188.997 87.4414 188.997 75.2798C188.997 63.1181 179.155 53.2209 167.057 53.2209C157.676 53.2209 149.674 59.1835 146.541 67.5257C144.098 66.0827 142.422 63.882 141.544 61.751C140.073 58.1801 139.979 52.8814 144.122 48.7133C144.376 48.4587 147.445 45.0757 147.445 45.0757C156 36.4759 156 22.4803 147.445 13.8804C138.891 5.28056 124.969 5.28359 116.414 13.8804C108.701 21.6376 107.968 33.7659 114.168 42.3839L129.468 27.003C130.828 25.6359 133.032 25.6359 134.392 27.003C135.115 27.7305 135.426 28.6945 135.381 29.6463C135.342 30.4829 135.031 31.3135 134.392 31.9531L96.8173 69.7264V22.0559C96.8203 9.89422 86.9782 0 74.8805 0C62.7829 0 52.9408 9.89422 52.9408 22.0559C52.9408 31.4893 58.872 39.5314 67.1702 42.681C65.7349 45.1363 63.5458 46.8217 61.426 47.7039C57.8739 49.1862 52.603 49.2801 48.4569 45.1121C48.2036 44.8575 44.8385 41.7716 44.8385 41.7716C40.6954 37.6065 35.1833 35.3118 29.3244 35.3118C23.4656 35.3118 17.9535 37.6065 13.8104 41.7716C9.66726 45.9366 7.38463 51.4748 7.38463 57.3677C7.38463 63.2606 9.66726 68.7988 13.8104 72.9638C18.0862 77.2653 23.7068 79.4145 29.3244 79.4145C33.8384 79.4145 38.3434 78.0019 42.1608 75.2252L26.8609 59.8443C25.5009 58.4772 25.5009 56.2582 26.8609 54.8941C27.5846 54.1666 28.5434 53.8544 29.4903 53.8999C30.3225 53.9393 31.1487 54.2515 31.785 54.8941L69.3594 92.6674H21.9398C9.84215 92.6674 0 102.562 0 114.723C0 126.885 9.84215 136.779 21.9398 136.779C31.3206 136.779 39.3234 130.817 42.4563 122.474C44.8988 123.917 46.5753 126.118 47.4528 128.249C48.9243 131.82 49.0178 137.119 44.8746 141.287C44.6214 141.541 41.5517 144.924 41.5517 144.924C32.9971 153.524 32.9971 167.52 41.5517 176.12C45.8275 180.421 51.4481 182.57 57.0658 182.57C62.6834 182.57 68.304 180.421 72.5798 176.12C80.2931 168.365 81.0258 156.234 74.8293 147.619L59.5293 163C58.8478 163.685 57.9583 164.025 57.0658 164.025C56.1732 164.025 55.2837 163.682 54.6022 163C53.8785 162.273 53.5679 161.309 53.6132 160.357C53.6524 159.517 53.963 158.69 54.6022 158.05L92.1767 120.277V167.944C92.1767 180.106 102.019 190 114.116 190C126.214 190 136.056 180.106 136.056 167.944C136.056 158.514 130.125 150.469 121.827 147.319C123.262 144.864 125.451 143.178 127.571 142.296C131.12 140.817 136.394 140.72 140.54 144.888C140.793 145.143 144.162 148.228 144.162 148.228C148.305 152.393 153.814 154.691 159.676 154.691C165.537 154.691 171.047 152.396 175.19 148.228C183.744 139.629 183.744 125.636 175.19 117.036C167.476 109.279 155.409 108.542 146.839 114.775L162.139 130.156C163.499 131.523 163.499 133.742 162.139 135.106C161.458 135.791 160.568 136.13 159.676 136.13C159.618 136.13 159.564 136.1 159.51 136.097C158.678 136.058 157.851 135.745 157.215 135.103L119.641 97.3296H167.057V97.3356ZM117.602 167.944C117.602 169.878 116.043 171.445 114.119 171.445C113.091 171.445 112.178 170.991 111.541 170.278C110.987 169.657 110.637 168.844 110.637 167.944V114.523L117.602 121.526V167.944ZM68.1141 118.224H21.9398C20.016 118.224 18.457 116.657 18.457 114.723C18.457 113.69 18.9093 112.771 19.618 112.132C20.2361 111.574 21.0442 111.222 21.9398 111.222H75.0796L68.1141 118.224ZM71.3978 22.0559C71.3978 20.1219 72.9567 18.5547 74.8805 18.5547C75.9088 18.5547 76.8224 19.0094 77.4587 19.7218C78.0135 20.3432 78.3633 21.1556 78.3633 22.0559V75.4768L71.3978 68.4745V22.0559ZM120.886 71.7756H167.057C168.981 71.7756 170.54 73.3428 170.54 75.2767C170.54 76.3104 170.088 77.2289 169.379 77.8685C168.761 78.4263 167.953 78.7779 167.057 78.7779H113.917L120.883 71.7756H120.886Z"/></symbol>
+</svg>
+
+<main class="canvas bg-jade">
+  <!-- One K-Wave (thick ribbon, Jade-300 on Jade), entering and leaving off the edges -->
+  <svg class="wave" style="left:700px; top:230px; width:1332px; height:700px" viewBox="0 0 888 467"><!-- k-wave-loop path from ekko-design-system/assets/k-wave/ --><path d="M-107 284.546C-25.4838 201.874 59.479 121.845 159.675 85.4933C197.049 71.9257 264.738 58.9273 264.765 134.348C264.793 195.356 225.765 234.847 189.563 262.882C127.747 310.781 44.7142 352.035 20.5888 451.525C13.5718 480.477 15.3088 514.754 29.9909 538.071C59.8098 585.456 110.763 562.801 145.145 539.576C207.636 497.35 261.953 437.333 312.92 373.938C345.772 333.07 417.541 215.845 468.08 287.887C499.843 333.18 466.757 400.412 444.534 439.609C421.815 479.67 399.468 519.436 378.596 560.947C369.718 578.608 361.06 602.806 370.958 619.476C377.341 630.217 388.908 632.401 399.178 631.74C426.598 629.978 452.309 614.207 476.862 597.831C515.628 571.999 553.553 544.001 591.12 515.232C622.359 491.309 655.28 469.59 683.72 439.866C736.134 385.082 776.554 306.118 784.564 216.671C786.37 196.476 786.439 175.216 779.973 156.783C771.219 131.814 751.34 115.952 730.895 111.802C703.255 106.203 674.621 119.936 653.101 143.711C631.582 167.468 616.624 200.423 606.519 235.122C587.398 300.776 585.261 377.555 609.634 440.05C624.551 478.293 650.248 509.375 680.356 525.238C712.96 542.404 738.864 535.262 769.689 517.123C828.596 482.46 875.22 413.007 888 327.929" stroke-width="150.215" stroke-miterlimit="10"/></svg>
+
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Ekko</span><span>Dec 2026</span><span>Sản phẩm</span><span>Ứng lương</span><span class="num">07</span></header>
+
+  <!-- Back phone: request screen -->
+  <div class="device" style="--s:.9; left:960px; top:150px">
+    <div class="phone"><div class="body">
+      <div class="screen"><iframe src="screen-starter.html#withdraw" title="Màn hình yêu cầu ứng lương" scrolling="no"></iframe></div>
+      <img class="frame" src="../frames/phone-midnight.svg" alt="">
+    </div></div>
+  </div>
+  <!-- Front phone: home -->
+  <div class="device" style="--s:.9; left:1336px; top:214px">
+    <div class="phone"><div class="body">
+      <div class="screen"><iframe src="screen-starter.html#home" title="Màn hình trang chủ" scrolling="no"></iframe></div>
+      <img class="frame" src="../frames/phone-midnight.svg" alt="">
+    </div></div>
+  </div>
+  <!-- Floating toast pulled out of the screen (shadow-lg) -->
+  <div class="float" style="--s:1.3; left:1150px; top:760px">
+    <div class="toast"><span class="ok"><svg viewBox="0 0 24 24" fill="none"><path d="M19 6.5L8.5 17.5L5 14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
+      <div><b>Ứng lương thành công</b><span>+1.000.000đ đã về tài khoản</span></div></div>
+  </div>
+
+  <div class="copy">
+    <h1>Làm hôm nay,<br>nhận lương <span class="em">hôm nay.</span></h1>
+    <p>Người lao động ứng phần lương đã làm ngay trên điện thoại, vài chạm là tiền về tài khoản.</p>
+  </div>
+</main>
+</body>
+</html>
