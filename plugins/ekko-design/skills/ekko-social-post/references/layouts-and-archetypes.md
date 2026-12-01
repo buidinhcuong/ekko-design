@@ -97,6 +97,7 @@ grid doesn't turn into one colour block. Keep a series (one carousel, one campai
 | Line | Over White, photos, Payday Blue, Midnight | 24–36 | `k-wave-line-payday-blue.svg` (recolour the stroke) |
 | Ribbon | Payday Blue + Lime, Midnight + Payday Blue (the story look) | 48–64 | same path, thicker stroke |
 | Tone-on-tone panel | Jade + `jade-300`, Payday Blue + `payday-blue-400` | 75–170 | `k-wave-loop-jade.svg`, `k-wave-s-jade.svg` |
+| Line library (15 shapes: bands, heroes, corner marks) | Any background, colour from its pairing table | hairline 8 · line 24 · bold 40 · ribbon 86 | `k-wave/lines/` + `kwave.js`, see `ekko-design-system/references/k-wave.md` |
 
 Gotchas:
 - The two Jade ribbon SVGs draw **past their own viewBox**. As an `<img>` they get cut by a straight edge. Inline

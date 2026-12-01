@@ -45,7 +45,7 @@ CSS file: `assets/motion-tokens.css` (copy it next to `ekko-tokens.css`). The sa
 | `--motion-duration-xl` | 600 ms | 18 | Hero entrance; **video "rise" default** (team `rise()` = 0.6 s) |
 | `--motion-duration-count` | 1000 ms | 30 | Money count-up (800–1200 ms by size of the number) |
 | `--motion-video-scene-out` | 600 ms | 18 | Scene fade-out before the next scene (team: 0.6 s) |
-| `--motion-video-wave-draw` | 2000 ms | 60 | K-Wave line draw-on (team: 0.2 → 2.2 s) |
+| `--motion-video-wave-draw` | 2000 ms | 60 | K-Wave line draw-on (team: 0.2 → 2.2 s). Any shape in `ekko-design-system/assets/k-wave/lines/` works: set `pathLength="1"` on the path, `stroke-dasharray:1`, animate `stroke-dashoffset` 1 → 0 |
 
 Rules of thumb: bigger distance or bigger element = longer duration. Exits ≈ 2/3 of the entrance. Nothing
 in product UI exceeds 450 ms except count-ups and success celebrations; nothing interactive blocks input

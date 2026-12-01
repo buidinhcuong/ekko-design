@@ -95,6 +95,9 @@ Assets in `assets/k-wave/`:
 - `k-wave-line-payday-blue.svg`: a thin looping line, used across photos and over card tops.
 - `k-wave-loop-jade.svg` and `k-wave-s-jade.svg`: **thick ribbon** shapes (Jade-300 tone on a Jade background)
   for background panels.
+- `lines/`: the **line library**, 15 hand-drawn shapes (bands, heroes, corner marks) from the Graphic Design file,
+  with a colour-per-background table, thickness presets, `kwave.js` (HTML), `scripts/kwave.py` (SVG export) and a
+  picker (`lines/preview.html`). **Read `k-wave.md` before placing any of them.**
 
 How to use it:
 - Use **one** wave per layout. It should feel effortless and unbroken, entering and exiting off the edges.
@@ -106,8 +109,8 @@ How to use it:
   earned wages anytime. No more waiting for payday." In HTML/SVG use `<textPath>` on the wave's centre line.
 - **Across a series:** in story sets and carousels one thick wave can run continuously from frame to frame (Lime
   ribbon on Payday Blue in the guideline's Instagram stories), ending in the wordmark on the last frame.
-- Recolor the SVG fill to the needed brand color. Scale and crop freely, but never distort, skew or
-  break the curve.
+- Recolor the stroke to a DS colour that suits the background (table in `k-wave.md`). Set thickness in px at the
+  final size (hairline / line / bold / ribbon). Scale and crop freely, but never distort, skew or break the curve.
 
 ## Other brand elements
 

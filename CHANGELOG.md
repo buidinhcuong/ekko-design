@@ -20,6 +20,11 @@ Sources: the Brand Guideline pages and the "[Ekko UI] - User Interface" Figma fi
 - `ekko-design-system` updates from the Brand Guideline: Vietnamese positioning line, hashtag pills, line text, glass
   icons, one K-Wave running across a story/carousel series; the app is designed at 402×874; money format is
   `12.000.000đ` only, and the button example now says "Ứng lương".
+- **K-Wave line library** in `ekko-design-system` (`assets/k-wave/lines/`, `references/k-wave.md`): 15 hand-drawn
+  shapes from the "[Ekko] - Graphic Design" Figma file as centre-line paths. Colour follows the background (default,
+  allowed and never pairings from DS primitives), thickness is set in px at the final size (hairline / line / bold /
+  ribbon presets). Ships with `kwave.js` (`<svg data-kw data-on data-weight>`), a sprite, the 15 original SVGs,
+  `scripts/kwave.py` (list / export SVG / rebuild) and a picker page (`preview.html`).
 
 ## 1.1.0 (2026-11-23)
 

@@ -23,6 +23,8 @@ Skill `ekko-design-system` gồm:
 - **Spec 60+ component** (Button, Input, Badge, Alert, Toast, Table, Tabs, Sidebar…) đo từ Figma.
 - **4.567 icon** (Hugeicons) có index tìm kiếm, kèm 14 icon SVG thông dụng.
 - **Logo SVG** (primary / secondary / symbol × 4 màu), **K-Wave**, giọng văn, tagline.
+- **Thư viện K-Wave line**: 15 đường vẽ tay từ file Graphic Design, đổi màu theo nền (bảng màu DS) và đổi độ dày
+  (hairline / line / bold / ribbon, tính bằng px). Mở `assets/k-wave/lines/preview.html` để chọn và tải SVG.
 - **Slide master 1920×1080** với 8 layout mẫu, và **UI starter** (dashboard có light/dark).
 - **Script cập nhật**: export từ Figma → `tokens.json` → sinh lại CSS/Tailwind/tài liệu.
 

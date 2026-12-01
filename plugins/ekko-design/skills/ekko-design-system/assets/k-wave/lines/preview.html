@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Wave Lines</title>
+<!-- Picker for the K-Wave line library: choose a shape, background, DS colour and thickness, then copy the snippet
+     or download the SVG. Open straight from disk. Needs ../../tokens/ekko-tokens.css and kwave.js next to it. -->
+<link rel="stylesheet" href="../../tokens/ekko-tokens.css">
+<script src="kwave.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-primary); background: var(--grey-100); color: var(--base-black); padding: 24px; }
+  h1 { font-size: 28px; font-weight: 600; } h1 em { font-family: var(--font-secondary); font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--payday-blue-500); }
+  h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--grey-600); margin: 18px 0 8px; }
+  .wrap { display: grid; grid-template-columns: 380px 1fr; gap: 24px; margin-top: 16px; align-items: start; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .panel { background: var(--base-white); border-radius: 16px; padding: 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--grey-200); background: var(--base-white); border-radius: 999px; padding: 6px 10px 6px 6px; font: 500 13px var(--font-primary); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .chip i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #0002; }
+  .chip.on { border-color: var(--payday-blue-500); box-shadow: 0 0 0 2px var(--payday-blue-200); }
+  .chip.never { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+  .chip small { color: var(--payday-blue-500); font-weight: 600; }
+  .shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .shape { aspect-ratio: 1; border: 1px solid var(--grey-200); border-radius: 10px; display: grid; place-items: center; padding: 6px; cursor: pointer; background: var(--base-white); position: relative; color: var(--payday-blue-500); }
+  .shape svg { width: 100%; height: auto; max-height: 100%; }
+  .shape b { position: absolute; left: 4px; top: 2px; font-size: 10px; color: var(--grey-500); }
+  .shape.on { border-color: var(--payday-blue-500); box-shadow: 0 0 0 2px var(--payday-blue-200); }
+  .row { display: flex; gap: 10px; align-items: center; }
+  input[type=range] { flex: 1; accent-color: var(--payday-blue-500); }
+  select, button { font: 500 14px var(--font-primary); border-radius: 10px; border: 1px solid var(--grey-300); padding: 8px 12px; background: var(--base-white); }
+  button.primary { background: var(--payday-blue-500); color: var(--base-white); border: 0; cursor: pointer; }
+  .stage { background: var(--base-white); border-radius: 16px; padding: 16px; }
+  .viewport { position: relative; width: 100%; overflow: hidden; border-radius: 8px; }
+  .artboard { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; outline: 2px solid var(--grey-200); }
+  .artboard .copy { position: absolute; font-weight: 500; letter-spacing: -.01em; }
+  .artboard .copy em { font-family: var(--font-secondary); font-variation-settings: var(--font-secondary-settings); font-weight: 400; }
+  .artboard svg[data-kw] { position: absolute; }
+  .photo-bg { background: linear-gradient(135deg, #5b5146 0%, #2f3a45 55%, #14181d 100%); }
+  .meta { margin-top: 12px; font-size: 14px; color: var(--grey-600); }
+  pre { margin-top: 10px; background: var(--grey-100); border-radius: 10px; padding: 12px; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+  .matrix { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 24px; }
+  .cell { border-radius: 12px; height: 130px; position: relative; overflow: hidden; padding: 10px 12px; font-size: 12px; font-weight: 600; }
+  .cell svg[data-kw] { position: absolute; right: -16px; bottom: -18px; }
+</style>
+</head>
+<body>
+<h1>K-Wave <em>lines</em></h1>
+<p class="meta">15 shapes from the Brand Guideline file. Colour follows the background, thickness is in px on the final artboard.</p>
+
+<div class="wrap">
+  <div class="panel">
+    <h2>Shape</h2><div class="shapes" id="shapes"></div>
+    <h2>Background</h2><div class="chips" id="bgs"></div>
+    <h2>Line colour</h2><div class="chips" id="colors"></div>
+    <h2>Thickness</h2>
+    <div class="chips" id="weights"></div>
+    <div class="row" style="margin-top:10px"><input type="range" id="px" min="2" max="160" step="1"><b id="pxv"></b></div>
+    <h2>Artboard</h2>
+    <select id="canvas">
+      <option value="1920x1080">Slide 1920 × 1080</option>
+      <option value="1080x1080">Social 1080 × 1080</option>
+      <option value="1080x1350">Social 1080 × 1350</option>
+      <option value="1080x1920">Story 1080 × 1920</option>
+      <option value="402x874">App screen 402 × 874</option>
+    </select>
+  </div>
+
+  <div class="stage">
+    <div class="viewport" id="vp"><div class="artboard" id="ab"><div class="copy" id="copy">Make <em>everyday</em><br>count.</div><svg id="wave"></svg></div></div>
+    <div class="row" style="margin-top:12px; flex-wrap:wrap">
+      <button class="primary" id="dl">Download SVG</button>
+      <button id="cpHtml">Copy HTML</button>
+      <button id="cpCli">Copy CLI command</button>
+      <span class="meta" id="info" style="margin:0"></span>
+    </div>
+    <pre id="snippet"></pre>
+  </div>
+</div>
+
+<h2 style="margin-top:32px">Default colour per background</h2>
+<div class="matrix" id="matrix"></div>
+
+<script>
+const K = EkkoKWave, D = K.data;
+const TEXT = { white: "base-black", "grey-100": "base-black", "payday-blue-50": "ekko-midnight", "payday-blue": "base-white",
+  midnight: "base-white", jade: "ekko-midnight", "jade-100": "ekko-midnight", lime: "ekko-midnight", black: "base-white", photo: "base-white" };
+const EM = { white: "payday-blue-500", "grey-100": "payday-blue-500", "payday-blue-50": "payday-blue-500", "payday-blue": "lime-500",
+  midnight: "lime-500", jade: "payday-blue-500", "jade-100": "payday-blue-500", lime: "payday-blue-500", black: "lime-500", photo: "lime-500" };
+const v = t => `var(--${t})`;
+const st = { kw: "13", on: "midnight", color: null, weight: "line", px: null, canvas: "1920x1080" };
+const $ = id => document.getElementById(id);
+const bgFill = (el, on) => { const b = D.backgrounds[on].bg; el.classList.toggle("photo-bg", !b); el.style.background = b ? v(b) : ""; };
+
+function chips(host, items, onClick) {
+  host.innerHTML = ""; items.forEach(it => { const c = document.createElement("span"); c.className = "chip " + (it.cls || "");
+    c.innerHTML = (it.swatch ? `<i style="background:${it.swatch}"></i>` : "") + it.label + (it.tag ? ` <small>${it.tag}</small>` : "");
+    if (!it.cls?.includes("never")) c.onclick = () => onClick(it.key); host.append(c); });
+}
+
+function render() {
+  const bg = D.backgrounds[st.on], color = st.color || bg.default;
+  const [W, H] = st.canvas.split("x").map(Number), S = Math.min(W, H);
+  const px = st.px ?? +(D.weights[st.weight].ratio * S).toFixed(1);
+  // controls
+  [...$("shapes").children].forEach(c => c.classList.toggle("on", c.dataset.id === st.kw));
+  chips($("bgs"), Object.keys(D.backgrounds).map(k => ({ key: k, label: k, swatch: D.backgrounds[k].bg ? v(D.backgrounds[k].bg) : "linear-gradient(135deg,#5b5146,#14181d)", cls: k === st.on ? "on" : "" })),
+    k => { st.on = k; st.color = null; render(); });
+  const order = [bg.default, ...bg.also, ...Object.keys(D.colors).filter(c => c !== bg.default && !bg.also.includes(c))];
+  chips($("colors"), order.map(c => ({ key: c, label: c, swatch: v(c), tag: c === bg.default ? "default" : bg.also.includes(c) ? "ok" : "",
+    cls: (c === color ? "on " : "") + (bg.never.includes(c) ? "never" : "") })), k => { st.color = k; render(); });
+  chips($("weights"), Object.keys(D.weights).map(k => ({ key: k, label: `${k} · ${(D.weights[k].ratio * S).toFixed(0)}px`, cls: st.px == null && k === st.weight ? "on" : "" })),
+    k => { st.weight = k; st.px = null; render(); });
+  $("px").value = px; $("pxv").textContent = px + " px";
+  // artboard
+  const ab = $("ab"), vp = $("vp"), l = D.lines.find(x => x.id === st.kw);
+  ab.style.width = W + "px"; ab.style.height = H + "px"; bgFill(ab, st.on);
+  const scale = vp.clientWidth / W; vp.style.height = Math.min(H * scale, 720) + "px";
+  const s2 = Math.min(scale, 720 / H); ab.style.transform = `scale(${s2})`; ab.style.left = (vp.clientWidth - W * s2) / 2 + "px";
+  const copy = $("copy"); copy.style.cssText = `left:${S * .06}px; top:${S * .08}px; font-size:${S * .085}px; line-height:1.08; color:${v(TEXT[st.on])}`;
+  copy.querySelector("em").style.color = v(EM[st.on]);
+  const wave = $("wave"), fam = l.family;
+  // keep the wave clear of the copy: marks sit in the bottom-right corner, bands run along the bottom edge
+  const ww = fam === "mark" ? S * .5 : fam === "hero" ? Math.min(W * .75, H * .85 * l.w / l.h) : Math.min(W * 1.08, H * .5 * l.w / l.h);
+  wave.removeAttribute("style"); wave.setAttribute("data-kw", st.kw); wave.dataset.on = st.on; wave.dataset.color = color; wave.dataset.stroke = px;
+  wave.style.width = ww + "px";
+  const wh = ww * l.h / l.w;
+  if (fam === "mark") Object.assign(wave.style, { right: -ww * .12 + "px", bottom: -wh * .1 + "px" });
+  else if (fam === "hero") Object.assign(wave.style, { right: -ww * .1 + "px", bottom: -wh * .12 + "px" });
+  else Object.assign(wave.style, { left: -W * .04 + "px", bottom: -wh * .1 + "px" });
+  K.mount(ab);
+  // snippet
+  const html = `<svg data-kw="${l.id}" data-on="${st.on}"${st.color ? ` data-color="${color}"` : ""} ${st.px == null ? `data-weight="${st.weight}" data-canvas="${st.canvas}"` : `data-stroke="${px}"`} style="position:absolute; width:${Math.round(ww)}px"></svg>`;
+  const cli = `python3 scripts/kwave.py svg ${l.name} --on ${st.on}${st.color ? " --color " + color : ""} --stroke ${px} --width ${Math.round(ww)} -o k-wave-${l.name}.svg`;
+  $("snippet").textContent = html; $("snippet").dataset.cli = cli;
+  $("info").textContent = `${l.id} ${l.name} · ${color} on ${st.on} · ${px}px at ${Math.round(ww)}px wide`;
+}
+
+// shapes grid
+D.lines.forEach(l => { const d = document.createElement("div"); d.className = "shape"; d.dataset.id = l.id; d.title = `${l.id} ${l.name} (${l.family})`;
+  d.innerHTML = `<b>${l.id}</b>` + K.svg(l.id, { color: "payday-blue-500", stroke: 4, width: 120 }); d.onclick = () => { st.kw = l.id; render(); }; $("shapes").append(d); });
+$("px").oninput = e => { st.px = +e.target.value; render(); };
+$("canvas").onchange = e => { st.canvas = e.target.value; render(); };
+$("dl").onclick = () => { const l = D.lines.find(x => x.id === st.kw), c = st.color || D.backgrounds[st.on].default, [W, H] = st.canvas.split("x").map(Number);
+  const px = st.px ?? +(D.weights[st.weight].ratio * Math.min(W, H)).toFixed(1), ww = parseFloat($("wave").style.width);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([K.svg(l.id, { color: c, stroke: px, width: ww })], { type: "image/svg+xml" }));
+  a.download = `k-wave-${l.id}-${l.name}-${c}-${px}px.svg`; a.click(); };
+$("cpHtml").onclick = () => navigator.clipboard?.writeText($("snippet").textContent);
+$("cpCli").onclick = () => navigator.clipboard?.writeText($("snippet").dataset.cli);
+addEventListener("resize", render);
+
+// pairing matrix: default colour per background, line weight on a 1080 canvas scaled into the cell
+Object.entries(D.backgrounds).forEach(([k, b]) => { const c = document.createElement("div"); c.className = "cell"; bgFill(c, k);
+  c.style.color = v(TEXT[k]); c.innerHTML = `${k} → ${b.default}<br><span style="font-weight:400;opacity:.8">also ${b.also.join(", ")}</span>` +
+    `<svg data-kw="13" data-on="${k}" data-stroke="6" style="width:190px"></svg>`; $("matrix").append(c); });
+K.mount($("matrix"));
+render();
+</script>
+</body>
+</html>

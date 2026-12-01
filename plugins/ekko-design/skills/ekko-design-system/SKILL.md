@@ -16,6 +16,7 @@ whether it is an app screen or a pitch deck, uses the same tokens. If a value is
 |---|---|
 | App / web UI, dashboard, component, HTML/React/Tailwind/Flutter code | `color-usage.md`, `typography.md`, `layout-and-effects.md`, `components.md` |
 | Slides, pitch deck, presentation, one-pager, poster, social post | `brand-and-slides.md`, `color-usage.md`, `typography.md` |
+| Anything with a K-Wave (choosing a shape, its colour on a background, its thickness) | `k-wave.md` |
 | Anything that needs an icon | `icons.md` |
 | You need an exact value that isn't in the cheat sheet below | `tokens.md` (generated, has every token) |
 | Building in Figma itself | `components.md` → "Working inside Figma", plus `component-inventory.md` for variant names and keys |
@@ -137,6 +138,7 @@ references/
   components.md               every component: variants, sizes, states, specs
   icons.md                    icon set (4,500+), styles, finding & using icons
   brand-and-slides.md         logo, K-Wave, voice & tone, slide master & deck recipes
+  k-wave.md                   K-Wave line library: 15 shapes, colour per background, thickness, placing, code
   tokens.md                   GENERATED: every token value
   component-inventory.md      GENERATED: every Figma component set, its variants and key
 assets/
@@ -150,9 +152,11 @@ assets/
   icons/*.svg                 common UI icons (Stroke, currentColor) + _sprite.svg
   logos/*.svg                 primary / secondary / symbol × 4 colors + wordmark with K-Wave tail
   k-wave/*.svg                K-Wave shapes for brand layouts
+  k-wave/lines/               line library: k-wave-lines.json (source), 15 SVGs, sprite, kwave.js, preview.html
   templates/ui-starter.html   product UI starter using the tokens
   templates/slide-template.html  1920×1080 deck master
 scripts/
   export-figma.js             re-export tokens from Figma
   build_tokens.py             regenerate CSS/Tailwind/tokens.md from tokens.json
+  kwave.py                    K-Wave lines: list, export a recoloured SVG at a px thickness, rebuild assets
 ```
