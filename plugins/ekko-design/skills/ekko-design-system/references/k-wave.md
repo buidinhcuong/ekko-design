@@ -84,6 +84,11 @@ artboard's short side S:
 - **One wave per artboard.** It enters and leaves off the edges and never runs behind text. The exception is a
   tone-on-tone ribbon behind Midnight or White text that still passes 4.5:1.
 - Scale uniformly. Never stretch, skew, mirror into a new shape, cut the line in two or join two shapes.
+- **Background wave** (section dividers, covers): one band shape that enters at the left edge and leaves at the right
+  edge (`triple-loop`, `twin-curl`, `zigzag-loops`, `meander`), scaled to ~2060 px wide on a 1920 slide, stroke 90–120,
+  in a tone one step from the background: `payday-blue-400` or `600` on Payday Blue, `payday-blue-800` on Midnight,
+  `jade-300` on Jade, `lime-300` on Lime. It sits behind the text (`<svg class="bg-wave" …>`, z-index 0) because the
+  contrast is low. See `slide-layouts.md` L06.
   You may rotate a whole shape in steps of 90° and crop it with the artboard edge.
 - Keep clear space from the logo (⅓ of the logo height) and out of the margins where text lives.
 - Bands go along the bottom or the top edge. Heroes go in the half opposite the headline. Marks go in the corner

@@ -102,6 +102,9 @@
   border: 1.5px solid currentColor; font-size: 18px; font-weight: 500; white-space: nowrap; }
 .pill.sm { height: 34px; padding: 0 14px; font-size: 15px; }
 .pill.fill { background: var(--lime-500); border-color: var(--lime-500); color: var(--ekko-midnight); }
+.pill.light { background: var(--base-white); border-color: var(--base-white); color: var(--ekko-midnight); }
+.circ { display: inline-grid; place-items: center; width: 1em; height: 1em; border: 2px solid currentColor; border-radius: 50%; vertical-align: middle; }
+.circ .arw { width: .34em; height: .34em; }
 .pill.blue { background: var(--payday-blue-500); border-color: var(--payday-blue-500); color: var(--base-white); }
 .dotline { position: relative; border-top: 1px solid var(--line); }
 .dotline > * { position: relative; padding-top: 28px; }
@@ -199,9 +202,12 @@
   "cta cta cta . . . num num num num num num"
   ". . . . . . num num num num num num"
   "title title title title title title title lead lead lead lead lead"; }
-.L-section-number .a-num { font-size: 520px; line-height: .78; font-weight: 300; letter-spacing: -.06em; text-align: right; margin-right: -12px; color: var(--accent); }
+.L-section-number .a-num { font-size: 520px; line-height: .78; font-weight: 300; letter-spacing: -.06em; text-align: right; margin-right: -12px; color: var(--ink); }
 .L-section-number .a-title { align-self: end; }
-.L-section-number .a-lead { align-self: end; padding-bottom: 12px; }
+.L-section-number .a-lead { align-self: end; padding-bottom: 12px; text-align: right; }
+.L-section-number .a-lead .kicker { display: block; margin-bottom: 28px; font-size: 14px; letter-spacing: .08em; color: var(--muted); }
+/* Background wave: one tone-on-tone K-Wave from the left edge to the right edge, behind everything */
+.slide svg[data-kw].bg-wave { z-index: 0; }
 
 /* L07 statement-fade: one big statement whose tail fades, metrics on a dotted rule */
 .L-statement-fade .body { grid-template-rows: auto 1fr auto; grid-template-areas:

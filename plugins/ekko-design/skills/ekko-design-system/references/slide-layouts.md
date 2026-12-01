@@ -21,7 +21,7 @@ everything here is rebuilt with Ekko tokens, Bricolage + Newsreader italic and t
    nothing beside it is a layout, not a gap.
 4. **Numbering as decoration:** `01.`, `(01)`, `01/`, `N°007`, page numbers in the header. Use the same style
    throughout a deck.
-5. **Small devices:** ↗ arrows (`.arw`), outline pills (`.pill`), corner crop marks (`.crop`), dots on a rule
+5. **Small devices:** ↗ arrows (`.arw`, or circled with `.circ`), outline or light pills (`.pill`, `.pill.light`), corner crop marks (`.crop`), dots on a rule
    (`.dotline`), and a text tail that fades (`.fade .off`). Use at most two of them per slide.
 6. **Photos bleed or sit on the grid.** A photo either runs off one or two edges (cover-split, split-media,
    editorial, image-band) or fills exact grid cells (gallery-row, bento). It never floats.
@@ -76,7 +76,7 @@ Type: `mega` (set `--mega`, 200–320 px), `d-160 d-128 d-96 d-72 d-60 d-48`, `t
 | L03 | `L-intro-statement` | Intro, positioning, "how we work" | Small title (3 cols), statement ≤ 25 words (d-72/96), 4 short facts on rules | How We Work, Porto & Co. |
 | L04 | `L-contents-index` | Agenda / table of contents | 4–6 entries, 1–3 words each, page numbers. Dim skipped ones with `.off` | 03 Introduction / 07 Scope… |
 | L05 | `L-contents-split` | Detailed contents | Title left, 2×2 groups with ≤ 5 sub-items | Table of Contents, Contents grid |
-| L06 | `L-section-number` | Section divider | Pill, numeral (520 px), title ≤ 4 words, ≤ 25-word line, optional K-Wave in the empty top-left | Section Name 01, (1) Extended Play |
+| L06 | `L-section-number` | Section divider | Light pill "SECTION 1", numeral (520 px, ink colour), title ≤ 4 words on 2 lines + circled ↙ (`.circ`), tiny kicker + ≤ 25-word line right-aligned. Background: one tone-on-tone K-Wave edge to edge (`svg.bg-wave`, e.g. `payday-blue-400` on Payday Blue, stroke 90–120) | Section Name 01, (1) Extended Play |
 | L07 | `L-statement-fade` | The one big claim, the solution | Statement ≤ 22 words with the tail in `.off`, 3 metrics on a dotted rule, page tag | "Unlike traditional tools…", Make data-driven decisions |
 | L08 | `L-hero-number` | One stat that matters | Title ≤ 4 words, a figure of ≤ 5 characters, ≤ 20-word caption, photo right | Sky Bridge 58.4 m, 64% bar |
 | L09 | `L-kpi-grid` | Numbers overview | 3–6 KPIs (`--cols` 3), label ≤ 4 words | 16:9 grid credibility, $35K/$500K |
@@ -111,7 +111,7 @@ Type: `mega` (set `--mega`, 200–320 px), `d-160 d-128 d-96 d-72 d-60 d-48`, `t
 | Condensed display fonts, monospace captions | Bricolage only. Mega = weight 600, tracking −0.045em. Captions are Bricolage 16. One Newsreader italic phrase per slide |
 | Red / pink / olive / black palettes | Ekko backgrounds only (White, Paper, Midnight, Payday Blue, Jade, Lime). Accent = Payday Blue on light, Lime on dark |
 | Black-and-white fashion photography | Warm, natural photos of real workers, HR teams and workshops. Duotone is allowed only in Payday Blue |
-| Decorative 3D shapes, grain, gradients | The K-Wave line library (`k-wave.md`): one wave per slide, in the empty part of the grid, never behind text |
+| Decorative 3D shapes, grain, gradients | The K-Wave line library (`k-wave.md`): one wave per slide, in the empty part of the grid, never behind text. Exception: a **background wave** (`.bg-wave`) that runs edge to edge in a tone 1 step lighter/darker than the background (Payday Blue → `payday-blue-400`/`600`, Midnight → `payday-blue-800`, Jade → `jade-300`), 90–120 px thick, low contrast so text on top still reads |
 | Tiny 10–12 px text | Minimum 16 px on a 1920 slide (≈ 9 pt at 100%). Body 20–24 |
 | "Lorem ipsum", placeholder logos | Real Ekko copy. Money as `1.000.000đ`, never "loan" for an advance (see `ekko-ux-writing`) |
 
