@@ -83,7 +83,7 @@ Type: `mega` (set `--mega`, 200–320 px), `d-160 d-128 d-96 d-72 d-60 d-48`, `t
 | L10 | `L-columns-numbered` | Benefits, offerings, pillars | 3–4 columns (`--cols`), each: arrow + 01., title ≤ 3 words, ≤ 15 words, optional image strip | Product/Service Offerings |
 | L11 | `L-editorial` | Case study, publication, quote with source | Kicker, headline ≤ 14 words, 1 big image bleeding bottom-left, 2 short paragraphs, mark/logo | Modernism, Midcentury, Brutalist |
 | L12 | `L-image-band` | Trust, place, context | Title + side note, full-width photo band, 3 columns ≤ 30 words each | Form Follows Function, Brutalist Architecture, Tennis |
-| L13 | `L-split-media` (+`.flip`) | Feature + list, app/dashboard showcase | Title ≤ 8 words, 3–4 ruled items, CTA pill, media half (photo, phones, dashboard) | Select the model, Discover, Our Studio |
+| L13 | `L-split-media` (+`.flip`, `.bottom`) | Feature + list, app/dashboard showcase | Title ≤ 8 words, 3–4 ruled items, CTA pill, media half (photo, phones, dashboard) | Select the model, Discover, Our Studio |
 | L14 | `L-gallery-row` | Photos from events, products, portfolio | Title + lead, 4–5 images (`--cols`, `--h`) with captions | Works, Clients, Notes on design, FILES/assets |
 | L15 | `L-device-row` | App flows | 3–5 phones (`--cols`), captions ≤ 3 words on a dotted rule | product card rows |
 | L16 | `L-index-cells` | Overview hub, recognition, categories | Mega word, 3–4 cells with ↗ headers, 2 panels | Identifont |
@@ -124,6 +124,7 @@ Type: `mega` (set `--mega`, 200–320 px), `d-160 d-128 d-96 d-72 d-60 d-48`, `t
 - [ ] One italic emphasis, one K-Wave, at most two devices (arrow, pill, crop marks, dots, fade)
 - [ ] Rhythm: light and brand backgrounds alternate, no layout three times in a row, a section divider every 4–7 slides
 - [ ] Header row on every slide except full-bleed covers and closers. Page numbers continuous
+- [ ] Text-only half of a split slide: use `.bottom` so kicker, title and list sit together on the bottom margin
 - [ ] **Balance check:** render the slide and look for an empty band taller than ~25% of the slide. Fill it by scaling up
       first: list text to 30–36, quotes and panel text to 48, KPI figures to 88–104, logo tiles to 80–170 px tall, donuts
       to 250–300. Add content only if the slide is still empty after that. Re-check that nothing wraps into an extra
