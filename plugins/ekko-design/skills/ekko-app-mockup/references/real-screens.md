@@ -91,19 +91,28 @@ only with the user's OK · **money** = fee and net amount can be changed (see `s
 | `home/home-26--1-102757` | Trang chủ, kỳ hạn mức tiếp theo 12/11 | Home - 26 (`1:102757`) | 390×844 |  |
 | `home/home-25--1-102805` | Trang chủ, khả dụng 6.000.000đ, đã cấp 6.000.000đ | Home - 25 (`1:102805`) | 390×844 |  |
 
-## ỨNG LƯƠNG
+## ỨNG LƯƠNG Có khuyến mãi
 
 | File | Shows | Figma frame | Size (pt) | Flags |
 |---|---|---|---|---|
 | `ung-luong/ung-luong--1-103538` | Yêu cầu ứng lương, chưa nhập số tiền | Ứng lương (`1:103538`) | 390×844 | money |
 | `ung-luong/ung-luong--1-103547` | Yêu cầu ứng lương 1.000.000đ, khuyến mãi phí | Ứng lương (`1:103547`) | 390×844 | money |
 | `ung-luong/ung-luong--1-103556` | Yêu cầu ứng lương 1.000.000đ, khuyến mãi phí | Ứng lương (`1:103556`) | 390×844 | money |
-| `ung-luong/ung-luong--1-103565` | Yêu cầu ứng lương 1.000.000đ, khuyến mãi phí | Ứng lương (`1:103565`) | 390×844 | money |
 | `ung-luong/ung-luong--1-103581` | Xác nhận yêu cầu ứng lương | Ứng lương (`1:103581`) | 390×844 | money |
-| `ung-luong/ung-luong--1-103587` | Ứng lương thành công, ủng hộ Ekko | Ứng lương (`1:103587`) | 390×876 | money |
 | `ung-luong/ung-luong--1-103593` | Ứng lương thành công | Ứng lương (`1:103593`) | 390×844 | money |
 | `ung-luong/login-5--1-103598` | Xác nhận mật khẩu trước khi ứng | Login - 5 (`1:103598`) | 390×844 |  |
 | `ung-luong/login-6--1-103604` | Xác nhận mật khẩu (đã nhập) | Login - 6 (`1:103604`) | 390×844 |  |
+
+## ỨNG LƯƠNG Có phí
+
+| File | Shows | Figma frame | Size (pt) | Flags |
+|---|---|---|---|---|
+| `ung-luong-co-phi/ung-luong--2-302273` | Yêu cầu ứng lương, chưa nhập số tiền (có phí) | Ứng lương (`2:302273`) | 390×844 | money |
+| `ung-luong-co-phi/ung-luong--2-302287` | Yêu cầu ứng lương 1.000.000đ, có phí, không khuyến mãi | Ứng lương (`2:302287`) | 390×844 | money |
+| `ung-luong-co-phi/ung-luong--2-302302` | Xác nhận yêu cầu ứng lương, có phí, không khuyến mãi | Ứng lương (`2:302302`) | 390×844 | money |
+| `ung-luong-co-phi/ung-luong--2-302313` | Ứng lương thành công, có phí | Ứng lương (`2:302313`) | 390×844 | money |
+| `ung-luong-co-phi/login-8--2-302318` | Xác nhận mật khẩu trước khi ứng | Login - 8 (`2:302318`) | 390×844 |  |
+| `ung-luong-co-phi/login-9--2-302324` | Xác nhận mật khẩu (đã nhập) | Login - 9 (`2:302324`) | 390×844 |  |
 
 ## Show Promotions card
 
@@ -315,7 +324,6 @@ only with the user's OK · **money** = fee and net amount can be changed (see `s
 | File | Shows | Figma frame | Size (pt) | Flags |
 |---|---|---|---|---|
 | `thanh-toan/thanh-toan--2-297793` | Thanh toán: hợp đồng thanh toán của bạn | Thanh toán (`2:297793`) | 390×844 |  |
-| `thanh-toan/thanh-toan--2-297846` | Thanh toán: hóa đơn mới, lịch sử | Thanh toán (`2:297846`) | 390×844 |  |
 | `thanh-toan/thanh-toan--2-297873` | Tiền điện: chọn nhà cung cấp | Thanh toán (`2:297873`) | 390×844 |  |
 | `thanh-toan/thanh-toan--2-297906` | Hóa đơn đã lưu | Thanh toán (`2:297906`) | 390×844 |  |
 | `thanh-toan/thanh-toan--2-297945` | Hóa đơn đã lưu (trống) | Thanh toán (`2:297945`) | 390×844 |  |

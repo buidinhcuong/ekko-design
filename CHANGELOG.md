@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.7.1 (2026-12-02)
+
+- **Screens updated from the new Figma export.** `ekko-app-mockup` now has 175 real screens. The ỨNG LƯƠNG flow is split
+  like the design file: **Có khuyến mãi** (`ung-luong/`, with the 100% fee promotion) and **Có phí**
+  (`ung-luong-co-phi/`, 6 new screens with no promotion badge).
+- The fee (phí giao dịch) and net amount (tổng thực nhận) stay the only flexible values. Use the Có phí screens
+  when a mockup shows a fee; the UI itself is never edited.
+- Fee and net positions re-measured from the Figma file (the request screens' fee row moved up).
+- Removed 3 screens that were deleted from the design (`1:103565`, `1:103587`, `2:297846`). "Khoản phải trả"
+  screens stay excluded.
+- `import_screens.py` handles frames duplicated in Figma (same export suffix) with an `export` field, and lists
+  exports missing from the catalog.
+
 ## 1.7.0 (2026-12-02)
 
 - **Mockups use the real app only.** `ekko-app-mockup` now ships 172 real screens exported at 3× from the design file

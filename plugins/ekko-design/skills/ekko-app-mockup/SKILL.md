@@ -1,13 +1,13 @@
 ---
 name: ekko-app-mockup
-description: Present Ekko app screens inside phone frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 174 real screens exported from the Ekko app design (Ekko Screens.fig) with an index; mockups may only show these real screens (never invented or edited UI, only the salary-advance fee and net amount may change). Covers placing and cropping screens (never stretched, status bar kept), composition recipes (single, duo, trio, tilted, a floating crop of a real screen, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export (browser composer or headless-Chrome script). Ships a generic phone frame (SVG), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
+description: Present Ekko app screens inside phone frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 175 real screens exported from the Ekko app design (Ekko Screens.fig) with an index; mockups may only show these real screens (never invented or edited UI, only the salary-advance fee and net amount may change). Covers placing and cropping screens (never stretched, status bar kept), composition recipes (single, duo, trio, tilted, a floating crop of a real screen, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export (browser composer or headless-Chrome script). Ships a generic phone frame (SVG), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
 ---
 
 # Ekko App Mockup
 
 Ekko's app screens are the product's best ad: they show a worker getting paid today. This skill puts those
 screens into a clean, generic phone frame and composes them for decks, social, the web and the stores.
-The screens themselves are **the real app**: 174 screens exported from the design file *Ekko Screens.fig*, in
+The screens themselves are **the real app**: 175 screens exported from the design file *Ekko Screens.fig*, in
 `assets/screens/`, listed in `references/real-screens.md`.
 **Read `ekko-design-system` first** (at least its `SKILL.md` and `references/brand-and-slides.md`): every color,
 font, radius, shadow, logo and K-Wave here comes from it. This skill adds the frame, the layouts and the
@@ -22,7 +22,7 @@ store rules. It never adds new colors.
 | A social post / story / landing hero | `compositions.md` | `social-post.html` |
 | App Store / Google Play screenshots, feature graphic | `references/store-screenshots.md` | `app-store-screenshot.html`, composer for 1024×500 |
 | Choosing which app screens to show | `references/real-screens.md` (index), `screen-content.md` | `assets/screens/<file>.webp` |
-| A different salary-advance fee on a screen | `screen-content.md` › Changing the fee | `data-money` in `real-screen.js` |
+| A different salary-advance fee on a screen | `screen-content.md` › Changing the fee | `ung-luong-co-phi/…` + `data-money` in `real-screen.js` |
 | A screenshot the user gives you | `screen-content.md` | `.screen > img` |
 
 ## Step 2: Follow the non-negotiables
@@ -34,7 +34,9 @@ store rules. It never adds new colors.
    (`.float-crop`), not a new card. If no real screen shows what the brief asks for, say so and offer the closest
    real screen; don't invent one.
    **The one allowed edit:** the salary-advance fee (phí giao dịch) and the net amount that follows from it
-   (tổng thực nhận), via `data-money` (see `screen-content.md` › Changing the fee). Nothing else.
+   (tổng thực nhận) are flexible, via `data-money` (see `screen-content.md` › Changing the fee). Nothing else: the
+   UI stays exactly as exported. To show a fee, use the **ỨNG LƯƠNG Có phí** screens (`ung-luong-co-phi/…`, no
+   promotion badge); the Có khuyến mãi screens (`ung-luong/…`) are for a fully waived fee.
    **Never use a screen that shows "Khoản phải trả"** (removed from the skill; see "Không dùng" in `real-screens.md`).
 1. **Use the generic Ekko frame only** (`assets/frames/`). It's drawn from scratch with no maker logo,
    so it is safe for public, paid and store use, and it doesn't date the artwork. Don't paste Apple or
@@ -128,10 +130,10 @@ SKILL.md                          ← you are here
 references/
   compositions.md                 frame geometry, finishes, layout recipes, background/logo/K-Wave table, sizes
   store-screenshots.md            App Store + Google Play sizes (Dec 2026), series & caption rules, v1 → v2 note
-  real-screens.md                 GENERATED index of the 174 real screens (flow, what it shows, flags, money)
+  real-screens.md                 GENERATED index of the 175 real screens (flow, what it shows, flags, money)
   screen-content.md               real-UI rule, choosing/cropping screens, changing the fee
 assets/
-  screens/<flow>/<name>--<id>.webp  174 real app screens, 3x lossless WebP (from Ekko Screens.fig)
+  screens/<flow>/<name>--<id>.webp  175 real app screens, 3x lossless WebP (from Ekko Screens.fig)
   screens/catalog.json            source list: Figma node id, flow, title, flags, money fields
   screens/screens.js              GENERATED data for real-screen.js
   screens/real-screen.js          fills .screen / .float-crop with real screens; data-money changes the fee

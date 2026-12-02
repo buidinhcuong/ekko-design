@@ -1,5 +1,5 @@
 {
- "source": "Ekko Screens.fig (Figma), exported 2026-12-02 at 3x",
+ "source": "Ekko Screens.fig (Figma), exported 2026-12-02 at 3x (re-exported after the ỨNG LƯƠNG split into Có khuyến mãi / Có phí)",
  "font": "Bricolage Grotesque, opsz 14, Regular",
  "screens": [
   {
@@ -653,7 +653,7 @@
   {
    "file": "ung-luong/ung-luong--1-103538",
    "id": "1:103538",
-   "flow": "ỨNG LƯƠNG",
+   "flow": "ỨNG LƯƠNG Có khuyến mãi",
    "figma_name": "Ứng lương",
    "title": "Yêu cầu ứng lương, chưa nhập số tiền",
    "money": [
@@ -661,7 +661,7 @@
      "key": "fee",
      "text": "0đ",
      "x": 340,
-     "y": 330,
+     "y": 262,
      "w": 18,
      "h": 20,
      "size": 14,
@@ -670,7 +670,7 @@
      "bg": "#FFFFFF",
      "ink": [
       340.7,
-      335.0,
+      267.0,
       17.0,
       10.3
      ]
@@ -706,7 +706,7 @@
   {
    "file": "ung-luong/ung-luong--1-103547",
    "id": "1:103547",
-   "flow": "ỨNG LƯƠNG",
+   "flow": "ỨNG LƯƠNG Có khuyến mãi",
    "figma_name": "Ứng lương",
    "title": "Yêu cầu ứng lương 1.000.000đ, khuyến mãi phí",
    "money": [
@@ -777,7 +777,7 @@
   {
    "file": "ung-luong/ung-luong--1-103556",
    "id": "1:103556",
-   "flow": "ỨNG LƯƠNG",
+   "flow": "ỨNG LƯƠNG Có khuyến mãi",
    "figma_name": "Ứng lương",
    "title": "Yêu cầu ứng lương 1.000.000đ, khuyến mãi phí",
    "money": [
@@ -785,7 +785,7 @@
      "key": "fee_original",
      "text": "10.000đ",
      "x": 276,
-     "y": 330,
+     "y": 262,
      "w": 52,
      "h": 20,
      "size": 14,
@@ -794,7 +794,7 @@
      "bg": "#FFFFFF",
      "ink": [
       275.0,
-      335.0,
+      267.0,
       54.0,
       10.3
      ]
@@ -803,7 +803,7 @@
      "key": "fee",
      "text": "0đ",
      "x": 340,
-     "y": 330,
+     "y": 262,
      "w": 18,
      "h": 20,
      "size": 14,
@@ -812,7 +812,7 @@
      "bg": "#FFFFFF",
      "ink": [
       340.7,
-      335.0,
+      267.0,
       17.0,
       10.3
      ]
@@ -846,80 +846,9 @@
    ]
   },
   {
-   "file": "ung-luong/ung-luong--1-103565",
-   "id": "1:103565",
-   "flow": "ỨNG LƯƠNG",
-   "figma_name": "Ứng lương",
-   "title": "Yêu cầu ứng lương 1.000.000đ, khuyến mãi phí",
-   "money": [
-    {
-     "key": "fee_original",
-     "text": "10.000đ",
-     "x": 276,
-     "y": 330,
-     "w": 52,
-     "h": 20,
-     "size": 14,
-     "line_height": 20,
-     "color": "#7C7C7C",
-     "bg": "#FFFFFF",
-     "ink": [
-      275.0,
-      335.0,
-      54.0,
-      10.3
-     ]
-    },
-    {
-     "key": "fee",
-     "text": "0đ",
-     "x": 340,
-     "y": 330,
-     "w": 18,
-     "h": 20,
-     "size": 14,
-     "line_height": 20,
-     "color": "#000000",
-     "bg": "#FFFFFF",
-     "ink": [
-      340.7,
-      335.0,
-      17.0,
-      10.3
-     ]
-    },
-    {
-     "key": "net",
-     "text": "990.000đ",
-     "x": 20,
-     "y": 780,
-     "w": 110,
-     "h": 32,
-     "size": 24,
-     "line_height": 32,
-     "color": "#3C51CD",
-     "bg": "#FFFFFF",
-     "ink": [
-      21.3,
-      787.0,
-      108.7,
-      17.3
-     ]
-    }
-   ],
-   "px": [
-    1170,
-    2532
-   ],
-   "pt": [
-    390,
-    844
-   ]
-  },
-  {
    "file": "ung-luong/ung-luong--1-103581",
    "id": "1:103581",
-   "flow": "ỨNG LƯƠNG",
+   "flow": "ỨNG LƯƠNG Có khuyến mãi",
    "figma_name": "Ứng lương",
    "title": "Xác nhận yêu cầu ứng lương",
    "money": [
@@ -1006,98 +935,9 @@
    ]
   },
   {
-   "file": "ung-luong/ung-luong--1-103587",
-   "id": "1:103587",
-   "flow": "ỨNG LƯƠNG",
-   "figma_name": "Ứng lương",
-   "title": "Ứng lương thành công, ủng hộ Ekko",
-   "money": [
-    {
-     "key": "amount",
-     "text": "1.000.000đ",
-     "x": 282,
-     "y": 251,
-     "w": 72,
-     "h": 20,
-     "size": 14,
-     "line_height": 20,
-     "color": "#000000",
-     "bg": "#FFFFFF",
-     "ink": [
-      282.7,
-      256.0,
-      71.7,
-      10.3
-     ]
-    },
-    {
-     "key": "fee_original",
-     "text": "10.000đ",
-     "x": 272,
-     "y": 287,
-     "w": 52,
-     "h": 20,
-     "size": 14,
-     "line_height": 20,
-     "color": "#7C7C7C",
-     "bg": "#FFFFFF",
-     "ink": [
-      271.0,
-      292.0,
-      54.0,
-      10.3
-     ]
-    },
-    {
-     "key": "fee",
-     "text": "0đ",
-     "x": 336,
-     "y": 287,
-     "w": 18,
-     "h": 20,
-     "size": 14,
-     "line_height": 20,
-     "color": "#000000",
-     "bg": "#FFFFFF",
-     "ink": [
-      336.7,
-      292.0,
-      17.0,
-      10.3
-     ]
-    },
-    {
-     "key": "net",
-     "text": "1.000.000đ",
-     "x": 232,
-     "y": 375,
-     "w": 122,
-     "h": 32,
-     "size": 24,
-     "line_height": 32,
-     "color": "#3C51CD",
-     "bg": "#FFFFFF",
-     "ink": [
-      233.3,
-      382.0,
-      121.0,
-      17.3
-     ]
-    }
-   ],
-   "px": [
-    1170,
-    2628
-   ],
-   "pt": [
-    390,
-    876
-   ]
-  },
-  {
    "file": "ung-luong/ung-luong--1-103593",
    "id": "1:103593",
-   "flow": "ỨNG LƯƠNG",
+   "flow": "ỨNG LƯƠNG Có khuyến mãi",
    "figma_name": "Ứng lương",
    "title": "Ứng lương thành công",
    "money": [
@@ -1168,7 +1008,7 @@
   {
    "file": "ung-luong/login-5--1-103598",
    "id": "1:103598",
-   "flow": "ỨNG LƯƠNG",
+   "flow": "ỨNG LƯƠNG Có khuyến mãi",
    "figma_name": "Login - 5",
    "title": "Xác nhận mật khẩu trước khi ứng",
    "px": [
@@ -1183,9 +1023,293 @@
   {
    "file": "ung-luong/login-6--1-103604",
    "id": "1:103604",
-   "flow": "ỨNG LƯƠNG",
+   "flow": "ỨNG LƯƠNG Có khuyến mãi",
    "figma_name": "Login - 6",
    "title": "Xác nhận mật khẩu (đã nhập)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong-co-phi/ung-luong--2-302273",
+   "id": "2:302273",
+   "flow": "ỨNG LƯƠNG Có phí",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương, chưa nhập số tiền (có phí)",
+   "export": "Ứng lương__ung-luong__1-103538-1",
+   "money": [
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 340,
+     "y": 262,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      340.7,
+      267.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "0đ",
+     "x": 20,
+     "y": 780,
+     "w": 30,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      21.3,
+      787.0,
+      28.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong-co-phi/ung-luong--2-302287",
+   "id": "2:302287",
+   "flow": "ỨNG LƯƠNG Có phí",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương 1.000.000đ, có phí, không khuyến mãi",
+   "export": "Ứng lương__ung-luong__1-103556-1",
+   "money": [
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 340,
+     "y": 262,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      340.7,
+      267.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 20,
+     "y": 780,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      20.7,
+      787.0,
+      121.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong-co-phi/ung-luong--2-302302",
+   "id": "2:302302",
+   "flow": "ỨNG LƯƠNG Có phí",
+   "figma_name": "Ứng lương",
+   "title": "Xác nhận yêu cầu ứng lương, có phí, không khuyến mãi",
+   "export": "Ứng lương__ung-luong__1-103581-1",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 282,
+     "y": 271,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      282.7,
+      276.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 336,
+     "y": 307,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      336.7,
+      312.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 232,
+     "y": 359,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      233.3,
+      366.0,
+      121.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong-co-phi/ung-luong--2-302313",
+   "id": "2:302313",
+   "flow": "ỨNG LƯƠNG Có phí",
+   "figma_name": "Ứng lương",
+   "title": "Ứng lương thành công, có phí",
+   "export": "Ứng lương__ung-luong__1-103593-1",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 282,
+     "y": 251,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      282.7,
+      256.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 336,
+     "y": 287,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      336.7,
+      292.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 232,
+     "y": 339,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      233.3,
+      346.0,
+      121.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong-co-phi/login-8--2-302318",
+   "id": "2:302318",
+   "flow": "ỨNG LƯƠNG Có phí",
+   "figma_name": "Login - 8",
+   "title": "Xác nhận mật khẩu trước khi ứng",
+   "export": "Login - 8__ung-luong__1-103598",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong-co-phi/login-9--2-302324",
+   "id": "2:302324",
+   "flow": "ỨNG LƯƠNG Có phí",
+   "figma_name": "Login - 9",
+   "title": "Xác nhận mật khẩu (đã nhập)",
+   "export": "Login - 9__ung-luong__1-103604",
    "px": [
     1170,
     2532
@@ -2913,21 +3037,6 @@
    "flow": "THANH TOÁN",
    "figma_name": "Thanh toán",
    "title": "Thanh toán: hợp đồng thanh toán của bạn",
-   "px": [
-    1170,
-    2532
-   ],
-   "pt": [
-    390,
-    844
-   ]
-  },
-  {
-   "file": "thanh-toan/thanh-toan--2-297846",
-   "id": "2:297846",
-   "flow": "THANH TOÁN",
-   "figma_name": "Thanh toán",
-   "title": "Thanh toán: hóa đơn mới, lịch sử",
    "px": [
     1170,
     2532

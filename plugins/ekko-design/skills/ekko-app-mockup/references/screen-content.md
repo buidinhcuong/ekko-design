@@ -14,8 +14,8 @@ data behind it is `assets/screens/catalog.json`.
   change is the salary-advance fee and the net amount that follows from it (below).
 - **Never use a screen that shows "Khoản phải trả".** The two that did (`1:103575` Xác nhận yêu cầu ứng lương,
   `1:104884` chi tiết chuyển tiền thành công) were removed from the skill; they're listed under "Không dùng" in
-  `real-screens.md`. Don't take them from the Figma file either. Use `ung-luong/ung-luong--1-103581` to show the
-  confirm step.
+  `real-screens.md`. Don't take them from the Figma file either. Use `ung-luong-co-phi/ung-luong--2-302302` (with a
+  fee) or `ung-luong/ung-luong--1-103581` (fee waived) to show the confirm step.
 - **Callouts are crops.** To pull a moment out of the phone (the limit card, the success header), crop that region
   of a real screen with `.float-crop` and scale it 1.2–1.3×. Don't redraw it.
 - **A screenshot the user gives you** may be used as it is (`.screen > img`), with the same rules: no edits other
@@ -30,13 +30,14 @@ Open `real-screens.md`, find the flow (HOME, ỨNG LƯƠNG, LỊCH SỬ, THANH T
 | Story | Screens (file) |
 |---|---|
 | Home with the limit | `home/home-49--1-102625` (limit 3.000.000đ, functions), `home/home-43--1-102571` (limit detail open) |
-| Ask for an advance | `ung-luong/ung-luong--1-103556` (1.000.000đ chosen, fee row, Tiếp tục) |
-| Confirm | `ung-luong/ung-luong--1-103581` (account, amount, fee, net) |
-| Success | `ung-luong/ung-luong--1-103593` (Ứng lương thành công) |
+| Ask for an advance (with a fee) | `ung-luong-co-phi/ung-luong--2-302287` (1.000.000đ chosen, fee row, no promotion, Tiếp tục) |
+| Confirm (with a fee) | `ung-luong-co-phi/ung-luong--2-302302` (account, amount, fee, net, no promotion) |
+| Success (with a fee) | `ung-luong-co-phi/ung-luong--2-302313` (Ứng lương thành công) |
+| The same flow with the 100% fee promotion | `ung-luong/ung-luong--1-103556` → `ung-luong/ung-luong--1-103581` → `ung-luong/ung-luong--1-103593` |
 | History | `lich-su/history--1-104868` (list), `lich-su/history--1-104879` (detail) |
 | Payslip | `phieu-luong/history--1-217019` (list), `phieu-luong/history--1-217037` (detail) |
 | Timesheet | `bang-cham-cong/bang-cham-cong--1-105202` |
-| Bill payment | `thanh-toan/thanh-toan--2-297846` (hub), `thanh-toan/thanh-toan--2-298449` (success) |
+| Bill payment | `thanh-toan/thanh-toan--2-297793` (hub), `thanh-toan/thanh-toan--2-298449` (success) |
 | First run | `on-boarding/on-boarding-1--1-39397`, `register/register-43--1-43975`, `new-otp-ui/auto-detect-otp--1-102088` |
 
 Flags in the index:
@@ -60,12 +61,20 @@ Show flows in the order a user goes through them (left → right, back → front
 
 ## Changing the fee (the only allowed edit)
 
-Screens flagged `money` in the index can show a different salary-advance fee. Pass the new values as JSON:
+The salary-advance fee (phí giao dịch) and the net amount (tổng thực nhận) are **flexible**: set them to whatever the
+brief needs. Everything else on the screen is not: the UI, the labels, the layout, the colours and the other numbers
+stay exactly as exported.
+
+Screens flagged `money` in the index can show a different fee. Pass the new values as JSON:
 
 ```html
-<div class="screen" data-real="ung-luong/ung-luong--1-103581"
-     data-money='{"fee_original":"15.000đ","fee":"15.000đ","net":"985.000đ"}'></div>
+<div class="screen" data-real="ung-luong-co-phi/ung-luong--2-302302"
+     data-money='{"fee":"15.000đ","net":"985.000đ"}'></div>
 ```
+
+**Use the ỨNG LƯƠNG Có phí screens (`ung-luong-co-phi/…`) when the mockup shows a fee.** They have no promotion
+badge, so any fee reads correctly. The Có khuyến mãi screens (`ung-luong/…`) carry the `100%PHIGIAODICH` badge and a
+struck-through fee: use them only for a fully waived fee.
 
 | Key | On screen | Notes |
 |---|---|---|
@@ -80,8 +89,7 @@ Screens flagged `money` in the index can show a different salary-advance fee. Pa
   font (Bricolage Grotesque, opsz 14), size, colour and alignment, measured from the Figma file. The fee row stays
   right-aligned with its 12 pt gap. Keys a screen doesn't have are ignored with a console warning.
 - The promotion badge (`100%PHIGIAODICH`) is UI and stays. If the new fee isn't fully waived, the screen still says
-  it is: tell the user, and use a screen without the badge where one exists (`ung-luong/ung-luong--1-103538`,
-  `show-promotions-card/ung-luong--1-103620`).
+  it is: use the matching Có phí screen instead (`ung-luong-co-phi/…`).
 - Bill-payment screens (THANH TOÁN) show a bill fee and "Tổng tiền phải trả", not the advance fee: don't change them.
 - Look at the rendered PNG at 100%: the new digits must sit on the same baseline as the label.
 
@@ -89,7 +97,10 @@ Screens flagged `money` in the index can show a different salary-advance fee. Pa
 
 When the design file changes: open it in Figma, set a 3× PNG export with suffix `__<flow>__<node-id>` on every
 screen (or select the frames and export), export to a folder, add any new screen to `assets/screens/catalog.json`
-(not the ones under `excluded`), then run:
+(not the ones under `excluded`), take the money fields' position, size and colour from the Figma text nodes, then run
+the script. A frame duplicated in Figma keeps the original's export suffix (Figma then names the files `…-1.png`, or
+two files share one suffix): give each copy's catalog entry an `"export": "<file name without .png>"`, as the Có phí
+screens have. The script lists exports that aren't in the catalog.
 
 ```bash
 python3 scripts/import_screens.py ~/Downloads/ekko-screens   # convert to WebP, measure money fields, rebuild the index
