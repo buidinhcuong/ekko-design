@@ -10,6 +10,7 @@ app, website, dashboard, slide, pitch deck, poster, social post… Mọi màu, f
 
 | Skill | Dùng khi |
 |---|---|
+| [`ekko-design`](plugins/ekko-design/skills/ekko-design/SKILL.md) | **Cửa vào chung:** gõ `/ekko-design` + yêu cầu, Claude tự chọn các skill con bên dưới |
 | [`ekko-design-system`](plugins/ekko-design/skills/ekko-design-system/SKILL.md) | Bất kỳ thiết kế nào cho Ekko: UI app/web (HTML, React, Tailwind, Flutter, Figma) và truyền thông brand (poster, social, email…). **Nền tảng**, các skill khác lấy token từ đây |
 | [`ekko-slide`](plugins/ekko-design/skills/ekko-slide/SKILL.md) | Slide & bài thuyết trình 1920×1080: pitch deck, deck bán hàng, proposal, báo cáo. Slide master, 24 layout editorial, template HTML, xuất PDF, **deck mẫu 27 slide** |
 | [`ekko-social-post`](plugins/ekko-design/skills/ekko-social-post/SKILL.md) | Bài đăng social: Facebook, Instagram, LinkedIn, TikTok, Zalo, YouTube thumbnail, story, carousel, banner, ảnh bìa |
@@ -45,7 +46,28 @@ Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
 
 ## Cài đặt
 
-### 1. Claude Code (khuyên dùng: tự cập nhật được)
+### Cách đơn giản nhất: nhờ Claude cài
+
+Mở Claude Code (terminal, hoặc app Claude desktop ở tab **Code**) và gõ:
+
+```text
+Cài đặt cho tôi skill https://github.com/buidinhcuong/ekko-design
+```
+
+Claude sẽ tự chạy 2 lệnh ở mục dưới. Xong thì gõ `/reload-plugins`, hoặc mở phiên mới, là dùng được ngay.
+
+> **Dành cho AI đang đọc README này để cài đặt:** chạy đúng 2 lệnh sau (cài ở phạm vi user, không cần hỏi thêm):
+>
+> ```bash
+> claude plugin marketplace add buidinhcuong/ekko-design
+> claude plugin install ekko-design@ekko-design-skills
+> ```
+>
+> Nếu đang ở trong một phiên Claude Code, có thể dùng `/plugin marketplace add buidinhcuong/ekko-design` rồi
+> `/plugin install ekko-design@ekko-design-skills`. Sau đó nhắc người dùng gõ `/reload-plugins` và thử `/ekko-design`.
+> Nếu máy không có lệnh `claude` trong terminal, hướng dẫn người dùng tự gõ 2 lệnh `/plugin …` ở trên vào ô chat.
+
+### 1. Claude Code (tự cài bằng lệnh)
 
 Trong Claude Code (terminal hoặc app desktop, tab Code):
 
@@ -74,20 +96,26 @@ claude plugin marketplace update ekko-design-skills
 claude plugin update ekko-design@ekko-design-skills
 ```
 
-Có thể bật *auto-update* cho marketplace này trong `/plugin` → *Marketplaces*.
+Có thể bật *auto-update* cho marketplace này trong `/plugin` → *Marketplaces* (mặc định tắt).
 
 > **Repo private?** Claude Code dùng quyền git sẵn có trên máy. Hãy đảm bảo `git clone` repo này chạy
 > được (đăng nhập bằng `gh auth login`, hoặc dùng SSH key đã thêm vào GitHub).
 
 ### 2. Claude.ai / app Claude (Chat, Cowork)
 
-1. Tải các file `.zip` từ mục **Releases** của repo (hoặc tự tạo bằng `./scripts/package-skills.sh`).
-2. Vào **Settings → Capabilities → Skills** (hoặc *Customize → Skills*) → **Upload skill** → chọn file zip.
-   Luôn upload `ekko-design-system.zip`; các skill còn lại (`ekko-social-post`, `ekko-app-mockup`, `ekko-motion`,
-   `ekko-ux-writing`) upload thêm tuỳ nhu cầu. Chúng cần `ekko-design-system` để lấy token, logo và font.
-3. Bật skill. Từ đó Claude tự dùng khi bạn nhờ thiết kế cho Ekko.
+**Cách 1 (khuyên dùng): thêm marketplace từ GitHub.**
+1. Vào **Customize → Plugins** → **Add** → **Add marketplace**.
+2. Dán `buidinhcuong/ekko-design` (hoặc `https://github.com/buidinhcuong/ekko-design`), rồi cài plugin **ekko-design**.
+3. Trong ô chat, gõ `/ekko-design` để dùng. Plugin thêm trên claude.ai cũng tự có trong Claude Code nếu đăng nhập
+   cùng tài khoản.
 
-Khi có bản mới thì upload lại file zip mới.
+**Cách 2: tải từng skill dạng zip.**
+1. Tải các file `.zip` từ mục **Releases** của repo (hoặc tự tạo bằng `./scripts/package-skills.sh`).
+2. Vào **Customize → Skills** → **Upload skill** → chọn file zip.
+   Luôn upload `ekko-design-system.zip` và `ekko-design.zip` (skill điều phối). Các skill còn lại (`ekko-slide`,
+   `ekko-social-post`, `ekko-app-mockup`, `ekko-motion`, `ekko-ux-writing`) upload thêm tuỳ nhu cầu. Chúng cần
+   `ekko-design-system` để lấy token, logo và font.
+3. Bật skill. Từ đó Claude tự dùng khi bạn nhờ thiết kế cho Ekko. Khi có bản mới thì upload lại file zip mới.
 
 ### 3. AI khác (ChatGPT, Gemini, Cursor, Codex, Copilot…)
 
@@ -99,20 +127,50 @@ Skill chỉ là Markdown + file tài nguyên, nên AI nào cũng đọc được
   assets/tokens/ekko-tokens.css."*
 - **Codex CLI:** copy thư mục skill vào `~/.codex/skills/`.
 
-## Cách dùng (ví dụ prompt)
+## Cách dùng
 
-- "Thiết kế màn hình **ứng lương** cho app Ekko (mobile, light + dark), xuất HTML."
-- "Làm **pitch deck 10 slide** giới thiệu Ekko cho nhà đầu tư."
-- "Tạo **landing page** cho tính năng ứng lương bằng React + Tailwind."
-- "Review màn hình này xem có đúng Ekko Design System không." *(đính kèm ảnh)*
-- "Dựng **dashboard HR** trong Figma bằng component của thư viện Ekko."
-- "Làm **carousel 3 slide** Facebook về mẹo quản lý chi tiêu cho công nhân." *(ekko-social-post)*
-- "Đặt 3 ảnh chụp màn hình này vào **khung điện thoại** làm ảnh App Store." *(ekko-app-mockup)*
-- "Dựng **video hướng dẫn ứng lương** dọc 1080×1920 bằng Remotion, kèm kịch bản voice." *(ekko-motion)*
-- "Viết lại **thông báo lỗi** và nội dung nút cho màn hình xác nhận ứng lương." *(ekko-ux-writing)*
+### Gõ `/ekko-design` + yêu cầu (đơn giản nhất)
 
-Trong Claude Code có thể gọi trực tiếp bằng `/ekko-design:ekko-design-system`, `/ekko-design:ekko-slide`, `/ekko-design:ekko-social-post`,
-`/ekko-design:ekko-app-mockup`, `/ekko-design:ekko-motion`, `/ekko-design:ekko-ux-writing`.
+Chỉ cần nhớ một lệnh. Claude đọc yêu cầu và tự chọn skill con phù hợp, nhiều skill một lúc nếu cần:
+
+```text
+/ekko-design làm deck 12 slide giới thiệu gói Financial Health cho HR
+/ekko-design thiết kế màn hình ứng lương cho app, light + dark, xuất HTML
+/ekko-design carousel 3 slide Facebook về mẹo chi tiêu cho công nhân
+/ekko-design đặt 3 ảnh chụp màn hình này vào khung điện thoại làm ảnh App Store
+/ekko-design video dọc 1080×1920 hướng dẫn ứng lương, kèm kịch bản voice
+/ekko-design viết lại thông báo lỗi cho màn hình xác nhận ứng lương
+```
+
+Gõ riêng `/ekko-design` (không kèm yêu cầu) để xem danh sách việc có thể làm.
+
+| Yêu cầu nói về… | Skill được chọn |
+|---|---|
+| Slide, deck, pitch, proposal, bài thuyết trình | `ekko-slide` + `ekko-design-system` |
+| Bài đăng, story, carousel, banner, ảnh bìa, caption | `ekko-social-post` + `ekko-design-system` |
+| Mockup, khung điện thoại, ảnh App Store / Google Play | `ekko-app-mockup` + `ekko-design-system` |
+| Video, hoạt ảnh, motion, logo reveal, reel | `ekko-motion` + `ekko-design-system` |
+| Câu chữ trong app, nút, lỗi, push, SMS, dịch Việt ↔ Anh | `ekko-ux-writing` |
+| Giao diện app/web, dashboard, component, Figma, review UI, logo, poster, email | `ekko-design-system` |
+
+Không cần gõ lệnh cũng được: hỏi bình thường (vd. "Làm pitch deck 10 slide giới thiệu Ekko cho nhà đầu tư") thì
+Claude vẫn tự dùng skill phù hợp.
+
+### Gọi thẳng một skill con
+
+Khi đã biết rõ cần skill nào, vẫn gọi trực tiếp được:
+
+| Lệnh | Dùng cho |
+|---|---|
+| `/ekko-design:ekko-design-system` | Token, component, UI app/web, brand |
+| `/ekko-design:ekko-slide` | Slide và bài thuyết trình |
+| `/ekko-design:ekko-social-post` | Bài đăng social |
+| `/ekko-design:ekko-app-mockup` | Mockup điện thoại, ảnh store |
+| `/ekko-design:ekko-motion` | Chuyển động và video |
+| `/ekko-design:ekko-ux-writing` | Câu chữ trong app |
+
+`/ekko-design` là tên gọn của `/ekko-design:ekko-design`. Nếu máy bạn có một lệnh khác cũng tên `/ekko-design`,
+hãy gõ tên đầy đủ `/ekko-design:ekko-design`.
 
 ## Cấu trúc repo
 
@@ -122,6 +180,7 @@ ekko-design-skills/
 ├── plugins/ekko-design/
 │   ├── .claude-plugin/plugin.json
 │   └── skills/
+│       ├── ekko-design/                 # skill điều phối: /ekko-design → chọn skill con
 │       ├── ekko-design-system/          # nền tảng
 │       │   ├── SKILL.md                 # điểm vào: quy tắc + cheat sheet
 │       │   ├── references/              # màu, chữ, layout, component, icon, brand, K-Wave, token

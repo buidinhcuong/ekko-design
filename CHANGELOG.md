@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0 (2026-12-02)
+
+- **New router skill `ekko-design`.** Type `/ekko-design <request>` and it picks and loads the right sub-skills
+  (slide, social post, app mockup, motion, UX writing, design system), several at once when the task needs it.
+  With no request, it shows a short menu. The direct `/ekko-design:ekko-…` commands still work.
+- README: the install section now starts with the one-line way ("Cài đặt cho tôi skill
+  https://github.com/buidinhcuong/ekko-design"), with exact commands for the AI doing the install. It also adds
+  claude.ai **Customize → Plugins → Add marketplace**, and a usage section built around `/ekko-design`.
+
 ## 1.3.0 (2026-12-02)
 
 - **New skill `ekko-slide`**: everything for 1920×1080 decks now lives in one place. It has a SKILL.md with the deck
