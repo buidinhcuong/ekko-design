@@ -69,6 +69,10 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
      On Midnight, use `payday-blue-800`.
    - **Short titles over wide content:** scale the title up so it fills the measure (around 96–104 px).
      Don't leave a small title floating above a full-width row.
+   - **Italic emphasis that survives Canva:** Canva allows only one font per text box, so the PPTX export splits
+     each Newsreader italic phrase into its own box. Keep the emphasis to 1–4 words, at the end of a line or on
+     its own line (`Make every day <span class="em">count.</span>`). Avoid putting it mid-sentence inside a long
+     paragraph.
    - **Columns of content:** everything lines up on the 12-column grid. Use 3 equal columns that each span
      4 grid columns (`.grid3` in the example deck), and never let content drift between columns.
 3. **Other tools.** For PPTX, Google Slides, Keynote or Figma, rebuild the master from `slide-master.md` (set 16:9 at
@@ -105,6 +109,9 @@ node export-pptx.mjs path/to/deck/index.html -o Deck-Canva.pptx
 - **What becomes a separate picture:** photos, phones, logos, K-Wave lines, icons and charts. Each one can be moved
   or replaced.
 - **Fonts:** Canva must have Bricolage Grotesque and Newsreader. If they are missing, upload them to the Brand Kit first.
+- **One font per text box (Canva rule):** Canva can't mix two font families in one text box. The export splits any
+  line that mixes Bricolage and the Newsreader italic into one box per font, placed exactly where it was. Tell the
+  user that the italic word is its own box in Canva. Never turn this split off for a Canva hand-off.
 
 Give the user the file together with the 3-step Canva import from the reference. Opaque pictures are stored as
 JPEG, so a 27-slide deck is about 30 MB, well under Canva's upload limit.

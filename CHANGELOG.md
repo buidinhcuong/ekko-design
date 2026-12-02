@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.1 (2026-12-02)
+
+- **Canva: one font per text box.** Canva can't keep Bricolage and the Newsreader italic in the same text box. The PPTX
+  export now splits mixed-font lines into one text box per font per line, each placed exactly where the browser drew
+  it. Consecutive single-font lines still merge into one box, and same-family weights/colours stay together.
+  Each piece gets its own optical-size compensation. `--mixed-fonts` keeps the old behaviour for PowerPoint/Keynote.
+- The rule is written into `ekko-slide` (Step 4 writing rule, Step 6 hand-off), `references/canva-export.md`,
+  the `/ekko-design` router and the README.
+
 ## 1.5.0 (2026-12-02)
 
 - **Editable PPTX export for Canva** (`ekko-slide/scripts/export-pptx/`, `references/canva-export.md`). It turns a

@@ -55,7 +55,8 @@ to read for the task.
 - Answer the user in the language they wrote in (Vietnamese by default). Copy in the design follows the brief.
 - Before you deliver, run the checks at the end of each loaded skill, and say what you verified.
 - **When a slide deck is finished**, always offer the editable PPTX for Canva (`ekko-slide`, Step 6) in one line,
-  e.g. "Bạn có muốn xuất file PPTX để tải lên Canva và sửa chữ, thay ảnh trực tiếp không?"
+  e.g. "Bạn có muốn xuất file PPTX để tải lên Canva và sửa chữ, thay ảnh trực tiếp không?" Canva allows only one
+  font per text box, so the export puts each italic Newsreader phrase in its own box (see `ekko-slide/references/canva-export.md`).
 
 ## Sub-skills at a glance
 

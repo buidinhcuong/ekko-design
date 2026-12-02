@@ -18,6 +18,7 @@ node export-pptx.mjs ../../assets/examples/financial-health-deck/index.html -o F
 | `--slides 1,3-5` | Export only some slides |
 | `--scale 2` | Picture sharpness (1 = 1920 px wide, 2 = retina, the default) |
 | `--weight-names` | Write `Bricolage Grotesque Light/Medium/SemiBold` as separate font names, for PowerPoint/Keynote with the static fonts installed. Leave it off for Canva |
+| `--mixed-fonts` | Keep the Newsreader italic in the same text box as the Bricolage around it. PowerPoint/Keynote only; never for Canva |
 | `--chrome <path>` | Path to Chrome, if it isn't found automatically (or set `CHROME_PATH`) |
 
 **Input:** the built `index.html`, as a file path or an `http://localhost…` URL. Every `<section class="slide">`
@@ -25,7 +26,29 @@ becomes one 16:9 slide (13.333 × 7.5 in).
 
 **Requirements:** Node 18 or later, and Chrome, Chromium or Edge installed.
 
-## 2. What the export does
+## 2. Canva rule: one font per text box (important)
+
+**Canva can't keep two font families in one text box.** If a line mixes Bricolage Grotesque with the Newsreader
+italic emphasis (for example "Make every day *count.*"), Canva shows the whole box in one font or falls back.
+
+What the export does about it:
+
+- When a block mixes families, it is **split into one text box per font per line**. Each box is placed exactly
+  where the browser drew it, so "Make every day" and "*count.*" become two boxes that sit side by side.
+- Lines that use only one font stay together (consecutive lines merge into one box), so paragraphs stay easy to edit.
+- Different weights or colours of the **same** family (a bold lead-in, a blue word) stay in one box. Canva handles that.
+- `--mixed-fonts` turns the split off, for PowerPoint or Keynote only.
+
+**What to tell the user:** when editing in Canva, an italic emphasis word is its own text box. If they lengthen the
+text before it, they need to nudge the italic box along.
+
+**When writing slides that will go to Canva:**
+
+- Keep the italic emphasis to 1–4 words.
+- Put it at the end of the line or on its own line, rather than in the middle of a long sentence. Then the split
+  pieces line up cleanly and are easy to edit.
+
+## 3. What the export does
 
 | On the slide | In the PPTX | Editable in Canva |
 |---|---|---|
@@ -39,7 +62,7 @@ becomes one 16:9 slide (13.333 × 7.5 in).
 use the default cut, which is wider. To keep line widths the same, the export measures both cuts and scales big
 headlines down slightly, usually by 0–8%.
 
-## 3. Import into Canva (tell the user)
+## 4. Import into Canva (tell the user)
 
 1. In Canva, choose **Create a design → Import file** (or drag the `.pptx` onto the home page). Canva converts each
    slide into an editable page.
@@ -52,7 +75,7 @@ headlines down slightly, usually by 0–8%.
 
 PowerPoint and Keynote open the file directly. In Google Slides, use **File → Import slides**.
 
-## 4. Limits worth mentioning
+## 5. Limits worth mentioning
 
 - Gradients, masks and CSS effects become part of a picture.
 - Rotated or tilted elements are exported at their on-screen position as pictures.

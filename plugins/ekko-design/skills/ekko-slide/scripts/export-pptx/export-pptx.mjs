@@ -11,6 +11,9 @@
  * matches. Add --weight-names to write "Bricolage Grotesque Light/Medium/SemiBold" for PowerPoint or Keynote with the
  * static fonts installed.
  *
+ * Canva: a text box can hold only one font family. Lines that mix Bricolage with the Newsreader italic are split into
+ * one text box per font, placed where the browser drew them. --mixed-fonts keeps them together (PowerPoint/Keynote).
+ *
  * Usage:
  *   cd ekko-slide/scripts/export-pptx && npm install        (once)
  *   node export-pptx.mjs <deck.html | http(s)://…> [-o out.pptx] [--slides 1,3-5] [--scale 2] [--chrome /path/to/chrome]
@@ -28,7 +31,7 @@ import jpeg from 'jpeg-js';
 
 // ---------- CLI ----------
 const argv = process.argv.slice(2);
-const opt = { out: null, slides: null, scale: 2, chrome: process.env.CHROME_PATH || null, weights: false };
+const opt = { out: null, slides: null, scale: 2, chrome: process.env.CHROME_PATH || null, weights: false, mixedFonts: false };
 let input = null;
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
@@ -37,6 +40,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--scale') opt.scale = parseFloat(argv[++i]);
   else if (a === '--chrome') opt.chrome = argv[++i];
   else if (a === '--weight-names') opt.weights = true;
+  else if (a === '--mixed-fonts') opt.mixedFonts = true;
   else if (a === '-h' || a === '--help') { console.log(fs.readFileSync(new URL(import.meta.url)).toString().split('*/')[0]); process.exit(0); }
   else input = a;
 }
@@ -70,7 +74,7 @@ function parseSlides(spec, n) {
 }
 
 // ---------- page-side extraction (runs in the browser) ----------
-function extract(slideIndex) {
+function extract(slideIndex, opts = {}) {
   const slide = document.querySelectorAll('section.slide')[slideIndex];
   const S = slide.getBoundingClientRect();
   const items = [];
@@ -233,6 +237,78 @@ function extract(slideIndex) {
     const fs0 = parseFloat(ccs.fontSize);
     const lh = ccs.lineHeight === 'normal' ? fs0 * 1.2 : parseFloat(ccs.lineHeight);
     const lines = clean.filter(r => r.br).length + 1;
+
+    // Canva can't keep two font families in one text box (the italic Newsreader word takes over the whole line or
+    // falls back). When a block mixes families, split it into one text box per font per line, each placed exactly
+    // where the browser drew it.
+    const famOf = el => getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim();
+    const families = new Set(nodes.filter(n => n.textContent.trim()).map(n => famOf(n.parentElement)));
+    if (families.size > 1 && !opts.mixedFonts) {
+      const toks = [];
+      for (const n of nodes) {
+        const re = /\S+/g; let m; const src = n.textContent;
+        while ((m = re.exec(src))) {
+          const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+          const q = rg.getClientRects()[0]; if (!q || !q.width) continue;
+          toks.push({ n, rg, q, text: m[0], el: n.parentElement, fam: famOf(n.parentElement),
+            spaceBefore: m.index > 0 ? /\s/.test(src[m.index - 1]) : null });
+        }
+      }
+      if (toks.length) {
+        // optical-size compensation per token (narrow display cut in the browser vs default cut in Canva)
+        toks.forEach(t => { t.w0 = t.q.width; });
+        container.style.setProperty('font-optical-sizing', 'none', 'important');
+        container.querySelectorAll('*').forEach(e => e.style.setProperty('font-optical-sizing', 'none', 'important'));
+        toks.forEach(t => { const q1 = t.rg.getClientRects()[0]; t.w1 = q1 ? q1.width : t.w0; });
+        container.style.removeProperty('font-optical-sizing');
+        container.querySelectorAll('*').forEach(e => e.style.removeProperty('font-optical-sizing'));
+        // cluster tokens into visual lines by their vertical centre
+        const lineC = [];
+        toks.forEach((t, k) => {
+          const c = (t.q.top + t.q.bottom) / 2;
+          let li = lineC.findIndex(v => Math.abs(v - c) < lh * 0.45);
+          if (li < 0) { lineC.push(c); li = lineC.length - 1; }
+          t.line = li;
+          if (t.spaceBefore === null) { const p = toks[k - 1]; t.spaceBefore = p ? (p.n !== t.n && /\s$/.test(p.n.textContent)) || (p.n === t.n) : false; }
+        });
+        // consecutive tokens on the same line with the same family form one piece
+        const pieces = [];
+        toks.forEach(t => {
+          const p = pieces[pieces.length - 1];
+          if (p && p.line === t.line && p.fam === t.fam) p.toks.push(t); else pieces.push({ line: t.line, fam: t.fam, toks: [t] });
+        });
+        // lines that hold a single piece of the same family, starting at the same x, merge back into one box
+        const perLine = new Map(); pieces.forEach(p => perLine.set(p.line, (perLine.get(p.line) || 0) + 1));
+        const merged = [];
+        for (const p of pieces) {
+          const prev = merged[merged.length - 1];
+          const left = Math.min(...p.toks.map(t => t.q.left));
+          if (prev && perLine.get(p.line) === 1 && prev.single && prev.fam === p.fam && Math.abs(prev.left - left) < 3 && p.line === prev.lastLine + 1) {
+            p.toks[0].breakBefore = true; prev.toks.push(...p.toks); prev.lastLine = p.line; continue;
+          }
+          merged.push({ ...p, left, lastLine: p.line, single: perLine.get(p.line) === 1 });
+        }
+        pieces.length = 0; pieces.push(...merged);
+        for (const p of pieces) {
+          const runsP = [];
+          p.toks.forEach((t, k) => {
+            if (t.breakBefore) { runsP.push({ br: true }); }
+            const txt = (k > 0 && t.spaceBefore && !t.breakBefore ? ' ' : '') + t.text;
+            const last = runsP[runsP.length - 1];
+            if (last && !last.br && last._el === t.el) last.text += txt; else { const r = runStyle(t.el, txt); r._el = t.el; runsP.push(r); }
+          });
+          runsP.forEach(r => delete r._el);
+          const l = Math.min(...p.toks.map(t => t.q.left)), tp = Math.min(...p.toks.map(t => t.q.top));
+          const rr = Math.max(...p.toks.map(t => t.q.right)), bt = Math.max(...p.toks.map(t => t.q.bottom));
+          const w0 = p.toks.reduce((s, t) => s + t.w0, 0), w1 = p.toks.reduce((s, t) => s + t.w1, 0);
+          const pfit = w1 > w0 * 1.01 ? Math.max(0.7, w0 / w1) : 1;
+          items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: tp - S.top, w: rr - l, h: bt - tp },
+            runs: runsP, align: 'left', lh: p.lastLine > p.line ? lh : bt - tp, fit: pfit, single: true, piece: true });
+        }
+        return;
+      }
+    }
+
     items.push({
       type: 'text', z: zPath(container), r: { x: L - S.left, y: T - S.top, w: R - L, h: B - T },
       runs: clean, align: ccs.textAlign, lh, fit, single: hardBreaks || tops.length <= lines, whiteSpace: ccs.whiteSpace,
@@ -330,7 +406,7 @@ for (const si of pick) {
     document.querySelectorAll('[data-exp-id]').forEach(e => e.removeAttribute('data-exp-id'));
   }, si);
   await new Promise(r => setTimeout(r, 150));
-  const model = await page.evaluate(extract, si);
+  const model = await page.evaluate(extract, si, { mixedFonts: opt.mixedFonts });
   const s = pptx.addSlide();
   s.background = { color: model.bg };
 

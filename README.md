@@ -150,6 +150,8 @@ Gõ riêng `/ekko-design` (không kèm yêu cầu) để xem danh sách việc c
 **Làm slide xong → sửa tiếp trên Canva:** Claude sẽ hỏi có xuất file PPTX không. Đồng ý thì nhận file `.pptx`,
 vào Canva chọn **Tạo thiết kế → Nhập tệp** (hoặc kéo file vào trang chủ Canva). Chữ sửa được, ảnh thay được.
 Nếu Canva báo thiếu font, thêm Bricolage Grotesque và Newsreader vào Brand Kit rồi nhập lại.
+Canva không cho 2 font trong cùng một text box, nên chữ nghiêng Newsreader (vd. *count.*) được tách thành text box
+riêng, đặt đúng vị trí. Khi sửa câu đứng trước, nhớ kéo text box chữ nghiêng theo.
 
 | Yêu cầu nói về… | Skill được chọn |
 |---|---|
