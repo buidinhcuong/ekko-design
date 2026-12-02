@@ -72,12 +72,16 @@ Nếu muốn một bộ skill tách biệt (vd. cho team Marketing), tạo plugi
 1. Tăng `version` trong `plugins/ekko-design/.claude-plugin/plugin.json` **và** `.claude-plugin/marketplace.json`
    (semver: token đổi giá trị → minor; skill mới → minor; sửa chữ → patch; đổi tên token/phá vỡ → major).
 2. Ghi `CHANGELOG.md`.
-3. Chạy `./scripts/package-skills.sh` để tạo file `.zip` cho người dùng claude.ai (thư mục `dist/`).
-4. Commit + tag: `git tag v1.1.0 && git push --tags`. Nên đính kèm các file zip trong `dist/` vào GitHub Release.
+3. (Tuỳ chọn) chạy `./scripts/package-skills.sh` để thử các file zip ở `dist/`: từng skill (claude.ai),
+   `ekko-design-all-in-one.zip` (ChatGPT) và `ekko-design-knowledge.zip` (Gem, Project).
+4. Commit + tag: `git tag v1.6.0 && git push && git push --tags`. GitHub Actions (`.github/workflows/release.yml`)
+   tự build các zip và tạo Release, nên link `releases/latest/download/…` trong README luôn trỏ bản mới nhất.
+   Người dùng Codex, Gemini CLI, Cursor, Copilot cập nhật bằng cách chạy lại lệnh cài.
 
 ## 5. Kiểm tra trước khi merge
 
 - [ ] `python3 .../build_tokens.py` chạy không lỗi
 - [ ] Mở `ekko-design-system/assets/templates/ui-starter.html` và `ekko-slide/assets/templates/slide-template.html` (server chạy ở `skills/`), xem cả light/dark
-- [ ] Frontmatter `SKILL.md` hợp lệ (name ≤ 64 ký tự, description ≤ 1024 ký tự)
+- [ ] Frontmatter `SKILL.md` hợp lệ: chỉ `name` (trùng tên thư mục, ≤ 64 ký tự) và `description` (≤ 1024 ký tự), để chạy được trên Codex, Gemini CLI, ChatGPT…
+- [ ] `./scripts/package-skills.sh` chạy không lỗi
 - [ ] Thử một prompt thật với skill (vd. "Thiết kế màn hình rút lương cho app Ekko") và xem output có dùng đúng token không

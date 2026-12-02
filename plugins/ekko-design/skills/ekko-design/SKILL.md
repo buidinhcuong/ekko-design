@@ -1,12 +1,12 @@
 ---
 name: ekko-design
-description: Single entry point for all Ekko design work. Read the request, pick the right Ekko sub-skill or combination of them, and do the task. The sub-skills are ekko-design-system (tokens, components, UI, brand), ekko-slide (decks and presentations), ekko-social-post (social images and captions), ekko-app-mockup (app screens in phone frames, store screenshots), ekko-motion (animation and video) and ekko-ux-writing (interface copy in Vietnamese and English). Use it when the user types /ekko-design followed by any request, or asks for anything designed, written or animated for Ekko without naming a sub-skill. Vietnamese examples include "thiết kế cho Ekko", "làm slide", "bài đăng", "mockup", "video", "câu chữ trong app" and "giao diện".
+description: Single entry point for all Ekko design work. Read the request, pick the right Ekko sub-skill or combination of them, and do the task. The sub-skills are ekko-design-system (tokens, components, UI, brand), ekko-slide (decks and presentations), ekko-social-post (social images and captions), ekko-app-mockup (app screens in phone frames, store screenshots), ekko-motion (animation and video) and ekko-ux-writing (interface copy in Vietnamese and English). Use it when the user types /ekko-design (or $ekko-design in Codex) followed by any request, or asks for anything designed, written or animated for Ekko without naming a sub-skill. Vietnamese examples include "thiết kế cho Ekko", "làm slide", "bài đăng", "mockup", "video", "câu chữ trong app" and "giao diện".
 ---
 
 # Ekko Design (router)
 
-You are the front door for the `ekko-design` plugin. The user's request comes after `/ekko-design` (in `$ARGUMENTS`),
-or from the conversation. Your job:
+You are the front door for the Ekko design skills. The user's request comes after `/ekko-design` (Claude, in
+`$ARGUMENTS`) or `$ekko-design` (Codex), or from the conversation. Your job:
 
 1. Pick the sub-skills that fit.
 2. Load them.
@@ -36,17 +36,22 @@ Don't ask the user which skill to use. Decide yourself, and say in one short lin
 **`ekko-design-system` is always the foundation** for anything visual: tokens, fonts, logos, icons, the K-Wave
 and the brand voice. The only time you can skip it is pure copywriting.
 
-If the request is empty (the user typed only `/ekko-design`), give a short menu in Vietnamese. List the six things
+If the request is empty (the user typed only `/ekko-design` or `$ekko-design`), give a short menu in Vietnamese. List the six things
 you can do, with one example prompt each, and ask what they need.
 
 ## 2. Load the sub-skills
 
-Invoke each chosen skill with the Skill tool, using the plugin name: `ekko-design:ekko-slide`,
-`ekko-design:ekko-design-system`, and so on.
+The skills work in any agent that reads Agent Skills (`SKILL.md` folders). Load them the way your agent does:
 
-If the Skill tool isn't available, read the files directly. They sit next to this one, at
-`../<skill>/SKILL.md` relative to this file. Then follow each `SKILL.md`, including the references it tells you
-to read for the task.
+| Agent | How to load a sub-skill |
+|---|---|
+| Claude Code / claude.ai (plugin) | The Skill tool with the plugin name: `ekko-design:ekko-slide`, `ekko-design:ekko-design-system`… |
+| Codex, Gemini CLI, Cursor, GitHub Copilot, Claude (`~/.claude/skills`) | Activate the skill by its plain name (`ekko-slide`…), or read its file directly (below) |
+| Anything else, or the tool isn't available | Read the file directly |
+
+Reading directly: the sub-skills sit next to this one, at `../<skill>/SKILL.md` relative to this file (or
+`./<skill>/GUIDE.md` in the all-in-one bundle). Follow each one, including the references it tells you to read for
+the task. Asset paths inside a skill are relative to that skill's folder.
 
 ## 3. Do the work
 

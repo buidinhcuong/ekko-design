@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.6.0 (2026-12-02)
+
+- **Works beyond Claude.** One-line installers for Codex, Gemini CLI, Cursor and GitHub Copilot
+  (`scripts/install.sh`, `scripts/install.ps1` for Windows). Run again to update, `--uninstall` to remove.
+- **ChatGPT Skills:** `ekko-design-all-in-one.zip` packs all 7 skills into one skill (sub-skills' `SKILL.md` renamed
+  `GUIDE.md`, since ChatGPT allows one per upload).
+- **Gemini Gems, ChatGPT Projects/GPTs, Claude Projects:** `ekko-design-knowledge.zip` with 6 Markdown knowledge files,
+  the CSS tokens and ready-to-paste instructions.
+- **GitHub Releases:** pushing a `v*` tag builds every zip and attaches it to a release (`.github/workflows/release.yml`),
+  so the README links `releases/latest/download/…` always point at the newest files.
+- Router skill (`ekko-design`) explains how each agent loads sub-skills and accepts `$ekko-design` in Codex.
+- README: install and usage guides per platform. `AGENTS.md` tells any agent how to install itself; `GEMINI.md` imports it.
+
 ## 1.5.3 (2026-12-02)
 
 - **Canva export: centre-aligned pieces at natural height.** Boxes of one mixed-font line keep their own height and

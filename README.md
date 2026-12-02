@@ -49,28 +49,50 @@ Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
 
 ## Cài đặt
 
-### Cách đơn giản nhất: nhờ Claude cài
+Skill dùng được trên Claude, ChatGPT, Codex, Gemini, Cursor, GitHub Copilot… Chọn dòng của bạn:
 
-Mở Claude Code (terminal, hoặc app Claude desktop ở tab **Code**) và gõ:
+| Bạn dùng | Cách cài | Hướng dẫn |
+|---|---|---|
+| **Claude Code** (terminal, app desktop tab Code) | Nhờ Claude cài, hoặc 2 lệnh `/plugin` | [Mục 1](#1-claude-code) |
+| **Claude.ai / app Claude** (Chat, Cowork) | Thêm marketplace, hoặc upload zip | [Mục 2](#2-claudeai--app-claude-chat-cowork) |
+| **Codex** (OpenAI: CLI, app, VS Code) | Nhờ Codex cài, hoặc 1 lệnh | [Mục 3](#3-codex-gemini-cli-cursor-github-copilot) |
+| **Gemini CLI** | Nhờ Gemini cài, hoặc 1 lệnh | [Mục 3](#3-codex-gemini-cli-cursor-github-copilot) |
+| **Cursor**, **GitHub Copilot** (VS Code, Copilot CLI) | 1 lệnh | [Mục 3](#3-codex-gemini-cli-cursor-github-copilot) |
+| **ChatGPT** (có mục Skills) | Upload 1 file zip | [Mục 4](#4-chatgpt-skills) |
+| **Gemini app** (Gem), **ChatGPT** Project / GPT, **Claude** Project, NotebookLM | Upload file kiến thức + dán chỉ dẫn | [Mục 5](#5-gemini-gem-chatgpt-project--gpt-claude-project) |
+
+File tải về luôn nằm ở **[Releases mới nhất](https://github.com/buidinhcuong/ekko-design/releases/latest)**:
+
+| File | Dùng cho |
+|---|---|
+| [`ekko-design-all-in-one.zip`](https://github.com/buidinhcuong/ekko-design/releases/latest/download/ekko-design-all-in-one.zip) | ChatGPT Skills (cả 7 skill trong 1 file) |
+| [`ekko-design-knowledge.zip`](https://github.com/buidinhcuong/ekko-design/releases/latest/download/ekko-design-knowledge.zip) | Gemini Gem, ChatGPT Project/GPT, Claude Project, NotebookLM |
+| `ekko-design-system.zip`, `ekko-design.zip`, `ekko-slide.zip`… | claude.ai, upload từng skill |
+
+### Cách đơn giản nhất: nhờ AI cài
+
+Mở **Claude Code**, **Codex**, **Gemini CLI**, **Cursor** hoặc **Copilot** (chế độ Agent) và gõ:
 
 ```text
 Cài đặt cho tôi skill https://github.com/buidinhcuong/ekko-design
 ```
 
-Claude sẽ tự chạy 2 lệnh ở mục dưới. Xong thì gõ `/reload-plugins`, hoặc mở phiên mới, là dùng được ngay.
+AI sẽ tự chạy lệnh phù hợp với nó (xem mục dưới). Xong thì mở phiên/cuộc trò chuyện mới là dùng được.
 
-> **Dành cho AI đang đọc README này để cài đặt:** chạy đúng 2 lệnh sau (cài ở phạm vi user, không cần hỏi thêm):
+> **Dành cho AI đang đọc README này để cài đặt** (cài ở phạm vi user, không cần hỏi thêm):
 >
-> ```bash
-> claude plugin marketplace add buidinhcuong/ekko-design
-> claude plugin install ekko-design@ekko-design-skills
-> ```
->
-> Nếu đang ở trong một phiên Claude Code, có thể dùng `/plugin marketplace add buidinhcuong/ekko-design` rồi
-> `/plugin install ekko-design@ekko-design-skills`. Sau đó nhắc người dùng gõ `/reload-plugins` và thử `/ekko-design`.
-> Nếu máy không có lệnh `claude` trong terminal, hướng dẫn người dùng tự gõ 2 lệnh `/plugin …` ở trên vào ô chat.
+> - **Claude Code:** chạy 2 lệnh
+>   ```bash
+>   claude plugin marketplace add buidinhcuong/ekko-design
+>   claude plugin install ekko-design@ekko-design-skills
+>   ```
+>   Nếu đang ở trong một phiên Claude Code, có thể dùng `/plugin marketplace add buidinhcuong/ekko-design` rồi
+>   `/plugin install ekko-design@ekko-design-skills`. Sau đó nhắc người dùng gõ `/reload-plugins` và thử `/ekko-design`.
+>   Nếu máy không có lệnh `claude` trong terminal, hướng dẫn người dùng tự gõ 2 lệnh `/plugin …` ở trên vào ô chat.
+> - **Codex / Gemini CLI / Cursor / GitHub Copilot:** chạy lệnh ở [mục 3](#3-codex-gemini-cli-cursor-github-copilot)
+>   với đúng tên agent của bạn (`codex`, `gemini`, `cursor`, `copilot`), rồi nhắc người dùng khởi động lại agent.
 
-### 1. Claude Code (tự cài bằng lệnh)
+### 1. Claude Code
 
 Trong Claude Code (terminal hoặc app desktop, tab Code):
 
@@ -113,22 +135,81 @@ Có thể bật *auto-update* cho marketplace này trong `/plugin` → *Marketpl
    cùng tài khoản.
 
 **Cách 2: tải từng skill dạng zip.**
-1. Tải các file `.zip` từ mục **Releases** của repo (hoặc tự tạo bằng `./scripts/package-skills.sh`).
+1. Tải các file `.zip` từ **[Releases mới nhất](https://github.com/buidinhcuong/ekko-design/releases/latest)**
+   (hoặc tự tạo bằng `./scripts/package-skills.sh`). Muốn gọn thì upload một file `ekko-design-all-in-one.zip` thay cho từng file.
 2. Vào **Customize → Skills** → **Upload skill** → chọn file zip.
    Luôn upload `ekko-design-system.zip` và `ekko-design.zip` (skill điều phối). Các skill còn lại (`ekko-slide`,
    `ekko-social-post`, `ekko-app-mockup`, `ekko-motion`, `ekko-ux-writing`) upload thêm tuỳ nhu cầu. Chúng cần
    `ekko-design-system` để lấy token, logo và font.
 3. Bật skill. Từ đó Claude tự dùng khi bạn nhờ thiết kế cho Ekko. Khi có bản mới thì upload lại file zip mới.
 
-### 3. AI khác (ChatGPT, Gemini, Cursor, Codex, Copilot…)
+### 3. Codex, Gemini CLI, Cursor, GitHub Copilot
 
-Skill chỉ là Markdown + file tài nguyên, nên AI nào cũng đọc được:
-- **ChatGPT / Gemini / Claude Projects:** tải `SKILL.md` và các file trong `references/` lên phần *Knowledge / Files*
-  của Project/GPT/Gem. Thêm chỉ dẫn: *"Luôn tuân thủ SKILL.md khi thiết kế cho Ekko."*
-- **Cursor / Windsurf / Copilot:** copy thư mục `ekko-design-system/` vào project (vd. `.ai/ekko-design-system/`)
-  rồi thêm vào `AGENTS.md`/`.cursorrules`: *"Khi làm UI, đọc .ai/ekko-design-system/SKILL.md và dùng
-  assets/tokens/ekko-tokens.css."*
-- **Codex CLI:** copy thư mục skill vào `~/.codex/skills/`.
+Các AI này đọc skill theo chuẩn mở **Agent Skills** (thư mục có `SKILL.md`), nên dùng nguyên bộ skill như Claude.
+Chạy **1 lệnh** trong Terminal, thay `codex` bằng tên AI bạn dùng:
+
+**macOS / Linux:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/buidinhcuong/ekko-design/main/scripts/install.sh | bash -s -- codex
+```
+
+**Windows (PowerShell):**
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/buidinhcuong/ekko-design/main/scripts/install.ps1))) codex
+```
+
+| Tên trong lệnh | AI | Skill được chép vào |
+|---|---|---|
+| `codex` | Codex (CLI, app, extension VS Code) | `~/.agents/skills/` |
+| `gemini` | Gemini CLI | `~/.gemini/skills/` |
+| `cursor` | Cursor | `~/.cursor/skills/` |
+| `copilot` | GitHub Copilot (VS Code, Copilot CLI) | `~/.copilot/skills/` |
+| `all` | Cả 4 AI trên | |
+| `project` | Chỉ thư mục dự án đang mở (Codex, Gemini CLI đọc được) | `./.agents/skills/` |
+
+Ghi được nhiều tên một lúc: `… | bash -s -- codex gemini`. Xong thì **khởi động lại** AI (hoặc mở cuộc trò chuyện mới).
+
+- **Lấy bản mới:** chạy lại đúng lệnh trên. Lệnh chỉ thay các thư mục `ekko-*`, không đụng skill khác.
+- **Gỡ:** thêm `--uninstall` (Windows: `-Uninstall`), ví dụ `… | bash -s -- --uninstall codex`.
+- **Đã clone repo:** chạy thẳng `./scripts/install.sh codex` (Windows: `.\scripts\install.ps1 codex`).
+- **Gemini CLI:** gõ `/skills list` để kiểm tra. Khi Gemini hỏi có bật skill Ekko không, chọn đồng ý.
+
+### 4. ChatGPT (Skills)
+
+Dành cho ChatGPT có mục **Skills** (tuỳ gói tài khoản và workspace).
+
+1. Tải [`ekko-design-all-in-one.zip`](https://github.com/buidinhcuong/ekko-design/releases/latest/download/ekko-design-all-in-one.zip).
+   File chứa đủ 7 skill trong 1 skill tên `ekko-design`.
+2. Trong ChatGPT, vào **Skills → Create → Upload from your computer**, chọn file zip vừa tải. Không cần giải nén.
+3. Chờ ChatGPT quét xong rồi bật skill. Từ đó chỉ cần hỏi bình thường, ví dụ
+   *"Làm pitch deck 10 slide giới thiệu Ekko cho nhà đầu tư"*.
+4. Có bản mới: tải lại file zip và upload đè.
+
+> Nếu skill hiện "đã cài" nhưng ChatGPT báo không dùng được trong phiên này: tải lại file zip mới nhất và upload lại.
+
+### 5. Gemini (Gem), ChatGPT Project / GPT, Claude Project
+
+Cho các trợ lý không có Skills. Bạn tạo một "trợ lý Ekko" có sẵn kiến thức thiết kế:
+
+1. Tải [`ekko-design-knowledge.zip`](https://github.com/buidinhcuong/ekko-design/releases/latest/download/ekko-design-knowledge.zip)
+   và giải nén. Bên trong có 6 file kiến thức (`01-ekko-design-system.md` … `06-ekko-ux-writing.md`), file token
+   `ekko-tokens.css` và `INSTRUCTIONS.md`.
+2. Tạo trợ lý mới:
+   - **Gemini:** **Gems** → **New Gem**.
+   - **ChatGPT:** **Projects → New project**, hoặc **GPTs → Create**.
+   - **Claude:** **Projects → New project**.
+3. Mở `INSTRUCTIONS.md`, copy đoạn chỉ dẫn (phần dưới dấu `---`) dán vào ô **Instructions**.
+4. Upload các file còn lại vào phần **Knowledge / Files**. Gói 7 file vừa giới hạn 10 file của Gem.
+   Nếu trợ lý không nhận `.css`, đổi tên thành `ekko-tokens.txt`.
+5. Lưu lại, rồi chat trong Gem/Project đó: *"Thiết kế bài đăng Facebook về ứng lương cho công nhân"*.
+
+Cách này chỉ có phần chữ (quy tắc, token, công thức layout). Logo, font, ảnh, khung điện thoại và template HTML
+không đi kèm, nên muốn có file thiết kế hoàn chỉnh thì dùng mục 1–4.
+
+**AI khác** (Windsurf, Cline, Kiro, OpenCode…): nếu AI đọc được thư mục skill, cài kiểu `project` ở mục 3 hoặc
+copy `plugins/ekko-design/skills/*` vào thư mục skill của AI đó. Nếu không, dùng gói kiến thức ở mục 5.
 
 ## Cách dùng
 
@@ -182,6 +263,22 @@ Khi đã biết rõ cần skill nào, vẫn gọi trực tiếp được:
 `/ekko-design` là tên gọn của `/ekko-design:ekko-design`. Nếu máy bạn có một lệnh khác cũng tên `/ekko-design`,
 hãy gõ tên đầy đủ `/ekko-design:ekko-design`.
 
+### Trên AI khác
+
+Cách dùng giống hệt Claude: nói yêu cầu bằng tiếng Việt, AI tự chọn skill. Chỉ khác cách gọi tắt:
+
+| AI | Gọi skill | Ví dụ |
+|---|---|---|
+| Codex | `$ekko-design` + yêu cầu (gõ `$` để chọn skill), hoặc hỏi bình thường | `$ekko-design làm pitch deck 10 slide cho nhà đầu tư` |
+| Gemini CLI | Hỏi bình thường; Gemini tự bật skill và hỏi bạn đồng ý | `Làm carousel 3 slide Facebook cho Ekko` |
+| Cursor, GitHub Copilot | Hỏi trong chế độ **Agent**, có thể nhắc tên skill | `Dùng skill ekko-design: thiết kế màn hình ứng lương, xuất HTML` |
+| ChatGPT (Skills) | Hỏi bình thường, hoặc nhắc "dùng skill ekko-design" | `Dùng skill ekko-design viết lại thông báo lỗi khi ứng lương` |
+| Gem, Project, GPT | Chat trong Gem/Project đã tạo ở mục 5 | `Thiết kế poster tuyển dụng cho Ekko` |
+
+Các skill tạo file HTML/PNG/PDF (slide, mockup, social) cần AI chạy được lệnh trên máy (Claude Code, Codex, Gemini CLI,
+Cursor, Copilot Agent) hoặc có công cụ chạy code (ChatGPT, Claude). Trong Gem/Project chỉ có chữ, AI sẽ đưa ra mã HTML
+hoặc mô tả thiết kế để bạn dựng tiếp.
+
 ## Cấu trúc repo
 
 ```
@@ -201,9 +298,13 @@ ekko-design-skills/
 │       ├── ekko-app-mockup/             # khung điện thoại, composer, template + render.py
 │       ├── ekko-motion/                 # motion tokens, demo GSAP, tài liệu video/âm thanh
 │       └── ekko-ux-writing/             # thuật ngữ, mẫu câu, lint_copy.py
-├── scripts/package-skills.sh            # đóng gói .zip cho claude.ai
+├── scripts/
+│   ├── install.sh, install.ps1          # cài cho Codex, Gemini CLI, Cursor, Copilot (macOS/Linux, Windows)
+│   ├── package-skills.sh                # đóng gói zip: từng skill, all-in-one (ChatGPT), knowledge (Gem/Project)
+│   └── build_bundles.py                 # tạo 2 gói all-in-one và knowledge
+├── .github/workflows/release.yml        # đẩy tag v* → tự build zip và tạo GitHub Release
 ├── docs/CONTRIBUTING.md                 # cập nhật token, thêm skill mới, phát hành
-├── AGENTS.md                            # hướng dẫn cho AI khi bảo trì repo
+├── AGENTS.md                            # hướng dẫn cho AI (cài đặt + bảo trì repo); GEMINI.md trỏ tới file này
 └── CHANGELOG.md
 ```
 
