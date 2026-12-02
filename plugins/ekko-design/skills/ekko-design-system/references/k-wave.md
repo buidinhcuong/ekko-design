@@ -88,7 +88,7 @@ artboard's short side S:
   edge (`triple-loop`, `twin-curl`, `zigzag-loops`, `meander`), scaled to ~2060 px wide on a 1920 slide, stroke 90–120,
   in a tone one step from the background: `payday-blue-400` or `600` on Payday Blue, `payday-blue-800` on Midnight,
   `jade-300` on Jade, `lime-300` on Lime. It sits behind the text (`<svg class="bg-wave" …>`, z-index 0) because the
-  contrast is low. See `slide-layouts.md` L06.
+  contrast is low. See `ekko-slide/references/slide-layouts.md` L06.
   You may rotate a whole shape in steps of 90° and crop it with the artboard edge.
 - Keep clear space from the logo (⅓ of the logo height) and out of the margins where text lives.
 - Bands go along the bottom or the top edge. Heroes go in the half opposite the headline. Marks go in the corner

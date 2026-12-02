@@ -1,20 +1,22 @@
 """Build index.html for the Financial Health Package example deck (27 slides).
 
-It inlines the skill's own slide-layouts.css plus this deck's deck.css, the Ekko symbol sprite,
-and Hugeicons used as <i data-ic="name"></i>. Tokens, fonts and kwave.js are linked from the
-skill's assets/ folder, so this example always uses the current layout system.
+It inlines ekko-slide's own templates/slide-layouts.css plus this deck's deck.css, the Ekko symbol
+sprite, and Hugeicons (from ekko-design-system/assets/icons) used as <i data-ic="name"></i>. Tokens,
+fonts and kwave.js are linked from ekko-design-system/assets, so this example always uses the current
+layout system and tokens.
 
 Run: python3 src/build.py   (from anywhere)
 """
 import pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent      # .../assets/examples/financial-health-deck
-skill_assets = root.parent.parent                          # .../ekko-design-system/assets
+slide_assets = root.parent.parent                          # .../ekko-slide/assets
+ds_assets = root.parents[3] / "ekko-design-system" / "assets"  # tokens, fonts, icons, K-Wave
 src = root / "src"
-icons = skill_assets / "icons"
+icons = ds_assets / "icons"
 
 symbols = (src / "symbols.svg").read_text()
-css = (skill_assets / "templates" / "slide-layouts.css").read_text() + "\n" + (src / "deck.css").read_text()
+css = (slide_assets / "templates" / "slide-layouts.css").read_text() + "\n" + (src / "deck.css").read_text()
 slides = "\n".join((src / f"slides-{i}.html").read_text() for i in (1, 2, 3))
 
 def icon(m):
@@ -29,9 +31,9 @@ html = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Financial Health Package</title>
-<!-- Example deck built with ekko-design-system: templates/slide-layouts.css + K-Wave lines + ekko-app-mockup phone frame. -->
-<script src="../../k-wave/lines/kwave.js"></script>
-<link rel="stylesheet" href="../../tokens/ekko-tokens.css">
+<!-- Example deck built with ekko-slide: templates/slide-layouts.css (tokens from ekko-design-system) + K-Wave lines + ekko-app-mockup phone frame. -->
+<script src="../../../../ekko-design-system/assets/k-wave/lines/kwave.js"></script>
+<link rel="stylesheet" href="../../../../ekko-design-system/assets/tokens/ekko-tokens.css">
 <style>
 {css}
 </style>

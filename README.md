@@ -10,7 +10,8 @@ app, website, dashboard, slide, pitch deck, poster, social post… Mọi màu, f
 
 | Skill | Dùng khi |
 |---|---|
-| [`ekko-design-system`](plugins/ekko-design/skills/ekko-design-system/SKILL.md) | Bất kỳ thiết kế nào cho Ekko: UI app/web (HTML, React, Tailwind, Flutter, Figma) và truyền thông brand (slide, pitch deck, poster, social). **Nền tảng**, các skill khác lấy token từ đây |
+| [`ekko-design-system`](plugins/ekko-design/skills/ekko-design-system/SKILL.md) | Bất kỳ thiết kế nào cho Ekko: UI app/web (HTML, React, Tailwind, Flutter, Figma) và truyền thông brand (poster, social, email…). **Nền tảng**, các skill khác lấy token từ đây |
+| [`ekko-slide`](plugins/ekko-design/skills/ekko-slide/SKILL.md) | Slide & bài thuyết trình 1920×1080: pitch deck, deck bán hàng, proposal, báo cáo. Slide master, 24 layout editorial, template HTML, xuất PDF, **deck mẫu 27 slide** |
 | [`ekko-social-post`](plugins/ekko-design/skills/ekko-social-post/SKILL.md) | Bài đăng social: Facebook, Instagram, LinkedIn, TikTok, Zalo, YouTube thumbnail, story, carousel, banner, ảnh bìa |
 | [`ekko-app-mockup`](plugins/ekko-design/skills/ekko-app-mockup/SKILL.md) | Đặt màn hình app Ekko vào khung điện thoại cho slide, social, landing page, ảnh App Store / Google Play |
 | [`ekko-motion`](plugins/ekko-design/skills/ekko-motion/SKILL.md) | Chuyển động & video: hoạt ảnh UI, logo reveal, K-Wave động, video hướng dẫn, reel/TikTok (CSS, GSAP, Lottie, Rive, Remotion) |
@@ -23,16 +24,16 @@ Skill `ekko-design-system` gồm:
 - **Spec 60+ component** (Button, Input, Badge, Alert, Toast, Table, Tabs, Sidebar…) đo từ Figma.
 - **4.567 icon** (Hugeicons) có index tìm kiếm, kèm 14 icon SVG thông dụng.
 - **Logo SVG** (primary / secondary / symbol × 4 màu), **K-Wave**, giọng văn, tagline.
-- **Hệ layout slide** (24 layout editorial, lưới 12 cột): `assets/templates/slide-layouts.html` xem trực tiếp (← →, phím G
-  để xem dạng lưới), hướng dẫn chọn layout trong `references/slide-layouts.md`.
-- **Deck mẫu hoàn chỉnh 27 slide** (Financial Health Package): `assets/examples/financial-health-deck/`, có mã nguồn,
-  ảnh xem trước từng slide và bảng giải thích layout của từng slide.
 - **Thư viện K-Wave line**: 15 đường vẽ tay từ file Graphic Design, đổi màu theo nền (bảng màu DS) và đổi độ dày
   (hairline / line / bold / ribbon, tính bằng px). Mở `assets/k-wave/lines/preview.html` để chọn và tải SVG.
-- **Slide master 1920×1080** với 8 layout mẫu, và **UI starter** (dashboard có light/dark).
+- **UI starter** (dashboard có light/dark).
 - **Script cập nhật**: export từ Figma → `tokens.json` → sinh lại CSS/Tailwind/tài liệu.
 
 Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
+- **`ekko-slide`**: slide master 1920×1080 (header, lề, cỡ chữ, nền), **24 layout editorial** trên lưới 12 cột
+  (`assets/templates/slide-layouts.html` xem trực tiếp, ← →, phím G xem dạng lưới), K-Wave làm nền slide chuyển chương,
+  quy tắc cân bằng chữ/khoảng trống, xuất PDF, và **deck mẫu hoàn chỉnh 27 slide** Financial Health Package
+  (`assets/examples/financial-health-deck/`: mã nguồn, ảnh xem trước từng slide, bảng giải thích layout từng slide).
 - **`ekko-social-post`**: kích thước & vùng an toàn từng nền tảng, công thức 10 dạng post, K-Wave chạy liền qua carousel,
   hashtag pill, line text, copy & hashtag theo giọng Ekko. 5 template HTML + `scripts/render.py` xuất PNG/PDF đúng kích thước.
 - **`ekko-app-mockup`**: khung điện thoại riêng của Ekko (4 màu, không dùng hình thiết bị có bản quyền), màn hình mẫu 402×874
@@ -110,7 +111,7 @@ Skill chỉ là Markdown + file tài nguyên, nên AI nào cũng đọc được
 - "Dựng **video hướng dẫn ứng lương** dọc 1080×1920 bằng Remotion, kèm kịch bản voice." *(ekko-motion)*
 - "Viết lại **thông báo lỗi** và nội dung nút cho màn hình xác nhận ứng lương." *(ekko-ux-writing)*
 
-Trong Claude Code có thể gọi trực tiếp bằng `/ekko-design:ekko-design-system`, `/ekko-design:ekko-social-post`,
+Trong Claude Code có thể gọi trực tiếp bằng `/ekko-design:ekko-design-system`, `/ekko-design:ekko-slide`, `/ekko-design:ekko-social-post`,
 `/ekko-design:ekko-app-mockup`, `/ekko-design:ekko-motion`, `/ekko-design:ekko-ux-writing`.
 
 ## Cấu trúc repo
@@ -123,9 +124,10 @@ ekko-design-skills/
 │   └── skills/
 │       ├── ekko-design-system/          # nền tảng
 │       │   ├── SKILL.md                 # điểm vào: quy tắc + cheat sheet
-│       │   ├── references/              # màu, chữ, layout, component, icon, brand & slide, token
-│       │   ├── assets/                  # tokens (CSS/Tailwind/JSON), fonts, logos, k-wave, icons, templates
+│       │   ├── references/              # màu, chữ, layout, component, icon, brand, K-Wave, token
+│       │   ├── assets/                  # tokens (CSS/Tailwind/JSON), fonts, logos, k-wave, icons, ui-starter
 │       │   └── scripts/                 # export-figma.js, build_tokens.py
+│       ├── ekko-slide/                  # slide master, 24 layout, template, deck mẫu 27 slide
 │       ├── ekko-social-post/            # template post + render.py
 │       ├── ekko-app-mockup/             # khung điện thoại, composer, template + render.py
 │       ├── ekko-motion/                 # motion tokens, demo GSAP, tài liệu video/âm thanh

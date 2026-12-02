@@ -1,5 +1,5 @@
 /* Ekko slide layouts v1: editorial / Swiss layout system for 1920×1080 decks.
- * Needs ../tokens/ekko-tokens.css (tokens + fonts). Reference: references/slide-layouts.md.
+ * Needs ekko-design-system/assets/tokens/ekko-tokens.css (tokens + fonts). Reference: references/slide-layouts.md.
  *
  * Anatomy of every slide
  *   <section class="slide L-xxx bg-white">            one layout class + one background class

@@ -1,11 +1,11 @@
 # Slide layouts (editorial system)
 
-24 layouts for 1920×1080 decks, on top of the slide master in `brand-and-slides.md`. They come from a curated
+24 layouts for 1920×1080 decks, on top of the slide master in `slide-master.md`. They come from a curated
 moodboard: the "Slide layout" Pinterest board, 101 pins of Swiss / editorial decks and portfolio sites, reviewed
 2026-12. Only the **structure** was kept (grid, hierarchy, devices). Their fonts, colours and photos were not;
 everything here is rebuilt with Ekko tokens, Bricolage + Newsreader italic and the K-Wave.
 
-- CSS: `assets/templates/slide-layouts.css` (master + grid + devices + layouts). It needs `assets/tokens/ekko-tokens.css`.
+- CSS: `assets/templates/slide-layouts.css` (master + grid + devices + layouts). It needs `ekko-design-system/assets/tokens/ekko-tokens.css` (tokens + fonts).
 - Live examples: `assets/templates/slide-layouts.html`. Press ← → to page through, G for an overview grid, P to print.
   Every layout is filled with Ekko copy.
 - Full worked example: `assets/examples/financial-health-deck/`, the 27-slide Financial Health Package deck.

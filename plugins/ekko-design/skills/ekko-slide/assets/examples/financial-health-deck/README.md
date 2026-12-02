@@ -1,26 +1,28 @@
 # Example deck: Financial Health Package (27 slides)
 
-A complete, real Ekko sales deck built only with this skill: `templates/slide-layouts.css`, the K-Wave line library,
-the tokens and fonts, and the phone frame from `ekko-app-mockup`. Use it as the reference for how a full deck should
+A complete, real Ekko sales deck built only with the `ekko-slide` skill (`templates/slide-layouts.css`), plus the K-Wave line library,
+tokens, fonts and icons from `ekko-design-system` and the phone frame from `ekko-app-mockup`. Use it as the reference for how a full deck should
 look and flow. It shows layout choice per slide, light/brand rhythm, section dividers, and photo, phone and logo handling.
 
 ![Overview of all 27 slides](previews/overview.jpg)
 
 ## Open, edit, rebuild
 
-- **View:** open `index.html` in a browser, ideally served over HTTP so all images load. From the skill folder, run
-  `cd assets && python3 -m http.server`, then open `/examples/financial-health-deck/index.html`.
+- **View:** open `index.html` in a browser, ideally served over HTTP so all images load. From the `skills/` folder
+  (it must include `ekko-design-system`), run `python3 -m http.server`, then open
+  `/ekko-slide/assets/examples/financial-health-deck/index.html`.
   Use ← → or click to page, P to print or save as PDF, and add `?clean` to hide the hint. `#12` opens slide 12.
 - **Edit:** change the slide markup in `src/slides-1.html` (slides 1–9), `src/slides-2.html` (10–18) and
   `src/slides-3.html` (19–27). Deck-only CSS goes in `src/deck.css`.
-- **Rebuild:** `python3 src/build.py` writes `index.html`. It inlines the skill's `templates/slide-layouts.css`
+- **Rebuild:** `python3 src/build.py` writes `index.html`. It inlines `ekko-slide/assets/templates/slide-layouts.css`
   directly, so any layout fix in the skill shows up here on the next build.
 - **Previews:** `previews/slide-NN.jpg` (960 px) and `previews/overview.jpg` were rendered from the built deck
   with Chrome print-to-PDF.
 
-`index.html` links `../../tokens/ekko-tokens.css` and `../../k-wave/lines/kwave.js` from the skill. If you start a new
-deck from this one, copy the folder into the project together with `tokens/`, `fonts/`, `k-wave/lines/kwave.js`,
-`templates/slide-layouts.css` and `icons/`, then update the paths in `src/build.py`. Deliverables must not link into
+`index.html` links `ekko-design-system/assets/tokens/ekko-tokens.css` and `…/k-wave/lines/kwave.js` by relative path.
+If you start a new deck from this one, copy the folder into the project together with `tokens/`, `fonts/`,
+`k-wave/lines/kwave.js` and `icons/` (from `ekko-design-system/assets/`) and `templates/slide-layouts.css`
+(from `ekko-slide/assets/`), then update the paths in `src/build.py`. Deliverables must not link into
 the skill folder.
 
 ## Slide map

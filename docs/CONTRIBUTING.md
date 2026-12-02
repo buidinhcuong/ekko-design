@@ -78,6 +78,6 @@ Nếu muốn một bộ skill tách biệt (vd. cho team Marketing), tạo plugi
 ## 5. Kiểm tra trước khi merge
 
 - [ ] `python3 .../build_tokens.py` chạy không lỗi
-- [ ] Mở `assets/templates/ui-starter.html` và `slide-template.html` qua một local server, xem cả light/dark
+- [ ] Mở `ekko-design-system/assets/templates/ui-starter.html` và `ekko-slide/assets/templates/slide-template.html` (server chạy ở `skills/`), xem cả light/dark
 - [ ] Frontmatter `SKILL.md` hợp lệ (name ≤ 64 ký tự, description ≤ 1024 ký tự)
 - [ ] Thử một prompt thật với skill (vd. "Thiết kế màn hình rút lương cho app Ekko") và xem output có dùng đúng token không

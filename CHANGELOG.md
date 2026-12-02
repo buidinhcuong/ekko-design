@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0 (2026-12-02)
+
+- **New skill `ekko-slide`**: everything for 1920×1080 decks now lives in one place. It has a SKILL.md with the deck
+  workflow (brief → outline and rhythm → build → balance check → PDF export) and the layout rules learned on the
+  example deck: `.bottom` text halves, inset media cards, tone-on-tone section waves, wide titles, 3-column alignment.
+  - Moved from `ekko-design-system`: `references/slide-layouts.md`, `assets/templates/slide-template.html`,
+    `slide-layouts.css`, `slide-layouts.html`, and `assets/examples/financial-health-deck/`.
+  - The slide master, slide type, backgrounds, archetypes, pitch flow and tool notes moved out of `brand-and-slides.md`
+    into `ekko-slide/references/slide-master.md`. `brand-and-slides.md` keeps the brand rules and points to `ekko-slide`.
+  - Templates and the example deck link tokens, fonts, logos and K-Wave from `../../../ekko-design-system/assets/`.
+
 ## 1.2.1 (2026-12-02)
 
 - **Example deck** in `ekko-design-system`: `assets/examples/financial-health-deck/`, the complete 27-slide

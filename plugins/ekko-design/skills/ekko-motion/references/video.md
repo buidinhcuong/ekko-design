@@ -21,7 +21,7 @@ All of them: H.264, 30 fps, AAC 48 kHz stereo.
 | Format | Size | Use | Margin | Notes |
 |---|---|---|---|---|
 | Vertical 9:16 | 1080×1920 | TikTok, Reels, Shorts, Zalo/Facebook stories, HDSD videos sent to workers | 64 | Default for worker-facing content: they watch on phones |
-| Landscape 16:9 | 1920×1080 | YouTube, website hero, events, LinkedIn, B2B presentations | 56 (slide master) | Reuse the slide header row/type scale from `brand-and-slides.md` |
+| Landscape 16:9 | 1920×1080 | YouTube, website hero, events, LinkedIn, B2B presentations | 56 (slide master) | Reuse the slide header row/type scale from `ekko-slide/references/slide-master.md` |
 | Square 1:1 | 1080×1080 | Feed posts, Zalo OA, LinkedIn | 64 | |
 | Portrait 4:5 | 1080×1350 | Facebook/Instagram feed (takes the most feed space) | 64 | Keep key content inside the centre 1080×1080 so square crops and grid previews don't cut it |
 

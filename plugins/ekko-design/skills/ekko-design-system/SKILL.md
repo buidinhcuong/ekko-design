@@ -1,6 +1,6 @@
 ---
 name: ekko-design-system
-description: Ekko's design system (Ekko UI DS + Brand Guideline v2, from the "[Ekko UI] - Design System" Figma file). It holds the real design tokens (colors, typography, spacing, radius, shadows, light/dark), the 60+ component specs, the icon set, logos, the K-Wave element and the slide master. Use it whenever you design, build, style or review anything for Ekko. That covers product UI (mobile app screens, web apps, dashboards, landing pages, HTML/React/Tailwind/Flutter code, Figma frames) and brand communications (slides, pitch decks, presentations, one-pagers, social posts, posters, banners, reports, emails). It also applies to Vietnamese requests such as "thiết kế", "giao diện", "màn hình app", "slide", "pitch deck", "bài thuyết trình" or "banner" for Ekko. Use it even if the user never says "design system": any mention of Ekko colors, Payday Blue, Lime, Bricolage Grotesque, Ekko buttons/inputs/cards or "make it look like Ekko" should trigger it.
+description: Ekko's design system (Ekko UI DS + Brand Guideline v2, from the "[Ekko UI] - Design System" Figma file). It holds the real design tokens (colors, typography, spacing, radius, shadows, light/dark), the 60+ component specs, the icon set, logos and the K-Wave line library. Use it whenever you design, build, style or review anything for Ekko. That covers product UI (mobile app screens, web apps, dashboards, landing pages, HTML/React/Tailwind/Flutter code, Figma frames) and brand communications (slides, pitch decks, presentations, one-pagers, social posts, posters, banners, reports, emails). It also applies to Vietnamese requests such as "thiết kế", "giao diện", "màn hình app", "slide", "pitch deck", "bài thuyết trình" or "banner" for Ekko. Use it even if the user never says "design system": any mention of Ekko colors, Payday Blue, Lime, Bricolage Grotesque, Ekko buttons/inputs/cards or "make it look like Ekko" should trigger it. For slide decks, also use ekko-slide.
 ---
 
 # Ekko Design System
@@ -16,7 +16,7 @@ whether it is an app screen or a pitch deck, uses the same tokens. If a value is
 |---|---|
 | App / web UI, dashboard, component, HTML/React/Tailwind/Flutter code | `color-usage.md`, `typography.md`, `layout-and-effects.md`, `components.md` |
 | Slides, pitch deck, presentation, one-pager, poster, social post | `brand-and-slides.md`, `color-usage.md`, `typography.md` |
-| A deck with real content (more than a cover): choose a layout per slide | `slide-layouts.md` (24 editorial layouts + CSS + live template); full 27-slide example in `assets/examples/financial-health-deck/` |
+| Any slide deck / presentation (master, 24 layouts, templates, 27-slide example) | the **`ekko-slide`** skill |
 | Anything with a K-Wave (choosing a shape, its colour on a background, its thickness) | `k-wave.md` |
 | Anything that needs an icon | `icons.md` |
 | You need an exact value that isn't in the cheat sheet below | `tokens.md` (generated, has every token) |
@@ -106,9 +106,9 @@ lg 48h (12/20, r18, text-md) · xl 56h (14/20, r18, text-lg).
 - **React Native / Flutter / Swift / Compose:** read raw values from
   `assets/tokens/tokens.json`, or from the tables in `references/tokens.md`, and create a theme object that
   keeps the Figma token names.
-- **Slides (HTML deck, PPTX, Google Slides, Keynote, Canva):** follow `references/brand-and-slides.md`.
-  For HTML decks start from `assets/templates/slide-template.html` (1920×1080 master). For a full deck, look at
-  `assets/examples/financial-health-deck/` first (27 slides, slide map in its README, previews in `previews/`).
+- **Slides (HTML deck, PPTX, Google Slides, Keynote, Canva):** use the **`ekko-slide`** skill (slide master,
+  24 editorial layouts, HTML templates and a complete 27-slide example deck). Brand rules still come from
+  `references/brand-and-slides.md`.
 - **Figma:** use the published library components and bind variables. Never detach or paint raw hex.
   See `components.md`.
 
@@ -139,8 +139,7 @@ references/
   layout-and-effects.md       spacing, radius, grids, shadows, focus rings, gradients
   components.md               every component: variants, sizes, states, specs
   icons.md                    icon set (4,500+), styles, finding & using icons
-  brand-and-slides.md         logo, K-Wave, voice & tone, slide master & deck recipes
-  slide-layouts.md            24 editorial slide layouts: grid, devices, when to use, content limits
+  brand-and-slides.md         logo, K-Wave, voice & tone, photography, other formats (slides → ekko-slide skill)
   k-wave.md                   K-Wave line library: 15 shapes, colour per background, thickness, placing, code
   tokens.md                   GENERATED: every token value
   component-inventory.md      GENERATED: every Figma component set, its variants and key
@@ -157,10 +156,6 @@ assets/
   k-wave/*.svg                K-Wave shapes for brand layouts
   k-wave/lines/               line library: k-wave-lines.json (source), 15 SVGs, sprite, kwave.js, preview.html
   templates/ui-starter.html   product UI starter using the tokens
-  templates/slide-template.html  1920×1080 deck master
-  templates/slide-layouts.css    layout system (master + 12-col grid + devices + 24 layouts)
-  templates/slide-layouts.html   every layout filled with Ekko copy (← →, G = overview grid)
-  examples/financial-health-deck/  complete 27-slide sales deck (src/, build.py, previews/, slide map in README.md)
 scripts/
   export-figma.js             re-export tokens from Figma
   build_tokens.py             regenerate CSS/Tailwind/tokens.md from tokens.json

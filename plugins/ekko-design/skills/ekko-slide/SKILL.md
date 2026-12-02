@@ -1,0 +1,106 @@
+---
+name: ekko-slide
+description: Design and build Ekko slide decks and presentations at 1920×1080. Covers sales and partner decks, pitch decks, proposals, reports, section dividers, KPI slides and product screens. It holds the Ekko slide master (header row, margins, type for slides, backgrounds), 24 editorial layouts on a 12-column grid (slide-layouts.css plus a live template), deck recipes, the K-Wave as a full-width background, a balance check, PDF export, and a complete 27-slide example deck (Financial Health Package) with sources and previews. Use it whenever someone asks for Ekko slides, a deck, a presentation, a pitch, a proposal or a keynote. That includes HTML decks, PPTX, Google Slides, Keynote, Figma Slides and Canva, and Vietnamese requests such as "slide", "làm slide", "bài thuyết trình", "pitch deck", "deck giới thiệu", "proposal" or "trình chiếu". Always use it together with ekko-design-system, which holds the tokens, fonts, logos, icons, brand rules and K-Wave lines.
+---
+
+# Ekko Slide
+
+This skill turns Ekko content into editorial 1920×1080 decks. The look is Swiss and magazine-like: a strict
+12-column grid, one large element per slide, hairlines instead of boxes, Bricolage Grotesque with one Newsreader
+60pt italic emphasis, and the K-Wave.
+
+It builds on **`ekko-design-system`**. Read that skill's `SKILL.md` and `references/brand-and-slides.md` first for
+tokens, logo rules, the K-Wave and the voice. Never copy token values into slides; use the token names
+(`--payday-blue-500`, `--ekko-midnight`, `--lime-500`, `--jade-200`).
+
+## Step 1: Pin down the brief
+
+Before you design, make sure you know these (ask if they aren't obvious):
+
+1. **Audience and goal:** employers/HR (B2B sales), partners, investors, workers, or internal. This sets the flow,
+   the tone and the proof you need.
+2. **Format:** HTML deck (default), PPTX, Google Slides, Keynote or Figma Slides. Also: will it be presented live,
+   sent as a PDF, or both?
+3. **Content:** the real copy, numbers, logos, photos and app screens. Mark any placeholder clearly; placeholders
+   never ship. Check that numbers match between the text and the screenshots.
+4. **Length and sections:** how many slides, and which 2–4 sections need dividers.
+
+## Step 2: Load the right reference
+
+| You need… | Read |
+|---|---|
+| Header row, margins, type sizes for slides, backgrounds, the 8 basic archetypes, pitch-deck flow, PPTX/Figma notes | `references/slide-master.md` |
+| Choosing a layout per slide, the grid, devices (arrows, pills, hairlines), content limits, do/don't, checklist | `references/slide-layouts.md` |
+| How a full deck looks and flows (layout + background + technique for every slide) | `assets/examples/financial-health-deck/README.md` and `previews/overview.jpg` |
+| K-Wave shapes, colour per background, stroke width, full-width background waves | `ekko-design-system/references/k-wave.md` |
+| Logo, voice, photography, colour roles | `ekko-design-system/references/brand-and-slides.md`, `color-usage.md`, `typography.md` |
+| Phones and app screens on slides | the `ekko-app-mockup` skill |
+
+## Step 3: Plan the deck before building it
+
+Write a one-line outline per slide, giving each slide a layout (`L-…`) and a background (`bg-…`). Then check the
+rhythm:
+
+- Mostly light slides (White or Paper), with a brand slide (Midnight, Payday Blue or Jade) every 3–5 slides.
+- Never use the same layout three times in a row.
+- Put a section divider (`L-section-number`) every 4–7 slides.
+- Use one cover (`L-cover-mega` or `L-cover-split`) and one closer (`L-closing-framed`).
+
+For a typical B2B deck, follow the example deck's flow: cover → vision → proof → clients → benefits → section per
+product (how it works, app, portal, integration, pricing) → roll-out → security → closing quote → numbers → contact.
+
+## Step 4: Build
+
+1. **HTML (default).** Start from `assets/templates/slide-layouts.css`, and copy each slide's `<section>` from
+   `assets/templates/slide-layouts.html`. For a multi-file deck, copy the structure of the example deck: `src/slides-*.html`,
+   `src/deck.css` for deck-only classes, and `src/build.py`, which inlines CSS and icons into one `index.html`. Copy
+   `tokens/`, `fonts/`, `icons/` and `k-wave/lines/kwave.js` from `ekko-design-system/assets/` into the project.
+   Deliverables must not link into the skill folders.
+2. **Layout rules that keep decks consistent.** These came from real review rounds on the example deck:
+   - **Text halves of split slides:** use `.bottom`, so the kicker, title and list sit together on the bottom margin.
+   - **Media in split slides:** an inset card, 56 px from the top, outer edge and bottom, with 40 px corners on all 4.
+     Use `.bleed` only when the photo must run off the edges.
+   - **Section dividers:** a light `SECTION n` pill, a huge numeral, the section name with a circled arrow (`.arw.circ`)
+     and a short note bottom-right. Add a background K-Wave that runs from the left edge to the right edge,
+     tone-on-tone and low-contrast: `<svg class="bg-wave" data-kw="triple-loop" data-color="payday-blue-400" data-stroke="110">`.
+     On Midnight, use `payday-blue-800`.
+   - **Short titles over wide content:** scale the title up so it fills the measure (around 96–104 px).
+     Don't leave a small title floating above a full-width row.
+   - **Columns of content:** everything lines up on the 12-column grid. Use 3 equal columns that each span
+     4 grid columns (`.grid3` in the example deck), and never let content drift between columns.
+3. **Other tools.** For PPTX, Google Slides, Keynote or Figma, rebuild the master from `slide-master.md` (set 16:9 at
+   1920×1080, embed Bricolage and Newsreader 60pt), then use the layouts as wireframes.
+
+## Step 5: Check, then export
+
+- Render every slide. Use `previews/` in the example deck for comparison.
+- Run the **balance check** from `slide-layouts.md` §5. If a slide has an empty band taller than about 25% of its
+  height, scale things up before adding content: list text to 30–36, quotes to 48, KPIs to 88–104, logo tiles to
+  80–170 px, donuts to 250–300. Then check that nothing has overflowed the foot.
+- Check the text: at most one italic emphasis per slide, nothing smaller than 16 px, at least 4.5:1 contrast, page
+  numbers continuous, and the header row on every slide except the cover and closer.
+- **PDF:** use Chrome print-to-PDF (`P` in the deck, or headless `--print-to-pdf` against a local HTTP server).
+  It waits for images to load; headless `--screenshot` does not. Use `drop-shadow` on phone frames, not
+  `box-shadow`, which prints as grey boxes.
+
+## File map
+
+```
+SKILL.md                         ← you are here
+references/
+  slide-master.md                header row, margins, type for slides, backgrounds, 8 archetypes, pitch flow, tool notes
+  slide-layouts.md               24 editorial layouts: grid, devices, when to use, content limits, checklist
+assets/
+  templates/slide-template.html  1920×1080 master with 8 basic archetypes
+  templates/slide-layouts.css    layout system (master + 12-col grid + devices + 24 layouts + backgrounds)
+  templates/slide-layouts.html   every layout filled with Ekko copy (← →, G = overview grid, P = print)
+  examples/financial-health-deck/
+    README.md                    slide map: layout, background and technique for all 27 slides
+    index.html                   built deck (← →, P to print, ?clean hides the hint, #12 jumps to slide 12)
+    src/                         slides-1/2/3.html, deck.css, symbols.svg, build.py
+    assets/                      photos, partner logos, app screens, phone frame (compressed)
+    previews/                    overview.jpg + slide-01…27.jpg
+```
+
+Templates and the example link to `../../../ekko-design-system/assets/` (tokens, fonts, logos, K-Wave), so view them
+from a checkout that contains both skills, served over HTTP (`python3 -m http.server` in `skills/`).
