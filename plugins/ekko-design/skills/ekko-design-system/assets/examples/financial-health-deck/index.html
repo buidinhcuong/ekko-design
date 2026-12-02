@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Health Package</title>
+<!-- Example deck built with ekko-design-system: templates/slide-layouts.css + K-Wave lines + ekko-app-mockup phone frame. -->
+<script src="../../k-wave/lines/kwave.js"></script>
+<link rel="stylesheet" href="../../tokens/ekko-tokens.css">
+<style>
+/* Ekko slide layouts v1: editorial / Swiss layout system for 1920×1080 decks.
+ * Needs ../tokens/ekko-tokens.css (tokens + fonts). Reference: references/slide-layouts.md.
+ *
+ * Anatomy of every slide
+ *   <section class="slide L-xxx bg-white">            one layout class + one background class
+ *     <header class="head">…</header>                  master header row (symbol, 4 labels, page number)
+ *     <div class="body">…areas…</div>                  12-column grid, children take an area class (.a-title, .a-media…)
+ *     <footer class="foot">…</footer>                  optional meta row on a hairline
+ *   </section>
+ * Grid: margin 56, 12 columns, gutter 32 (column ≈ 121px). Body runs y 150 → 1024 (→ 976 with a foot).
+ */
+
+/* ---------- Master ---------- */
+:root { --m: 56px; --gut: 32px; --slide-w: 1920px; --slide-h: 1080px; }
+.slide { position: absolute; width: var(--slide-w); height: var(--slide-h); overflow: hidden;
+  background: var(--base-white); color: var(--base-black); font-family: var(--font-primary);
+  --ink: var(--base-black); --head: var(--ekko-midnight); --accent: var(--payday-blue-500);
+  --muted: var(--grey-600); --dim: var(--grey-400); --line: var(--grey-300); --panel: var(--grey-100); }
+.slide *, .slide *::before, .slide *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.slide img { display: block; }
+
+.bg-white    { background: var(--base-white); }
+.bg-paper    { background: var(--grey-100); --panel: var(--base-white); }
+.bg-midnight { background: var(--ekko-midnight); color: var(--base-white); --ink: var(--base-white); --head: var(--base-white);
+  --accent: var(--lime-500); --muted: var(--payday-blue-100); --dim: var(--payday-blue-300); --line: rgb(255 255 255 / .22); --panel: rgb(255 255 255 / .06); }
+.bg-blue     { background: var(--payday-blue-500); color: var(--base-white); --ink: var(--base-white); --head: var(--base-white);
+  --accent: var(--lime-500); --muted: var(--payday-blue-100); --dim: var(--payday-blue-200); --line: rgb(255 255 255 / .3); --panel: rgb(255 255 255 / .1); }
+.bg-jade     { background: var(--jade-200); color: var(--ekko-midnight); --ink: var(--ekko-midnight); --head: var(--ekko-midnight);
+  --accent: var(--payday-blue-500); --muted: var(--jade-700); --dim: var(--jade-500); --line: rgb(0 3 79 / .18); --panel: rgb(255 255 255 / .5); }
+.bg-lime     { background: var(--lime-500); color: var(--ekko-midnight); --ink: var(--ekko-midnight); --head: var(--ekko-midnight);
+  --accent: var(--payday-blue-500); --muted: var(--lime-900); --dim: var(--lime-700); --line: rgb(0 3 79 / .2); --panel: rgb(255 255 255 / .4); }
+.bg-black    { background: var(--base-black); color: var(--base-white); --ink: var(--base-white); --head: var(--base-white);
+  --accent: var(--lime-500); --muted: var(--grey-400); --dim: var(--grey-500); --line: rgb(255 255 255 / .2); --panel: rgb(255 255 255 / .06); }
+
+/* Header row (slide master): symbol 54 at x56, labels at x174/430/686/942, page number right */
+.head { position: absolute; top: var(--m); left: var(--m); right: var(--m); height: 54px; color: var(--head); z-index: 5; }
+.head svg, .head img { position: absolute; left: 0; top: 0; width: 54px; height: 54px; }
+.head span { position: absolute; top: 14px; width: 240px; font-size: 20px; line-height: 26px; font-weight: 300; white-space: nowrap; }
+.head span:nth-of-type(1) { left: 118px; font-weight: 600; }
+.head span:nth-of-type(2) { left: 374px; }
+.head span:nth-of-type(3) { left: 630px; }
+.head span:nth-of-type(4) { left: 886px; }
+.head .num { left: auto !important; right: 0; width: auto; }
+
+/* Layouts with media on the right half keep the header on the left half */
+.L-cover-split .head, .L-split-media .head, .L-hero-number .head { right: calc(50% + 16px); }
+.L-split-media.flip .head { right: var(--m); left: calc(50% + 16px); }
+/* Half-width header: keep deck name + section, drop the date and topic labels */
+:is(.L-cover-split, .L-split-media, .L-hero-number) .head span:is(:nth-of-type(2), :nth-of-type(4)):not(.num) { display: none; }
+:is(.L-cover-split, .L-split-media, .L-hero-number) .head span:nth-of-type(3) { left: 374px; }
+
+/* Body: 12-column grid. Each layout names its areas. */
+.body { position: absolute; left: var(--m); right: var(--m); top: 150px; bottom: var(--m); z-index: 2;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 0; }
+.slide:has(> .foot) .body { bottom: 104px; }
+.foot { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); z-index: 2; display: grid;
+  grid-template-columns: repeat(4, 1fr); column-gap: var(--gut); padding-top: 12px; border-top: 1px solid var(--line);
+  font-size: 16px; line-height: 22px; color: var(--muted); }
+.foot > :last-child:not(:first-child) { text-align: right; }
+
+.a-title { grid-area: title; } .a-lead { grid-area: lead; } .a-media { grid-area: media; } .a-aside { grid-area: aside; }
+.a-list { grid-area: list; } .a-stats { grid-area: stats; } .a-num { grid-area: num; } .a-cta { grid-area: cta; }
+.a-meta { grid-area: meta; } .a-media2 { grid-area: media2; } .a-note { grid-area: note; } .a-cells { grid-area: cells; }
+
+/* ---------- Type ---------- */
+.mega  { font-size: var(--mega, 300px); line-height: .84; font-weight: 600; letter-spacing: -.045em; }
+.d-160 { font-size: 160px; line-height: .92; font-weight: 500; letter-spacing: -.035em; }
+.d-128 { font-size: 128px; line-height: 1; font-weight: 500; letter-spacing: -.03em; }
+.d-96  { font-size: 96px; line-height: 1.02; font-weight: 500; letter-spacing: -.025em; }
+.d-72  { font-size: 72px; line-height: 1.06; font-weight: 500; letter-spacing: -.02em; }
+.d-60  { font-size: 60px; line-height: 1.1; font-weight: 500; letter-spacing: -.015em; }
+.d-48  { font-size: 48px; line-height: 1.15; font-weight: 500; letter-spacing: -.01em; }
+.t-36  { font-size: 36px; line-height: 1.22; font-weight: 500; }
+.t-30  { font-size: 30px; line-height: 1.27; font-weight: 500; }
+.t-24  { font-size: 24px; line-height: 1.38; font-weight: 400; }
+.t-20  { font-size: 20px; line-height: 1.5; font-weight: 400; }
+.t-18  { font-size: 18px; line-height: 1.45; font-weight: 400; }
+.t-16  { font-size: 16px; line-height: 1.4; font-weight: 400; }
+.light { font-weight: 300; } .med { font-weight: 500; } .semi { font-weight: 600; }
+.muted { color: var(--muted); } .dim { color: var(--dim); } .accent { color: var(--accent); }
+.em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings);
+  font-weight: 400; letter-spacing: 0; color: var(--accent); }
+.em.plain { color: inherit; }
+.kicker { font-size: 18px; line-height: 24px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.bg-white .kicker, .bg-paper .kicker { color: var(--payday-blue-500); }
+.caps { text-transform: uppercase; letter-spacing: .04em; }
+.paren::before { content: "("; } .paren::after { content: ")"; }
+.idx { font-feature-settings: "tnum"; }
+/* Statement that fades: first words in ink, the rest in --dim (pin "our solution is built for scale") */
+.fade { color: var(--ink); } .fade .off { color: var(--dim); }
+
+/* ---------- Devices ---------- */
+.rule  { border-top: 1px solid var(--line); }
+.rule-b { border-bottom: 1px solid var(--line); }
+.rule-l { border-left: 1px solid var(--line); padding-left: 24px; }
+.arw { display: inline-block; width: .9em; height: .9em; vertical-align: -.08em; background: currentColor; flex: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat; }
+.arw.se { transform: rotate(90deg); } .arw.sw { transform: rotate(180deg); } .arw.nw { transform: rotate(-90deg); }
+.arw.e { transform: rotate(45deg); }
+.pill { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border-radius: 999px;
+  border: 1.5px solid currentColor; font-size: 18px; font-weight: 500; white-space: nowrap; }
+.pill.sm { height: 34px; padding: 0 14px; font-size: 15px; }
+.pill.fill { background: var(--lime-500); border-color: var(--lime-500); color: var(--ekko-midnight); }
+.pill.light { background: var(--base-white); border-color: var(--base-white); color: var(--ekko-midnight); }
+.circ { display: inline-grid; place-items: center; width: 1em; height: 1em; border: 2px solid currentColor; border-radius: 50%; vertical-align: middle; }
+.circ .arw { width: .34em; height: .34em; }
+.pill.blue { background: var(--payday-blue-500); border-color: var(--payday-blue-500); color: var(--base-white); }
+.dotline { position: relative; border-top: 1px solid var(--line); }
+.dotline > * { position: relative; padding-top: 28px; }
+.dotline > *::before { content: ""; position: absolute; left: 0; top: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
+.crop { position: absolute; width: 28px; height: 28px; border: 0 solid var(--line); }
+.crop.tl { left: 32px; top: 32px; border-width: 1.5px 0 0 1.5px; } .crop.tr { right: 32px; top: 32px; border-width: 1.5px 1.5px 0 0; }
+.crop.bl { left: 32px; bottom: 32px; border-width: 0 0 1.5px 1.5px; } .crop.br { right: 32px; bottom: 32px; border-width: 0 1.5px 1.5px 0; }
+
+/* Media */
+.ph { position: relative; overflow: hidden; border-radius: 24px; background: var(--panel); min-height: 0; }
+.ph > img { width: 100%; height: 100%; object-fit: cover; }
+.ph.sq { border-radius: 0; } .ph.r48 { border-radius: 48px; }
+.ph.contain > img { object-fit: contain; }
+.cap { margin-top: 12px; display: flex; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 22px; color: var(--muted); }
+.inline-img { display: inline-block; height: .78em; aspect-ratio: 16/10; border-radius: .14em; overflow: hidden; vertical-align: -.02em; }
+.inline-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Cards */
+.card { position: relative; border-radius: 32px; background: var(--panel); padding: 36px; overflow: hidden; min-height: 0; }
+.card.blue { background: var(--payday-blue-500); color: var(--base-white); --ink: var(--base-white); --muted: var(--payday-blue-100); --line: rgb(255 255 255 / .3); --accent: var(--lime-500); }
+.card.midnight { background: var(--ekko-midnight); color: var(--base-white); --ink: var(--base-white); --muted: var(--payday-blue-100); --line: rgb(255 255 255 / .22); --accent: var(--lime-500); }
+.card.lime { background: var(--lime-500); color: var(--ekko-midnight); --ink: var(--ekko-midnight); --muted: var(--lime-900); --accent: var(--payday-blue-500); }
+.card.jade { background: var(--jade-200); color: var(--ekko-midnight); --ink: var(--ekko-midnight); --muted: var(--jade-700); --accent: var(--payday-blue-500); }
+.card.white { background: var(--base-white); color: var(--base-black); --ink: var(--base-black); --muted: var(--grey-600); --line: var(--grey-300); --accent: var(--payday-blue-500); }
+.card.line { background: transparent; border: 1px solid var(--line); }
+
+/* Framed slide: content sits on an inset sheet (pins with a dark frame around a light page) */
+.framed .sheet { position: absolute; inset: 24px; border-radius: 36px; background: var(--base-white); color: var(--base-black);
+  --ink: var(--base-black); --muted: var(--grey-600); --dim: var(--grey-400); --line: var(--grey-300); --accent: var(--payday-blue-500); --head: var(--ekko-midnight); }
+.framed .sheet .head { top: 32px; left: 32px; right: 32px; }
+.framed .sheet .body { left: 32px; right: 32px; top: 126px; bottom: 32px; }
+.framed .sheet:has(> .foot) .body { bottom: 80px; }
+.framed .sheet .foot { left: 32px; right: 32px; bottom: 32px; }
+
+/* Lists */
+.ruled { list-style: none; display: grid; }
+.ruled > li { display: grid; grid-template-columns: 72px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+.ruled > li:last-child { border-bottom: 1px solid var(--line); }
+.ruled > li > .idx { font-size: 20px; line-height: 32px; color: var(--accent); font-weight: 500; }
+.bg-white .ruled > li > .idx, .bg-paper .ruled > li > .idx, .card.white .ruled > li > .idx { color: var(--payday-blue-500); }
+.kpi .n { font-size: var(--n, 112px); line-height: .95; font-weight: 500; letter-spacing: -.035em; font-feature-settings: "tnum"; }
+.kpi .l { margin-top: 14px; font-size: 20px; line-height: 1.4; color: var(--muted); }
+
+/* ---------- Layouts ---------- */
+
+/* L01 cover-mega: meta pairs on top, mega title across the bottom, photo + italic note */
+.L-cover-mega .body { grid-template-rows: auto 1fr auto; grid-template-areas:
+  "meta meta meta meta meta meta meta meta meta meta meta meta"
+  "media media media media . . . . note note note note"
+  "title title title title title title title title title title title title"; }
+.L-cover-mega .a-meta { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gut); padding-top: 24px; }
+.L-cover-mega .a-media { align-self: end; height: 300px; margin-bottom: 40px; }
+.L-cover-mega .a-note { align-self: end; margin-bottom: 40px; }
+.L-cover-mega .a-title { margin-bottom: -20px; }
+
+/* L02 cover-split: title top-left, photo on the right half, arrow + short text bottom-left */
+.L-cover-split .body { grid-template-rows: auto 1fr auto; grid-template-areas:
+  "title title title title title title media media media media media media"
+  ". . . . . . media media media media media media"
+  "cta cta lead lead lead lead media media media media media media"; }
+.L-cover-split .a-media { margin-top: -94px; margin-right: calc(-1 * var(--m)); margin-bottom: calc(-1 * var(--m)); border-radius: 48px 0 0 0; }
+.L-cover-split .a-cta { align-self: end; font-size: 120px; line-height: 1; color: var(--accent); }
+
+/* L03 intro-statement: small title left, large statement right, meta columns underneath */
+.L-intro-statement .body { grid-template-rows: auto 1fr auto; grid-template-areas:
+  "aside aside aside title title title title title title title title title"
+  ". . . . . . . . . . . ."
+  "list list list list list list list list list list list list"; }
+.L-intro-statement .a-aside { padding-top: 14px; }
+.L-intro-statement .a-list { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gut); }
+.L-intro-statement .a-list > * { border-top: 1px solid var(--line); padding-top: 18px; }
+
+/* L04 contents-index: big numbers and titles stacked (table of contents) */
+.L-contents-index .body { grid-template-rows: 1fr auto; grid-template-areas:
+  "list list list list list list list list list list aside aside"
+  "list list list list list list list list list list note note"; }
+.L-contents-index .a-list { list-style: none; align-self: center; display: grid; gap: 4px; }
+.L-contents-index .a-list li { display: grid; grid-template-columns: 220px 1fr; align-items: baseline; font-size: 104px; line-height: 1;
+  font-weight: 600; letter-spacing: -.04em; }
+.L-contents-index .a-list li .idx { color: var(--accent); font-weight: 500; }
+.L-contents-index .a-list li.off { color: var(--dim); }
+.L-contents-index .a-note { align-self: end; }
+
+/* L05 contents-split: title left, nested two-column list right */
+.L-contents-split .body { grid-template-rows: 1fr auto; grid-template-areas:
+  "title title title title title list list list list list list list"
+  "note note note note note list list list list list list list"; }
+.L-contents-split .a-list { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--gut); align-content: start; padding-top: 12px; }
+.L-contents-split .a-list h4 { font-size: 24px; font-weight: 600; display: flex; gap: 16px; }
+.L-contents-split .a-list h4 .idx { color: var(--accent); width: 40px; }
+.L-contents-split .a-list ul { list-style: none; margin: 10px 0 0 56px; display: grid; gap: 4px; font-size: 20px; line-height: 1.45; color: var(--muted); }
+
+/* L06 section-number: giant numeral, section name bottom-left, pill + description */
+.L-section-number .body { grid-template-rows: auto 1fr auto; grid-template-areas:
+  "cta cta cta . . . num num num num num num"
+  ". . . . . . num num num num num num"
+  "title title title title title title title lead lead lead lead lead"; }
+.L-section-number .a-num { font-size: 520px; line-height: .78; font-weight: 300; letter-spacing: -.06em; text-align: right; margin-right: -12px; color: var(--ink); }
+.L-section-number .a-title { align-self: end; }
+.L-section-number .a-lead { align-self: end; padding-bottom: 12px; text-align: right; }
+.L-section-number .a-lead .kicker { display: block; margin-bottom: 28px; font-size: 14px; letter-spacing: .08em; color: var(--muted); }
+/* Background wave: one tone-on-tone K-Wave from the left edge to the right edge, behind everything */
+.slide svg[data-kw].bg-wave { z-index: 0; }
+
+/* L07 statement-fade: one big statement whose tail fades, metrics on a dotted rule */
+.L-statement-fade .body { grid-template-rows: auto 1fr auto; grid-template-areas:
+  "title title title title title title title title title title title aside"
+  ". . . . . . . . . . . ."
+  "cta cta cta stats stats stats stats stats stats stats stats stats"; }
+.L-statement-fade .a-stats { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gut); }
+.L-statement-fade .a-cta { align-self: end; }
+
+/* L08 hero-number: one huge figure + caption, big photo */
+.L-hero-number .body { grid-template-rows: auto 1fr auto; grid-template-areas:
+  "title title title title title . media media media media media media"
+  "num num num num num num media media media media media media"
+  "lead lead lead lead . . media media media media media media"; }
+.L-hero-number .a-num { align-self: center; font-size: 300px; line-height: .86; font-weight: 500; letter-spacing: -.05em; color: var(--accent); }
+.L-hero-number .a-media { margin-right: calc(-1 * var(--m)); margin-bottom: calc(-1 * var(--m)); margin-top: -94px; border-radius: 48px 0 0 0; }
+
+/* L09 kpi-grid: 3–6 numbers in ruled cells */
+.L-kpi-grid .body { grid-template-rows: auto 1fr; grid-template-areas:
+  "title title title title title title title . aside aside aside aside"
+  "cells cells cells cells cells cells cells cells cells cells cells cells"; }
+.L-kpi-grid .a-cells { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); align-content: end; column-gap: var(--gut); }
+.L-kpi-grid .a-cells > .kpi { border-top: 1px solid var(--line); padding: 24px 0 40px; }
+
+/* L10 columns-numbered: 01. 02. 03. columns with arrows, optional image strip */
+.L-columns-numbered .body { grid-template-rows: auto 1fr; grid-template-areas:
+  "title title title title title title title title . aside aside aside"
+  "cells cells cells cells cells cells cells cells cells cells cells cells"; }
+.L-columns-numbered .a-cells { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); column-gap: var(--gut); align-content: end; }
+.L-columns-numbered .col { border-left: 1px solid var(--line); padding: 0 8px 0 28px; display: flex; flex-direction: column; gap: 14px; }
+.L-columns-numbered .col .top { display: flex; align-items: flex-start; gap: 18px; }
+.L-columns-numbered .col .top .arw { font-size: 44px; color: var(--accent); margin-top: 10px; }
+.L-columns-numbered .col .top .idx { font-size: 72px; line-height: 1; font-weight: 500; letter-spacing: -.03em; }
+.L-columns-numbered .col .ph { height: 120px; border-radius: 12px; margin-top: auto; }
+
+/* L11 editorial: headline top-right, big image bottom-left, text column right */
+.L-editorial .body { grid-template-rows: auto 1fr; grid-template-areas:
+  "aside aside aside aside title title title title title title title title"
+  "media media media media media media media lead lead lead lead lead"; }
+.L-editorial .a-media { margin-top: 48px; margin-left: calc(-1 * var(--m)); margin-bottom: calc(-1 * var(--m)); border-radius: 0 48px 0 0; }
+.L-editorial .a-lead { margin-top: 48px; display: flex; flex-direction: column; gap: 24px; }
+.L-editorial .a-lead .mark { margin-top: auto; }
+
+/* L12 image-band: title row, full-width photo band, 3 text columns */
+.L-image-band .body { grid-template-rows: auto 1fr auto; grid-template-areas:
+  "title title title title title title title title aside aside aside aside"
+  "media media media media media media media media media media media media"
+  "cells cells cells cells cells cells cells cells cells cells cells cells"; }
+.L-image-band .a-media { margin: 36px calc(-1 * var(--m)); border-radius: 0; }
+.L-image-band .a-cells { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); column-gap: var(--gut); }
+
+/* L13 split-media: text block left, media right half (photo, phones or dashboard) */
+.L-split-media .body { grid-template-rows: auto 1fr auto; grid-template-areas:
+  "title title title title title title media media media media media media"
+  "list list list list list list media media media media media media"
+  "lead lead lead lead lead lead media media media media media media"; }
+/* Media is an inset card: 56 px from the top, outer side and bottom edges (same as the slide margin), 40 px radius on all corners */
+.L-split-media .a-media { margin: -94px 0 0 0; border-radius: 40px; }
+/* .bleed: the older look, media runs off the outer and bottom edges with one rounded corner */
+.L-split-media.bleed .a-media { margin: -94px calc(-1 * var(--m)) calc(-1 * var(--m)) 0; border-radius: 48px 0 0 0; }
+.L-split-media .a-list { align-self: center; }
+.L-split-media .a-lead { align-self: end; }
+.L-split-media.flip .body { grid-template-areas:
+  "media media media media media media title title title title title title"
+  "media media media media media media list list list list list list"
+  "media media media media media media lead lead lead lead lead lead"; }
+.L-split-media.flip .a-media { margin: -94px 0 0 0; border-radius: 40px; }
+.L-split-media.flip.bleed .a-media { margin: -94px 0 calc(-1 * var(--m)) calc(-1 * var(--m)); border-radius: 0 48px 0 0; }
+
+/* .bottom: the whole text group (kicker, title, list, lead) sits on the bottom margin, empty space above it */
+.L-split-media.bottom .body { grid-template-rows: 1fr auto auto auto; grid-template-areas:
+  ". . . . . . media media media media media media"
+  "title title title title title title media media media media media media"
+  "list list list list list list media media media media media media"
+  "lead lead lead lead lead lead media media media media media media"; }
+.L-split-media.bottom.flip .body { grid-template-areas:
+  "media media media media media media . . . . . ."
+  "media media media media media media title title title title title title"
+  "media media media media media media list list list list list list"
+  "media media media media media media lead lead lead lead lead lead"; }
+.L-split-media.bottom .a-list { align-self: auto; margin-top: 44px; }
+.L-split-media.bottom .a-lead { margin-top: 36px; }
+
+/* L14 gallery-row: title + meta, then a row of 4–5 captioned images */
+.L-gallery-row .body { grid-template-rows: auto 1fr auto; grid-template-areas:
+  "title title title title title title lead lead lead lead lead lead"
+  ". . . . . . . . . . . ."
+  "cells cells cells cells cells cells cells cells cells cells cells cells"; }
+.L-gallery-row .a-cells { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); column-gap: 16px; }
+.L-gallery-row .a-cells .ph { height: var(--h, 380px); border-radius: 16px; }
+
+/* L15 device-row: 3–5 phones on one baseline with numbered captions on a dotted rule */
+.L-device-row .body { grid-template-rows: auto 1fr auto; grid-template-areas:
+  "title title title title title title title title aside aside aside aside"
+  "media media media media media media media media media media media media"
+  "cells cells cells cells cells cells cells cells cells cells cells cells"; }
+.L-device-row .a-media { display: grid; grid-template-columns: repeat(var(--cols, 5), 1fr); column-gap: var(--gut); justify-items: center; align-items: end; padding-bottom: 28px; }
+.L-device-row .a-cells { display: grid; grid-template-columns: repeat(var(--cols, 5), 1fr); column-gap: var(--gut); }
+
+/* L16 index-cells: mega word, a row of category cells with arrows, two panels below */
+.L-index-cells .body { grid-template-rows: auto auto 1fr; grid-template-areas:
+  "title title title title title title title title title title title title"
+  "cells cells cells cells cells cells cells cells cells cells cells cells"
+  "list list list list list list list list list list list list"; }
+.L-index-cells .a-title { border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+.L-index-cells .a-cells { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); }
+.L-index-cells .a-cells > * { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 24px 24px; }
+.L-index-cells .a-cells > :first-child { padding-left: 0; } .L-index-cells .a-cells > :last-child { border-right: 0; padding-right: 0; }
+.L-index-cells .a-cells .hd { display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase; margin-bottom: 18px; }
+.L-index-cells .a-list { display: grid; grid-template-columns: repeat(var(--cols2, 2), 1fr); }
+.L-index-cells .a-list > * { padding: 24px 24px 0; border-right: 1px solid var(--line); }
+.L-index-cells .a-list > :first-child { padding-left: 0; } .L-index-cells .a-list > :last-child { border-right: 0; padding-right: 0; }
+
+/* L17 bento: title tile + mixed tiles on a 4×2 grid */
+.L-bento .body { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.L-bento .body > * { min-height: 0; }
+.L-bento .w2 { grid-column: span 2; } .L-bento .h2 { grid-row: span 2; }
+
+/* L18 steps-cards: numbered cards; .zigzag staggers them on a dotted connector */
+.L-steps-cards .body { grid-template-rows: auto 1fr; grid-template-areas:
+  "title title title title title title title title . aside aside aside"
+  "cells cells cells cells cells cells cells cells cells cells cells cells"; }
+.L-steps-cards .a-cells { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); column-gap: 20px; align-items: end; position: relative; }
+.L-steps-cards .step { display: flex; flex-direction: column; gap: 12px; min-height: 300px; }
+.L-steps-cards .step .idx { font-size: 20px; font-weight: 600; color: var(--accent); }
+.L-steps-cards.zigzag .a-cells { align-items: start; padding-top: 40px; }
+.L-steps-cards.zigzag .step:nth-child(even) { margin-top: 220px; }
+.L-steps-cards.zigzag .a-cells::before { content: ""; position: absolute; left: 6%; right: 6%; top: 50%; border-top: 2px dashed var(--line); z-index: -1; }
+
+/* L19 timeline: horizontal hairline with dots, one column per phase */
+.L-timeline .body { grid-template-rows: auto auto 1fr; grid-template-areas:
+  "title title title title title title title title aside aside aside aside"
+  "cells cells cells cells cells cells cells cells cells cells cells cells"
+  "list list list list list list list list list list list list"; }
+.L-timeline .a-cells { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); column-gap: var(--gut); margin-top: 56px; }
+.L-timeline .a-list { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); column-gap: var(--gut); margin-top: 28px; min-height: 0; }
+
+/* L20 table-ruled: comparison or pricing table on hairlines */
+.L-table-ruled .body { grid-template-rows: auto 1fr; grid-template-areas:
+  "title title title title title title title . aside aside aside aside"
+  "list list list list list list list list list list list list"; }
+.L-table-ruled table { width: 100%; border-collapse: collapse; align-self: end; }
+.L-table-ruled th, .L-table-ruled td { text-align: left; vertical-align: top; padding: 22px 24px 22px 0; border-top: 1px solid var(--line); }
+.L-table-ruled tr:last-child td { border-bottom: 1px solid var(--line); }
+.L-table-ruled th { font-size: 18px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+.L-table-ruled td.num { text-align: right; font-feature-settings: "tnum"; }
+
+/* L21 quote-photo: photo half, big pull quote */
+.L-quote-photo .body { grid-template-rows: 1fr auto; grid-template-areas:
+  "media media media media media media title title title title title title"
+  "media media media media media media lead lead lead lead lead lead"; }
+.L-quote-photo .a-media { margin: -150px 0 calc(-1 * var(--m)) calc(-1 * var(--m)); border-radius: 0; }
+.L-quote-photo .a-title { align-self: center; }
+
+/* L22 people-row: portrait cards with role pill, name and line */
+.L-people-row .body { grid-template-rows: auto 1fr; grid-template-areas:
+  "title title title title title title title title aside aside aside aside"
+  "cells cells cells cells cells cells cells cells cells cells cells cells"; }
+.L-people-row .a-cells { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); column-gap: var(--gut); align-content: end; text-align: center; }
+.L-people-row .a-cells .ph { height: 420px; border-radius: 20px; margin-bottom: 18px; }
+
+/* L23 closing-framed: full-bleed photo, a framed card with mega words in its corners, contact */
+.L-closing-framed > .ph.bleed { position: absolute; inset: 0; border-radius: 0; z-index: 0; }
+.L-closing-framed .body { left: 280px; right: 280px; top: 170px; bottom: 170px; padding: 40px 48px; border-radius: 12px;
+  background: var(--base-white); color: var(--base-black); --ink: var(--base-black); --muted: var(--grey-600); --line: var(--grey-300); --accent: var(--payday-blue-500);
+  grid-template-rows: auto 1fr auto; grid-template-areas:
+  "aside aside aside aside aside aside meta meta meta meta meta meta"
+  "title title title title title title title title title title title title"
+  "lead lead lead lead lead lead lead cta cta cta cta cta"; }
+.L-closing-framed .a-meta { text-align: right; }
+.L-closing-framed .a-cta { align-self: end; text-align: right; }
+
+/* L24 stair-blocks: columns on hairlines, one coloured block per column stepping down like a staircase,
+   big figure + small label pair in each block, title and note in the space the stairs leave free */
+.L-stair-blocks .body { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); column-gap: 0; top: 150px; bottom: 0; }
+.L-stair-blocks .stair { position: relative; border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.L-stair-blocks .stair:last-child { border-right: 1px solid var(--line); }
+.L-stair-blocks .blk { margin-top: calc(var(--i, 0) * var(--step, 130px)); height: var(--bh, 430px); padding: 28px 36px 32px 40px; display: flex; flex-direction: column;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 44px 100%, 0 calc(100% - 44px)); background: var(--panel); color: var(--ink); }
+.L-stair-blocks .blk .n { position: relative; align-self: flex-start; font-size: var(--n, 220px); line-height: .9; font-weight: 400; letter-spacing: -.04em; font-feature-settings: "tnum"; }
+.L-stair-blocks .blk .n sup { position: absolute; left: 100%; top: .06em; margin-left: 10px; font-size: 20px; line-height: 1; letter-spacing: 0; font-weight: 400; vertical-align: 0; white-space: nowrap; }
+.L-stair-blocks .blk .lb { margin-top: auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; font-size: 18px; line-height: 1.35; }
+.L-stair-blocks .free { margin-top: auto; padding: 0 36px 64px 40px; }
+.L-stair-blocks .blk.midnight { background: var(--ekko-midnight); color: var(--base-white); }
+.L-stair-blocks .blk.blue { background: var(--payday-blue-500); color: var(--base-white); }
+.L-stair-blocks .blk.jade { background: var(--jade-300); color: var(--ekko-midnight); }
+.L-stair-blocks .blk.lime { background: var(--lime-500); color: var(--ekko-midnight); }
+
+/* Phone mockup (frame geometry from ekko-app-mockup: canvas 444×910, screen at 21,18 402×874, r56) */
+.phone { position: relative; aspect-ratio: 444 / 910; width: var(--pw, 280px); flex: none; }
+.phone .scr { position: absolute; left: 4.73%; top: 1.98%; width: 90.54%; height: 96.04%; border-radius: 13.9% / 6.4%; overflow: hidden; background: var(--grey-50); }
+.phone .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.phone > img.frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 24px 32px rgb(0 3 79 / .16)); }
+/* drop-shadow on the frame, not box-shadow on a box: box-shadow prints as a grey rectangle in Chrome PDFs */
+
+/* K-Wave line placed with k-wave/lines/kwave.js */
+.slide svg[data-kw] { position: absolute; z-index: 1; }
+
+@media print {
+  .slide { position: relative; page-break-after: always; }
+  @page { size: 1920px 1080px; margin: 0; }
+}
+
+/* Financial Health Package example: deck-only additions on top of the skill's templates/slide-layouts.css
+   (build.py inlines that file directly, so layout changes in the skill show up here on rebuild). */
+html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hidden; }
+.deck { position: fixed; inset: 0; display: grid; place-items: center; }
+.deck .slide { display: none; transform-origin: center center; }
+.deck .slide.active { display: block; }
+
+/* Logo tiles */
+.logos { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+.tile { display: grid; place-items: center; background: var(--base-white); border: 1px solid var(--grey-200); border-radius: 12px;
+  padding: 8px 14px; overflow: hidden; width: var(--tw, 150px); height: var(--th, 64px); flex: none; }
+.tile img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.tile.bare { border: 0; background: transparent; padding: 0; }
+
+/* Photo strip (S2) */
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; height: 280px; }
+.strip > * { border-radius: 16px; }
+
+/* Pillar pills on section dividers */
+.pillars-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+
+/* Fraction for the limit formula */
+.frac { display: inline-grid; text-align: center; vertical-align: middle; line-height: 1.25; }
+.frac > :last-child { border-top: 2px solid currentColor; }
+
+/* Donut legend */
+.legend { display: grid; gap: 16px; }
+.legend > div { display: flex; align-items: center; gap: 14px; }
+.legend i { width: 18px; height: 18px; border-radius: 5px; flex: none; }
+.legend b { margin-left: auto; padding-left: 32px; font-weight: 600; }
+
+.clean .hud { display: none; }
+.hud { position: fixed; right: 16px; bottom: 12px; color: var(--grey-400); font: 400 12px/18px var(--font-primary); }
+@media print {
+  html, body { overflow: visible; background: none; }
+  .deck { position: static; display: block; }
+  .deck .slide { display: block !important; position: relative; transform: none !important; page-break-after: always; }
+  .hud { display: none; }
+  @page { size: 1920px 1080px; margin: 0; }
+}
+.L-intro-statement .a-list.strip { grid-template-columns: repeat(6, 1fr); column-gap: 16px; }
+.L-intro-statement .a-list.strip > * { border-top: 0; padding-top: 0; }
+.L-kpi-grid .a-cells.tight-kpi > .kpi { padding: 18px 0 26px; }
+/* 3 columns that line up with the 12-col grid (each = 4 columns): used on S16 */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); }
+.grid3 > .c { border-top: 1px solid var(--line); padding: 22px 0; }
+.grid3 > .hd { padding-bottom: 16px; }
+
+</style>
+</head>
+<body data-theme="light">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ekko-symbol" viewBox="0 0 189 190"><path fill="currentColor" d="M167.057 97.3356C179.155 97.3356 188.997 87.4414 188.997 75.2798C188.997 63.1181 179.155 53.2209 167.057 53.2209C157.676 53.2209 149.674 59.1835 146.541 67.5257C144.098 66.0827 142.422 63.882 141.544 61.751C140.073 58.1801 139.979 52.8814 144.122 48.7133C144.376 48.4587 147.445 45.0757 147.445 45.0757C156 36.4759 156 22.4803 147.445 13.8804C138.891 5.28056 124.969 5.28359 116.414 13.8804C108.701 21.6376 107.968 33.7659 114.168 42.3839L129.468 27.003C130.828 25.6359 133.032 25.6359 134.392 27.003C135.115 27.7305 135.426 28.6945 135.381 29.6463C135.342 30.4829 135.031 31.3135 134.392 31.9531L96.8173 69.7264V22.0559C96.8203 9.89422 86.9782 0 74.8805 0C62.7829 0 52.9408 9.89422 52.9408 22.0559C52.9408 31.4893 58.872 39.5314 67.1702 42.681C65.7349 45.1363 63.5458 46.8217 61.426 47.7039C57.8739 49.1862 52.603 49.2801 48.4569 45.1121C48.2036 44.8575 44.8385 41.7716 44.8385 41.7716C40.6954 37.6065 35.1833 35.3118 29.3244 35.3118C23.4656 35.3118 17.9535 37.6065 13.8104 41.7716C9.66726 45.9366 7.38463 51.4748 7.38463 57.3677C7.38463 63.2606 9.66726 68.7988 13.8104 72.9638C18.0862 77.2653 23.7068 79.4145 29.3244 79.4145C33.8384 79.4145 38.3434 78.0019 42.1608 75.2252L26.8609 59.8443C25.5009 58.4772 25.5009 56.2582 26.8609 54.8941C27.5846 54.1666 28.5434 53.8544 29.4903 53.8999C30.3225 53.9393 31.1487 54.2515 31.785 54.8941L69.3594 92.6674H21.9398C9.84215 92.6674 0 102.562 0 114.723C0 126.885 9.84215 136.779 21.9398 136.779C31.3206 136.779 39.3234 130.817 42.4563 122.474C44.8988 123.917 46.5753 126.118 47.4528 128.249C48.9243 131.82 49.0178 137.119 44.8746 141.287C44.6214 141.541 41.5517 144.924 41.5517 144.924C32.9971 153.524 32.9971 167.52 41.5517 176.12C45.8275 180.421 51.4481 182.57 57.0658 182.57C62.6834 182.57 68.304 180.421 72.5798 176.12C80.2931 168.365 81.0258 156.234 74.8293 147.619L59.5293 163C58.8478 163.685 57.9583 164.025 57.0658 164.025C56.1732 164.025 55.2837 163.682 54.6022 163C53.8785 162.273 53.5679 161.309 53.6132 160.357C53.6524 159.517 53.963 158.69 54.6022 158.05L92.1767 120.277V167.944C92.1767 180.106 102.019 190 114.116 190C126.214 190 136.056 180.106 136.056 167.944C136.056 158.514 130.125 150.469 121.827 147.319C123.262 144.864 125.451 143.178 127.571 142.296C131.12 140.817 136.394 140.72 140.54 144.888C140.793 145.143 144.162 148.228 144.162 148.228C148.305 152.393 153.814 154.691 159.676 154.691C165.537 154.691 171.047 152.396 175.19 148.228C183.744 139.629 183.744 125.636 175.19 117.036C167.476 109.279 155.409 108.542 146.839 114.775L162.139 130.156C163.499 131.523 163.499 133.742 162.139 135.106C161.458 135.791 160.568 136.13 159.676 136.13C159.618 136.13 159.564 136.1 159.51 136.097C158.678 136.058 157.851 135.745 157.215 135.103L119.641 97.3296H167.057V97.3356ZM117.602 167.944C117.602 169.878 116.043 171.445 114.119 171.445C113.091 171.445 112.178 170.991 111.541 170.278C110.987 169.657 110.637 168.844 110.637 167.944V114.523L117.602 121.526V167.944ZM68.1141 118.224H21.9398C20.016 118.224 18.457 116.657 18.457 114.723C18.457 113.69 18.9093 112.771 19.618 112.132C20.2361 111.574 21.0442 111.222 21.9398 111.222H75.0796L68.1141 118.224ZM71.3978 22.0559C71.3978 20.1219 72.9567 18.5547 74.8805 18.5547C75.9088 18.5547 76.8224 19.0094 77.4587 19.7218C78.0135 20.3432 78.3633 21.1556 78.3633 22.0559V75.4768L71.3978 68.4745V22.0559ZM120.886 71.7756H167.057C168.981 71.7756 170.54 73.3428 170.54 75.2767C170.54 76.3104 170.088 77.2289 169.379 77.8685C168.761 78.4263 167.953 78.7779 167.057 78.7779H113.917L120.883 71.7756H120.886Z"/></symbol>
+  <symbol id="k-wave-line" viewBox="-16 -16 1080 282"><path d="M 0.952 75.859 C -12.307 36.140 115.545 -56.841 219.968 48.704 C 319.935 149.747 245.135 295.979 180.111 238.348 C 97.571 165.189 235.295 -14.573 374.604 20.612 C 492.472 50.375 404.896 245.952 555.661 234.144 C 711.222 221.953 753.960 28.398 664.148 25.205 C 571.036 21.900 586.218 214.242 732.648 221.485 C 890.453 229.280 836.966 8.730 1049.337 41.855" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="deck" data-canvas="1920x1080">
+<!-- 01 COVER · L01 cover-mega, app mockup instead of a photo -->
+<section class="slide L-cover-mega bg-midnight">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Proposal</span><span></span><span class="num">01</span></header>
+  <svg data-kw="loop-cascade" data-on="midnight" data-weight="line" style="right:-160px;top:250px;width:1080px"></svg>
+  <img src="assets/photos/cover-mockup.png" alt="Ekko app: salary advance success screen and home screen with the advance limit" style="position:absolute;z-index:3;right:-20px;top:70px;height:1080px">
+  <div class="body" style="grid-template-rows:auto 1fr auto;grid-template-areas:'meta meta meta meta meta meta . . . . . .' 'note note note note note note note . . . . .' 'title title title title title title title . . . . .'">
+    <div class="a-meta t-20"><div><div class="muted t-16 caps">Date</div>July 2026</div><div><div class="muted t-16 caps">Hotline</div>028 9999 9582</div><div><div class="muted t-16 caps">Web</div>ekko.vn</div><div><div class="muted t-16 caps">Office</div>21 Tràng Tiền, Hoàn Kiếm, Hà Nội</div></div>
+    <p class="a-note t-36 light" style="align-self:end;margin-bottom:28px">Make every day <span class="em">count.</span></p>
+    <h1 class="a-title mega" style="--mega:200px">Financial<br>Health<br><span class="em">Package</span></h1>
+  </div>
+</section>
+
+<!-- 02 VISION · L03 intro-statement -->
+<section class="slide L-intro-statement bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Introduction</span><span>Vision</span><span class="num">02</span></header>
+  <div class="body">
+    <h3 class="a-aside d-48 light">Our <span class="em">vision</span></h3>
+    <p class="a-title d-96">Boosting <span class="em">financial wellness</span> and nurturing prosperous workforces across South-East Asian enterprises.</p>
+    <div class="a-list strip" style="display:grid">
+      <div class="ph contain" style="background:var(--base-white);border-top:0;padding:0"><img src="assets/logos/sdg-3-8-10.png" alt="UN SDG 3, 8 and 10"></div>
+      <div class="ph"><img src="assets/photos/onsite-onboarding.jpg" alt="" style="object-position:50% 30%"></div>
+      <div class="ph"><img src="assets/photos/booth-bags.jpg" alt="" style="object-position:50% 40%"></div>
+      <div class="ph"><img src="assets/photos/signing.jpg" alt=""></div>
+      <div class="ph"><img src="assets/photos/workshop-smiles.jpg" alt=""></div>
+      <div class="ph"><img src="assets/photos/staff-reading.jpg" alt=""></div>
+    </div>
+  </div>
+  <footer class="foot"><span>UN Sustainable Development Goals 3 · 8 · 10</span><span>Good health · Decent work · Reduced inequalities</span><span></span><span>ekko.vn</span></footer>
+</section>
+
+<!-- 03 RECOGNITION · L16 index-cells -->
+<section class="slide L-index-cells bg-paper" style="--cols:4;--cols2:2">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Introduction</span><span>Recognition</span><span class="num">03</span></header>
+  <div class="body">
+    <h2 class="a-title d-128">Recognised, <span class="em">trusted</span> &amp; backed</h2>
+    <div class="a-cells">
+      <div><div class="hd">Media <i class="arw e"></i></div><div class="logos" style="--tw:196px;--th:104px"><div class="tile"><img src="assets/logos/m-vtv1.png" alt="VTV1"></div><div class="tile"><img src="assets/logos/m-vtv4.png" alt="VTV4"></div><div class="tile"><img src="assets/logos/m-antv.png" alt="ANTV"></div><div class="tile"><img src="assets/logos/m-dantri.png" alt="Dân Trí"></div></div></div>
+      <div><div class="hd">Key clients <i class="arw e"></i></div><div class="logos" style="--tw:120px;--th:80px"><div class="tile"><img src="assets/logos/c-vuanem.png" alt="Vua Nệm"></div><div class="tile"><img src="assets/logos/bitis.png" alt="Biti's"></div><div class="tile"><img src="assets/logos/c-guardian.png" alt="Guardian"></div><div class="tile"><img src="assets/logos/c-deepc.png" alt="Deep C"></div><div class="tile"><img src="assets/logos/c-grsc.png" alt="Green Speed"></div><div class="tile"><img src="assets/logos/c-vietcetera.png" alt="Vietcetera"></div><div class="tile"><img src="assets/logos/c-karofi.png" alt="Karofi"></div><div class="tile"><img src="assets/logos/c-cpgroup.png" alt="C.P. Group"></div><div class="tile"><img src="assets/logos/c-vinafor.png" alt="Vinafor"></div></div></div>
+      <div><div class="hd">Awards <i class="arw e"></i></div><div class="logos" style="--tw:120px;--th:136px"><div class="tile"><img src="assets/logos/aw-japan.png" alt="Award, Japan"></div><div class="tile"><img src="assets/logos/aw-nordic.png" alt="Award, Nordic"></div><div class="tile"><img src="assets/logos/aw-us.png" alt="Award, United States"></div><div class="tile"><img src="assets/logos/aw-lhoft.png" alt="The LHoFT, Luxembourg"></div><div class="tile"><img src="assets/logos/aw-icas.png" alt="ICAS, Korea"></div></div></div>
+      <div><div class="hd">Impact investors <i class="arw e"></i></div><div class="logos" style="--tw:196px;--th:104px"><div class="tile"><img src="assets/logos/i-botnar.png" alt="Fondation Botnar"></div><div class="tile"><img src="assets/logos/i-impactsquare.png" alt="Impact Square"></div><div class="tile"><img src="assets/logos/i-sagana.png" alt="Sagana"></div><div class="tile"><img src="assets/logos/i-iix.png" alt="IIX"></div></div></div>
+    </div>
+    <div class="a-list">
+      <div><p class="d-48 light">“An innovative technology product to support workers in <span class="em">vulnerable times</span>”</p><p class="t-20 muted" style="margin-top:12px">Dân Trí</p>
+        <p class="t-30 light" style="margin-top:40px">“This solution will be an essential service for employees”</p><p class="t-18 muted" style="margin-top:8px">ANTV</p></div>
+      <div><p class="d-48 light">“New creative solution that helps <span class="em">increase productivity</span> at work”</p><p class="t-20 muted" style="margin-top:12px">VTV1</p>
+        <p class="t-30 light" style="margin-top:40px">“The journey of transforming new financial habits”</p><p class="t-18 muted" style="margin-top:8px">VTV4</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 UNICEF · L11 editorial -->
+<section class="slide L-editorial bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Introduction</span><span>Recognition</span><span class="num">04</span></header>
+  <div class="body">
+    <div class="a-aside kicker">Case study · UNICEF 2025</div>
+    <h2 class="a-title d-72">UNICEF highlights Ekko as an advanced <span class="em">wage protection</span> policy for employees</h2>
+    <div class="a-media ph" style="background:var(--jade-200)"><img src="assets/photos/unicef-publication.jpg" alt="UNICEF publication: On-demand pay for workers in Viet Nam" style="object-position:50% 20%"></div>
+    <div class="a-lead"><p class="t-36 light">Featured in UNICEF’s 2025 <b class="semi">Family Friendly Workplace</b> publication as an example of on-demand pay for workers in Viet Nam.</p><p class="t-24 muted">Earned wage access protects employees from high-cost borrowing in urgent moments, with no interest and safe limits based on wages already earned.</p><img class="mark" src="assets/logos/unicef.png" alt="UNICEF" style="width:300px;align-self:flex-end"></div>
+  </div>
+</section>
+
+<!-- 05 CLIENTS · L20 table-ruled -->
+<section class="slide L-table-ruled bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Introduction</span><span>Clients</span><span class="num">05</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">Trusted by employers in <span class="em">every industry</span></h2>
+    <p class="a-aside t-20 muted" style="align-self:end;padding-bottom:10px">66+ employers, from 50 to 20,000 employees each.</p>
+    <div class="a-list" style="align-self:end"><table style="--tw:146px;--th:56px">
+      <tr><td class="t-24 semi" style="width:300px">Manufacturing</td><td><div class="logos"><div class="tile"><img src="assets/logos/c-cpgroup.png" alt="C.P. Group"></div><div class="tile"><img src="assets/logos/c-cp.png" alt="CP"></div><div class="tile"><img src="assets/logos/c-rubber.png" alt="Vietnam Rubber Group"></div><div class="tile"><img src="assets/logos/c-acit.png" alt="ACIT"></div><div class="tile"><img src="assets/logos/c-tecomen.png" alt="Tecomen"></div><div class="tile"><img src="assets/logos/c-solas.png" alt="Mermaid Solas"></div><div class="tile"><img src="assets/logos/c-friwo.png" alt="Friwo"></div><div class="tile"><img src="assets/logos/c-assaabloy.png" alt="Assa Abloy"></div><div class="tile"><img src="assets/logos/c-bitis.png" alt="Biti's"></div><div class="tile"><img src="assets/logos/c-scavi.png" alt="Scavi"></div><div class="tile"><img src="assets/logos/c-lululemon.png" alt="lululemon"></div><div class="tile"><img src="assets/logos/c-blao.png" alt="B'Lao Sport"></div><div class="tile"><img src="assets/logos/c-polo.png" alt="Polo Ralph Lauren"></div><div class="tile"><img src="assets/logos/c-vinafor.png" alt="Vinafor"></div><div class="tile"><img src="assets/logos/c-karofi.png" alt="Karofi"></div><div class="tile"><img src="assets/logos/c-capital.png" alt="Capital Packaging"></div></div></td></tr>
+      <tr><td class="t-24 semi">Services &amp; security</td><td><div class="logos"><div class="tile"><img src="assets/logos/c-ags.png" alt="AGS"></div><div class="tile"><img src="assets/logos/c-care.png" alt="Care Viet Nam"></div><div class="tile"><img src="assets/logos/c-ecopm.png" alt="EcoPM"></div><div class="tile"><img src="assets/logos/c-atalian.png" alt="Atalian"></div><div class="tile"><img src="assets/logos/c-egs.png" alt="EGS"></div><div class="tile"><img src="assets/logos/c-desyloia.png" alt="De Syloia"></div><div class="tile"><img src="assets/logos/c-epga.png" alt="EPGA"></div><div class="tile"><img src="assets/logos/c-tso.png" alt="TSO"></div><div class="tile"><img src="assets/logos/c-taisei.png" alt="Taisei"></div><div class="tile"><img src="assets/logos/c-seazen.png" alt="Seazen Security"></div><div class="tile"><img src="assets/logos/c-jdc.png" alt="JDC"></div></div></td></tr>
+      <tr><td class="t-24 semi">Technology &amp; media</td><td><div class="logos"><div class="tile"><img src="assets/logos/c-fpt.png" alt="FPT Telecom"></div><div class="tile"><img src="assets/logos/c-truemoney.png" alt="TrueMoney"></div><div class="tile"><img src="assets/logos/c-vietcetera.png" alt="Vietcetera"></div><div class="tile"><img src="assets/logos/c-adsplus.png" alt="Adsplus"></div><div class="tile"><img src="assets/logos/c-tinpnc.png" alt="TinPNC"></div></div></td></tr>
+      <tr><td class="t-24 semi">Retail &amp; labour outsourcing</td><td><div class="logos"><div class="tile"><img src="assets/logos/bitis.png" alt="Biti's"></div><div class="tile"><img src="assets/logos/c-guardian.png" alt="Guardian"></div><div class="tile"><img src="assets/logos/c-homefarm.png" alt="Homefarm"></div><div class="tile"><img src="assets/logos/c-vuanem.png" alt="Vua Nệm"></div><div class="tile"><img src="assets/logos/c-grsc.png" alt="Green Speed"></div><div class="tile"><img src="assets/logos/c-agari.png" alt="Agari"></div><div class="tile"><img src="assets/logos/c-pso.png" alt="PSO"></div><div class="tile"><img src="assets/logos/c-xl.png" alt="XL Manpower"></div></div></td></tr>
+      <tr><td class="t-24 semi">Education, real estate &amp; F&amp;B</td><td><div class="logos"><div class="tile"><img src="assets/logos/c-greenfield.png" alt="Greenfield School"></div><div class="tile"><img src="assets/logos/c-careint.png" alt="CARE"></div><div class="tile"><img src="assets/logos/c-ecopark.png" alt="Ecopark"></div><div class="tile"><img src="assets/logos/c-deepc.png" alt="Deep C"></div><div class="tile"><img src="assets/logos/c-bonchen.png" alt="Bon Chen"></div><div class="tile"><img src="assets/logos/c-cty.jpg" alt="CTY Kitchen + Bar"></div></div></td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- 06 BENEFITS FOR COMPANY · L10 columns-numbered -->
+<section class="slide L-columns-numbered bg-midnight" style="--cols:4">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Benefits</span><span>For your company</span><span class="num">06</span></header>
+  <svg class="bg-wave" data-kw="twin-curl" data-color="payday-blue-800" data-stroke="110" style="left:-70px;top:240px;width:2060px"></svg>
+  <div class="body">
+    <div class="a-title" style="grid-column:1/-1"><div class="kicker">Benefits for your company</div><h2 class="d-96" style="margin-top:14px;white-space:nowrap;font-size:102px">Stronger teams start with <span class="em">financial stability</span></h2></div>
+    <div class="a-cells">
+      <div class="col"><div class="top"><i class="arw"></i><span class="idx">01.</span></div><h3 class="t-30">Reduce employee turnover</h3><p class="t-20 muted">Our studies show a <b class="accent med">10–15% reduction</b> in turnover after one year of using Ekko.</p><div class="ph" style="height:150px"><img src="assets/photos/onsite-onboarding.jpg" alt="" style="object-position:50% 35%"></div></div>
+      <div class="col"><div class="top"><i class="arw"></i><span class="idx">02.</span></div><h3 class="t-30">Attract more job applicants</h3><p class="t-20 muted">Stand out in a competitive job market with a compelling <b class="accent med">“daily pay” advantage.</b></p><div class="ph" style="height:150px"><img src="assets/photos/booth-bags.jpg" alt="" style="object-position:50% 40%"></div></div>
+      <div class="col"><div class="top"><i class="arw"></i><span class="idx">03.</span></div><h3 class="t-30">Stronger engagement</h3><p class="t-20 muted">Less financial stress helps <b class="accent med">boost productivity and morale</b> across your workforce.</p><div class="ph" style="height:150px"><img src="assets/photos/workshop-smiles.jpg" alt="" style="object-position:50% 40%"></div></div>
+      <div class="col"><div class="top"><i class="arw"></i><span class="idx">04.</span></div><h3 class="t-30">More digitally integrated</h3><p class="t-20 muted">Digital transformation and internal training tools <b class="accent med">at no extra cost.</b></p><div class="ph" style="height:150px"><img src="assets/photos/staff-reading.jpg" alt="" style="object-position:50% 40%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 BACK OFFICE · L13 split-media -->
+<section class="slide L-split-media bottom bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Benefits</span><span>For your back office</span><span class="num">07</span></header>
+  <div class="body">
+    <div class="a-title"><div class="kicker">Benefits for your back office</div><h2 class="d-72" style="margin-top:14px">Streamlined workflows for <span class="em">HR, C&amp;B and Accounting</span></h2></div>
+    <ol class="a-list ruled t-30 light">
+      <li><span class="idx">01</span><span><b class="semi">No reimbursement paperwork.</b> Work-related cash advances are managed digitally, reducing admin burden.</span></li>
+      <li><span class="idx">02</span><span><b class="semi">Digitally transformed process.</b> Save time with automated approvals and real-time tracking.</span></li>
+      <li><span class="idx">03</span><span><b class="semi">Improved data accuracy.</b> We help employees input correct attendance, improving payroll precision.</span></li>
+    </ol>
+    <div class="a-media ph"><img src="assets/photos/workshop-smiles.jpg" alt="" style="object-position:40% 50%"></div>
+  </div>
+</section>
+
+<!-- 08 ILO REPORT · L13 split-media flip -->
+<section class="slide L-split-media flip bottom bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Benefits</span><span>For your employees</span><span class="num">08</span></header>
+  <div class="body">
+    <div class="a-media ph" style="background:var(--jade-100);display:grid;place-items:center"><img src="assets/photos/ilo-report.jpg" alt="Ekko 2024 impact report" style="width:108%;height:auto;object-fit:contain;margin-left:-4%"></div>
+    <div class="a-title"><div class="kicker">Benefits for your employees</div><h2 class="d-60" style="margin-top:14px">Last year’s ILO impact report uncovered <span class="em">powerful insights</span></h2></div>
+    <ol class="a-list ruled" style="align-self:center">
+      <li><span class="idx">01</span><span><b class="semi t-30">Avoiding debt traps.</b> <br><span class="t-24 muted">No hidden fees, no interest, safe limits based on earned wages.</span></span></li>
+      <li><span class="idx">02</span><span><b class="semi t-30">No embarrassment in urgent moments.</b> <br><span class="t-24 muted">Earned salary anytime, even on holidays.</span></span></li>
+      <li><span class="idx">03</span><span><b class="semi t-30">Unrestricted access.</b> <br><span class="t-24 muted">Open to all employees, even with poor credit history.</span></span></li>
+      <li><span class="idx">04</span><span><b class="semi t-30">Smarter money management.</b> <br><span class="t-24 muted">Cover emergencies while keeping savings untouched.</span></span></li>
+    </ol>
+    <div class="a-lead" style="display:flex;align-items:center;justify-content:space-between;gap:24px"><div style="display:flex;align-items:center;gap:18px"><img src="assets/logos/ilo-report-qr.png" alt="QR code to the full report" style="width:96px;height:96px;border-radius:8px"><span class="t-20 med">Full report <i class="arw"></i></span></div><img src="assets/logos/ilo.png" alt="ILO Global Centre on Digital Wages for Decent Work" style="width:380px"></div>
+  </div>
+</section>
+
+<!-- 09 SECTION 01 · L06 section-number -->
+<section class="slide L-section-number bg-blue">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01</span><span>Earned Wage Access</span><span class="num">09</span></header>
+  <svg class="bg-wave" data-kw="triple-loop" data-color="payday-blue-400" data-stroke="110" style="left:-70px;top:300px;width:2060px"></svg>
+  <div class="body">
+    <div class="a-cta"><span class="pill light caps">Section 1</span></div>
+    <div class="a-num">01</div>
+    <h2 class="a-title d-160">Earned wage<br>access <span class="circ" style="font-size:96px"><i class="arw sw"></i></span></h2>
+    <p class="a-lead t-24 light"><span class="kicker">Pillar 1 of 3 · Liquidity</span>Employees access part of the wages they have already earned, when they need it, with no wait for payday. Ekko automates the whole advance process.</p>
+  </div>
+</section>
+
+<!-- 10 HOW EWA WORKS · L24 stair-blocks -->
+<section class="slide L-stair-blocks bg-paper">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01 Earned Wage Access</span><span>How it works</span><span class="num">10</span></header>
+  <div class="body">
+    <div class="stair" style="--i:0"><div class="blk midnight"><div class="n">01<sup>(step)</sup></div><div class="lb"><span>Advance request/</span><span>/the employee asks in the Ekko app, based on wages earned to date</span></div></div>
+      <h2 class="free d-60">How earned wage access <span class="em">works</span></h2></div>
+    <div class="stair" style="--i:1"><div class="blk jade"><div class="n">02<sup>(step)</sup></div><div class="lb"><span>Disbursement/</span><span>/Ekko pays out in <b class="semi">15 seconds</b>, straight to the salary account</span></div></div>
+      <p class="free t-20 muted">Under the terms &amp; conditions for employees and a service contract with the employer.</p></div>
+    <div class="stair" style="--i:2"><div class="blk lime"><div class="n">03<sup>(step)</sup></div><div class="lb"><span>Payroll reconciliation/</span><span>/on payday, HR deducts the advance from the employee’s pay</span></div></div>
+      <p class="free t-20 muted">A new cycle starts <b class="semi" style="color:var(--ink)">every payday.</b></p></div>
+    <div class="stair" style="--i:3"><div class="blk blue"><div class="n">04<sup>(step)</sup></div><div class="lb"><span>Employer reimbursement/</span><span>/the employer repays Ekko <b class="semi">3–5 business days</b> after payroll</span></div></div></div>
+  </div>
+</section>
+
+<!-- 11 FIRST LOGIN FLOW · L15 device-row -->
+<section class="slide L-device-row bg-white" style="--cols:5">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01 Earned Wage Access</span><span>Employee app</span><span class="num">11</span></header>
+  <div class="body">
+    <div class="a-title"><div class="kicker">First login flow</div><h2 class="d-72" style="margin-top:14px">Easy to use for <span class="em">everyone</span></h2></div>
+    <p class="a-aside t-20 muted" style="align-self:end;padding-bottom:8px">Works across all roles and every level of digital literacy. No forms to fill in.</p>
+    <div class="a-media"><div class="phone" data-src="login-welcome" style="--pw:286px"></div><div class="phone" data-src="login-phone" style="--pw:286px"></div><div class="phone" data-src="login-otp" style="--pw:286px"></div><div class="phone" data-src="login-employee" style="--pw:286px"></div><div class="phone" data-src="home-v5" style="--pw:286px"></div></div>
+    <div class="a-cells dotline t-20"><div><b class="semi accent">01</b> Open the app</div><div><b class="semi accent">02</b> Enter phone number</div><div><b class="semi accent">03</b> OTP fills in itself</div><div><b class="semi accent">04</b> Company &amp; employee ID</div><div><b class="semi accent">05</b> Ready to advance</div></div>
+  </div>
+</section>
+
+<!-- 12 SALARY ADVANCE FLOW · L15 device-row on Jade -->
+<section class="slide L-device-row bg-jade" style="--cols:5">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01 Earned Wage Access</span><span>Employee app</span><span class="num">12</span></header>
+  <div class="body">
+    <div class="a-title"><div class="kicker">From request to cash in a few taps</div><h2 class="d-72" style="margin-top:14px">Salary advance in just <span class="em">15 seconds</span></h2></div>
+    <p class="a-aside t-20 muted" style="align-self:end;padding-bottom:8px">The fee is shown before the employee confirms. No interest, no hidden costs.</p>
+    <div class="a-media"><div class="phone" data-src="ewa-amount-empty" style="--pw:286px"></div><div class="phone" data-src="ewa-amount" style="--pw:286px"></div><div class="phone" data-src="ewa-confirm" style="--pw:286px"></div><div class="phone" data-src="ewa-passcode" style="--pw:286px"></div><div class="phone" data-src="ewa-success" style="--pw:286px"></div></div>
+    <div class="a-cells dotline t-20"><div><b class="semi accent">01</b> Start a request</div><div><b class="semi accent">02</b> Pick the amount</div><div><b class="semi accent">03</b> Check fee &amp; confirm</div><div><b class="semi accent">04</b> Passcode or Face ID</div><div><b class="semi accent">05</b> Money is on its way</div></div>
+  </div>
+</section>
+
+<!-- 13 HOW LIMITS ARE CALCULATED · L13 split-media flip -->
+<section class="slide L-split-media flip bottom bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01 Earned Wage Access</span><span>Advance limits</span><span class="num">13</span></header>
+  <div class="body">
+    <div class="a-media ph" style="background:var(--jade-200);display:grid;place-items:center"><div class="phone" data-src="home-limit-sheet" style="--pw:440px;margin-top:40px"></div></div>
+    <div class="a-title"><div class="kicker">Daily limits, based on working days</div><h2 class="d-60" style="margin-top:14px">How are salary advances <span class="em">calculated?</span></h2></div>
+    <ol class="a-list ruled">
+      <li><span class="idx">01</span><span class="t-24"><b class="semi">We start with your payroll setup and policies.</b> Ekko is customised to your pay cycles, shift tracking and internal processes.</span></li>
+      <li><span class="idx">02</span><span class="t-24"><b class="semi">HR sets the monthly limit.</b> Example: 5.200.000đ per month and 26 working days.</span></li>
+      <li><span class="idx">03</span><span class="t-24"><b class="semi">The daily limit is calculated automatically.</b><span class="t-30" style="display:flex;align-items:center;gap:16px;margin-top:10px">Daily limit = <span class="frac"><span>5.200.000</span><span>26</span></span> = <b class="semi accent">200.000đ / day</b></span></span></li>
+      <li><span class="idx">04</span><span class="t-24"><b class="semi">The limit updates in real time.</b> After 5 days of work: 200.000 × 5 = <b class="semi accent">1.000.000đ</b> available.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 14 HR PORTAL · L13 split-media -->
+<section class="slide L-split-media bottom bg-midnight">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01 Earned Wage Access</span><span>HR portal</span><span class="num">14</span></header>
+  <div class="body">
+    <div class="a-title"><div class="kicker">Customised to fit your payroll setup</div><h2 class="d-72" style="margin-top:14px">Our HR portal provides <span class="em">full flexibility</span></h2></div>
+    <ol class="a-list ruled t-30 light">
+      <li><span class="idx">?</span><span>Multiple employee groups with different payroll cycles or benefits?</span></li>
+      <li><span class="idx">?</span><span>No HRIS or time attendance system?</span></li>
+      <li><span class="idx">?</span><span>Attendance managed differently for office staff and blue-collar workers?</span></li>
+    </ol>
+    <p class="a-lead t-36 light">We’ve built a system that adapts to any workforce, <span class="em">from 50 to 20,000 employees,</span> whatever the payroll setup.</p>
+    <div class="a-media ph" style="background:var(--base-white);padding:28px 0 0 28px"><img src="assets/photos/hr-dashboard.jpg" alt="Ekko HR portal dashboard" style="width:1300px;max-width:none;height:auto"></div>
+  </div>
+</section>
+
+<!-- 15 INTEGRATIONS · L16 index-cells -->
+<section class="slide L-index-cells bg-paper" style="--cols:5;--cols2:2">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01 Earned Wage Access</span><span>Integrations</span><span class="num">15</span></header>
+  <div class="body">
+    <h2 class="a-title d-96">Seamless integration with <span class="em">leading HR systems</span></h2>
+    <div class="a-cells" style="--tw:100%;--th:170px">
+      <div><div class="tile bare"><img src="assets/logos/h-oos.png" alt="OOS Software"></div></div><div><div class="tile bare"><img src="assets/logos/h-bravo.png" alt="Bravo"></div></div><div><div class="tile bare"><img src="assets/logos/h-fpt.png" alt="FPT"></div></div><div><div class="tile bare"><img src="assets/logos/h-haravan.png" alt="Haravan"></div></div><div><div class="tile bare"><img src="assets/logos/h-vnresource.png" alt="VnResource"></div></div>
+      <div><div class="tile bare"><img src="assets/logos/h-sap.png" alt="SAP"></div></div><div><div class="tile bare"><img src="assets/logos/h-coffeehr.png" alt="CoffeeHR"></div></div><div><div class="tile bare"><img src="assets/logos/h-bipo.png" alt="BIPO"></div></div><div><div class="tile bare"><img src="assets/logos/h-happytime.png" alt="HappyTime"></div></div><div style="display:grid;place-items:center"><span class="em t-36" style="color:var(--payday-blue-500)">and many more…</span></div>
+    </div>
+    <div class="a-list">
+      <div><div class="hd t-18 semi caps muted">No setup headaches <i class="arw e"></i></div><p class="d-48 light" style="margin-top:14px">We’ve already done the heavy lifting with Vietnam’s top HR platforms.</p></div>
+      <div><div class="hd t-18 semi caps muted">Three ways to connect <i class="arw e"></i></div><p class="d-48 light" style="margin-top:14px">API, file upload or manual entry. Integration and HR training take <span class="em">7–14 days.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 ONE PLATFORM · L20 table-ruled -->
+<section class="slide L-table-ruled bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01 Earned Wage Access</span><span>Platform</span><span class="num">16</span></header>
+  <div class="body">
+    <div class="a-title"><div class="kicker">Blue-collar and white-collar teams</div><h2 class="d-96" style="margin-top:14px">One platform for your <span class="em">entire workforce</span></h2></div>
+    <p class="a-aside t-20 muted" style="align-self:end;padding-bottom:10px">Full flexibility in how it’s implemented, group by group.</p>
+    <div class="a-list" style="align-self:end">
+      <div class="grid3 t-30">
+        <div></div><div class="hd"><span class="pill sm blue">Blue collar</span></div><div class="hd"><span class="pill sm" style="background:var(--ekko-midnight);color:var(--base-white);border-color:var(--ekko-midnight)">White collar</span></div>
+        <div class="c semi">Advance allocation</div><div class="c">Based on actual days worked</div><div class="c">Based on salary structure</div>
+        <div class="c semi">Salary advance cap</div><div class="c"><b class="d-96 accent">70%</b><br><span class="t-24 muted">of monthly salary, up to 8.000.000đ</span></div><div class="c"><b class="d-96 accent">100%</b><br><span class="t-24 muted">of monthly salary</span></div>
+      </div>
+      <div class="grid3" style="margin-top:48px">
+        <div class="c"><h3 class="t-36"><i class="arw accent"></i> 24/7 access</h3><p class="t-24 muted" style="margin-top:8px">Withdraw anytime, unlimited times per month.</p></div>
+        <div class="c"><h3 class="t-36"><i class="arw accent"></i> Zero capital risk</h3><p class="t-24 muted" style="margin-top:8px">Ekko funds the advances; employers reimburse after payroll.</p></div>
+        <div class="c"><h3 class="t-36"><i class="arw accent"></i> Fully digital</h3><p class="t-24 muted" style="margin-top:8px">No paperwork, approvals or manual admin.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 PRICING · L13 split-media flip -->
+<section class="slide L-split-media flip bottom bg-paper">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01 Earned Wage Access</span><span>Pricing</span><span class="num">17</span></header>
+  <div class="body">
+    <div class="a-media ph"><img src="assets/photos/signing.jpg" alt="Partnership signing" style="object-position:45% 50%"></div>
+    <div class="a-title"><div class="kicker">Choose the model that fits, or combine both</div><h2 class="d-60" style="margin-top:14px">Flexible pricing that works for <span class="em">your organisation</span></h2></div>
+    <div class="a-list" style="display:grid;gap:20px">
+      <div class="card white"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="d-48">Ekko <span class="em">SaaS</span></h3><span class="pill sm blue">Employer-paid</span></div><p class="t-20 muted" style="margin-top:12px">A monthly platform fee paid by the company, based on the number of employees. Best for offering EWA as a full employee benefit.</p></div>
+      <div class="card white"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="d-48">Ekko <span class="em">Base</span></h3><span class="pill sm">Employee-paid</span></div><p class="t-20 muted" style="margin-top:12px">Employees pay a small % fee per salary advance. No cost to the employer, no budget impact.</p></div>
+    </div>
+    <div class="a-lead card lime" style="padding:24px 32px;display:flex;justify-content:space-between;align-items:center"><span class="t-30">Optional: <b class="semi">mixed model</b></span><span class="t-20">Combine both to fit each employee group <i class="arw"></i></span></div>
+  </div>
+</section>
+
+<!-- 18 SECTION 02 · L06 section-number -->
+<section class="slide L-section-number bg-blue">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>02</span><span>Financial Education</span><span class="num">18</span></header>
+  <svg class="bg-wave" data-kw="meander" data-color="payday-blue-400" data-stroke="110" style="left:-70px;top:330px;width:2060px"></svg>
+  <div class="body">
+    <div class="a-cta"><span class="pill light caps">Section 2</span></div>
+    <div class="a-num">02</div>
+    <h2 class="a-title d-160">Financial<br>education <span class="circ" style="font-size:96px"><i class="arw sw"></i></span></h2>
+    <p class="a-lead t-24 light"><span class="kicker">Pillar 2 of 3 · Literacy</span>Workshops, classes and online coaching that build financial skills and confidence, delivered by ILO-accredited National Trainers.</p>
+  </div>
+</section>
+
+<!-- 19 ONLINE COURSES · L13 split-media -->
+<section class="slide L-split-media bottom bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>02 Financial Education</span><span>Online courses</span><span class="num">19</span></header>
+  <div class="body">
+    <div class="a-title"><div class="kicker">Engaging, gamified lessons made for anyone</div><h2 class="d-72" style="margin-top:14px">Online financial <span class="em">education</span> courses</h2></div>
+    <ol class="a-list ruled t-36 light">
+      <li><span class="idx">01</span><span>Visual lessons with graphics and illustrations</span></li>
+      <li><span class="idx">02</span><span>Quizzes, leaderboards and interactive tools</span></li>
+      <li><span class="idx">03</span><span>Simple, fun and effective learning</span></li>
+    </ol>
+    <p class="a-lead t-30 muted">Practical money-management courses designed to be accessible for every worker, on the same app they use for salary advances.</p>
+    <div class="a-media ph" style="background:var(--lime-100);display:flex;justify-content:center;align-items:center;gap:40px"><div class="phone" data-src="learn-hub" style="--pw:350px;margin-top:-60px"></div><div class="phone" data-src="learn-path" style="--pw:350px;margin-top:140px"></div></div>
+  </div>
+</section>
+
+<!-- 20 WORKSHOPS · L17 bento -->
+<section class="slide L-bento bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>02 Financial Education</span><span>Workshops</span><span class="num">20</span></header>
+  <div class="body" style="grid-template-rows:repeat(3,minmax(0,1fr))">
+    <div class="card jade w2"><div class="kicker">We bring financial education to the workplace</div><h2 class="d-48" style="margin-top:14px">On-site workshops that <span class="em">engage and empower</span></h2></div>
+    <div class="ph w2 h2"><img src="assets/photos/workshop-group.jpg" alt="Workshop group photo" style="object-position:50% 45%"></div>
+    <div class="card blue w2" style="display:flex;flex-direction:column;justify-content:space-between"><div class="kicker">Case study · Biti’s</div><p class="t-24">Our workshops reached employees of all backgrounds, including workers aged 30–60, single and married, with strong support from HR leadership.</p></div>
+    <div class="card line" style="display:grid;place-items:center;padding:40px"><img src="assets/logos/bitis.png" alt="Biti's" style="width:100%;max-height:100%;object-fit:contain"></div>
+    <div class="card lime" style="display:flex;flex-direction:column;justify-content:space-between"><div class="d-128">90<span class="em" style="color:var(--payday-blue-500)">'</span></div><p class="t-20">sessions mixing personal finance theory, practical tools and games</p></div>
+    <div class="ph"><img src="assets/photos/workshop-smiles.jpg" alt="Workshop participants" style="object-position:60% 40%"></div>
+    <div class="ph"><img src="assets/photos/workshop-banner.jpg" alt="Workshop: Yêu tiền thương mình"></div>
+  </div>
+</section>
+
+<!-- 21 SECTION 03 · L06 section-number -->
+<section class="slide L-section-number bg-blue">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>03</span><span>HR Digital Transformation</span><span class="num">21</span></header>
+  <svg class="bg-wave" data-kw="zigzag-loops" data-color="payday-blue-400" data-stroke="110" style="left:-70px;top:290px;width:2060px"></svg>
+  <div class="body">
+    <div class="a-cta"><span class="pill light caps">Section 3</span></div>
+    <div class="a-num">03</div>
+    <h2 class="a-title d-128" style="white-space:nowrap">HR digital<br>transformation <span class="circ" style="font-size:80px"><i class="arw sw"></i></span></h2>
+    <p class="a-lead t-24 light"><span class="kicker">Pillar 3 of 3 · HR DX</span>We help HR teams modernise workflows, automate manual tasks and digitise payroll processes. We don’t just integrate with your HR systems. We help upgrade them.</p>
+  </div>
+</section>
+
+<!-- 22 HR TOOLS · L13 split-media flip -->
+<section class="slide L-split-media flip bottom bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>03 HR DX</span><span>Built-in tools</span><span class="num">22</span></header>
+  <div class="body">
+    <div class="a-media ph" style="background:var(--jade-200);display:flex;justify-content:center;align-items:center;gap:40px"><div class="phone" data-src="news-detail" style="--pw:340px;margin-top:-80px"></div><div class="phone" data-src="learn-hub" style="--pw:340px;margin-top:120px"></div></div>
+    <div class="a-title"><div class="kicker">Free, included with Ekko’s platform</div><h2 class="d-60" style="margin-top:14px">Built-in HR tools for <span class="em">operational efficiency</span></h2></div>
+    <ol class="a-list ruled">
+      <li><span class="idx">01</span><span><b class="t-36">Internal communication</b><p class="t-24 muted" style="margin-top:8px">Instant push notifications to employees’ phones. Track engagement by department or shift.</p></span></li>
+      <li><span class="idx">02</span><span><b class="t-36">E-learning platform</b><p class="t-24 muted" style="margin-top:8px">HR uploads its own content, with quizzes, tracking and leaderboards for onboarding, compliance or financial education.</p></span></li>
+      <li><span class="idx">03</span><span><b class="t-36">Meal ordering &amp; management</b><p class="t-24 muted" style="margin-top:8px">Employees view menus, order and scan QR codes. HR sees preferences, pick-up rates and costs.</p></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 23 ROLL OUT · L19 timeline -->
+<section class="slide L-timeline bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Implementation</span><span>Roll-out</span><span class="num">23</span></header>
+  <div class="body">
+    <div class="a-title"><div class="kicker">Proven best practices</div><h2 class="d-72" style="margin-top:14px">A smooth <span class="em">roll-out</span> across your workforce</h2></div>
+    <p class="a-aside t-20 muted" style="align-self:end;padding-bottom:8px">Live in about two weeks. Then one simple routine every month.</p>
+    <div class="a-cells dotline"><div><span class="t-18 muted">Step 1</span><h3 class="t-36">Quick setup</h3><div class="t-20 med accent">1–2 days</div></div><div><span class="t-18 muted">Step 2</span><h3 class="t-36">Integration &amp; training</h3><div class="t-20 med accent">7–14 days</div></div><div><span class="t-18 muted">Step 3</span><h3 class="t-36">Go live &amp; reconcile</h3><div class="t-20 med accent">Every month</div></div></div>
+    <div class="a-list">
+      <div style="display:flex;flex-direction:column;gap:16px;min-height:0"><div class="ph" style="flex:1"><img src="assets/photos/setup-meeting.jpg" alt=""></div><ul class="ruled t-20" style="grid-template-columns:1fr"><li style="grid-template-columns:1fr;padding:10px 0">Contract signing</li><li style="grid-template-columns:1fr;padding:10px 0">Advance policies: caps, groups, eligibility</li><li style="grid-template-columns:1fr;padding:10px 0">Payroll process review to tailor the setup</li></ul></div>
+      <div style="display:flex;flex-direction:column;gap:16px;min-height:0"><div class="ph" style="flex:1"><img src="assets/photos/integration-meeting.jpg" alt=""></div><ul class="ruled t-20"><li style="grid-template-columns:1fr;padding:10px 0">HR / timekeeping integration: API, file upload or manual</li><li style="grid-template-columns:1fr;padding:10px 0">HR onboarding (1-hour session)</li><li style="grid-template-columns:1fr;padding:10px 0">On-site employee onboarding</li></ul></div>
+      <div style="display:flex;flex-direction:column;gap:16px;min-height:0"><div class="ph" style="flex:1"><img src="assets/photos/golive-booth.jpg" alt=""></div><ul class="ruled t-20"><li style="grid-template-columns:1fr;padding:10px 0">Monthly reconciliation, 5 days before payday</li><li style="grid-template-columns:1fr;padding:10px 0">Review and confirm the advances</li><li style="grid-template-columns:1fr;padding:10px 0">Reimburse Ekko after payday</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 SECURITY · L12 image-band -->
+<section class="slide L-image-band bg-white">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Trust</span><span>Security</span><span class="num">24</span></header>
+  <div class="body">
+    <h2 class="a-title d-72">Security &amp; <span class="em">data protection</span></h2>
+    <p class="a-aside t-20 muted" style="align-self:end;padding-bottom:8px">Audited, certified and compliant with Vietnamese law.</p>
+    <div class="a-media ph sq"><img src="assets/photos/hall-2.jpg" alt="Ekko onboarding session at a factory" style="object-position:50% 55%"></div>
+    <div class="a-cells">
+      <div class="rule-l"><span style="display:inline-grid;place-items:center;height:56px;padding:0 18px;border-radius:12px;background:var(--ekko-midnight);margin-bottom:12px"><img src="assets/logos/cyradar.png" alt="CyRadar" style="height:34px"></span><h3 class="t-30 semi">Regular penetration testing</h3><p class="t-24 muted" style="margin-top:8px">With CyRadar, a Vietnamese cybersecurity firm and Google VirusTotal partner. Finds gaps early and improves incident response.</p></div>
+      <div class="rule-l"><img src="assets/logos/iso27001.png" alt="ISO 27001 certified" style="height:64px;margin:-10px 0 4px"><h3 class="t-30 semi">ISO 27001 certified</h3><p class="t-24 muted" style="margin-top:8px">The global standard for information security: lower data-leak risk and best-in-class governance.</p></div>
+      <div class="rule-l"><div class="t-36 semi accent" style="height:44px;margin-bottom:14px">Decree 356</div><h3 class="t-30 semi">Vietnam data protection</h3><p class="t-24 muted" style="margin-top:8px">OTP-based consent before app access and transparent data handling, fully compliant with Decree 356.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 25 TOGETHER · L21 quote-photo -->
+<section class="slide L-quote-photo bg-blue">
+  <header class="head" style="left:1016px"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span class="num">25</span></header>
+  <svg class="bg-wave" data-kw="meander" data-color="payday-blue-400" data-stroke="110" style="left:-70px;top:360px;width:2060px"></svg>
+  <div class="body">
+    <div class="a-media ph"><img src="assets/photos/meeting-room.jpg" alt="Ekko office, 21 Tràng Tiền" style="object-position:40% 50%"></div>
+    <p class="a-title d-96 light">Together, we can make <span class="em">every day</span> count.</p>
+    <div class="a-lead"><img src="assets/logos/ekko-primary-lime.svg" alt="ekko" style="width:200px"></div>
+  </div>
+</section>
+
+<!-- 26 CLIENTELE BREAKDOWN · L09 kpi-grid -->
+<section class="slide L-kpi-grid bg-white" style="--cols:3">
+  <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Appendix</span><span>Clientele</span><span class="num">26</span></header>
+  <div class="body" style="grid-template-rows:auto auto 1fr;grid-template-areas:'title title title title title title title . aside aside aside aside' 'cells cells cells cells cells cells cells cells cells cells cells cells' 'list list list list list list list list list list list list'">
+    <h2 class="a-title d-72">Clientele <span class="em">breakdown</span></h2>
+    <p class="a-aside t-18 muted caps" style="align-self:end;text-align:right;padding-bottom:10px">Last update: 11 Sep 2025</p>
+    <div class="a-cells tight-kpi" style="margin-top:16px">
+      <div class="kpi" style="--n:88px"><div class="n">66+</div><div class="l">Clients</div></div>
+      <div class="kpi" style="--n:88px"><div class="n">125,000</div><div class="l">Employees onboarded</div></div>
+      <div class="kpi" style="--n:88px"><div class="n accent">60–80%</div><div class="l">App registration rate</div></div>
+      <div class="kpi" style="--n:88px"><div class="n">25%</div><div class="l">Monthly advance usage</div></div>
+      <div class="kpi" style="--n:88px"><div class="n">52%</div><div class="l">6-month advance usage</div></div>
+      <div class="kpi" style="--n:88px"><div class="n">~$200</div><div class="l">Avg. disbursement / month</div></div>
+    </div>
+    <div class="a-list" style="display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-content:start">
+      <div class="rule" style="padding-top:24px;display:flex;gap:48px;align-items:center"><!-- r=110, C=691.15 -->
+        <svg width="250" height="250" viewBox="0 0 260 260" style="flex:none"><g transform="rotate(-90 130 130)" fill="none" stroke-width="44">
+          <circle cx="130" cy="130" r="110" stroke="var(--payday-blue-500)" stroke-dasharray="297.19 691.15"/>
+          <circle cx="130" cy="130" r="110" stroke="var(--lime-600)" stroke-dasharray="186.61 691.15" stroke-dashoffset="-297.19"/>
+          <circle cx="130" cy="130" r="110" stroke="var(--jade-500)" stroke-dasharray="138.23 691.15" stroke-dashoffset="-483.8"/>
+          <circle cx="130" cy="130" r="110" stroke="var(--ekko-midnight)" stroke-dasharray="69.12 691.15" stroke-dashoffset="-622.03"/></g></svg>
+        <div style="flex:1"><h3 class="t-30 semi">Industry</h3><div class="legend t-24" style="margin-top:16px"><div><i style="background:var(--payday-blue-500)"></i>Manufacturing<b>43%</b></div><div><i style="background:var(--lime-600)"></i>Retail<b>27%</b></div><div><i style="background:var(--jade-500)"></i>Services<b>20%</b></div><div><i style="background:var(--ekko-midnight)"></i>Technology<b>10%</b></div></div></div>
+      </div>
+      <div class="rule" style="padding-top:24px;display:flex;gap:48px;align-items:center">
+        <svg width="250" height="250" viewBox="0 0 260 260" style="flex:none"><g transform="rotate(-90 130 130)" fill="none" stroke-width="44">
+          <circle cx="130" cy="130" r="110" stroke="var(--payday-blue-500)" stroke-dasharray="414.69 691.15"/>
+          <circle cx="130" cy="130" r="110" stroke="var(--jade-500)" stroke-dasharray="207.35 691.15" stroke-dashoffset="-414.69"/>
+          <circle cx="130" cy="130" r="110" stroke="var(--lime-600)" stroke-dasharray="69.12 691.15" stroke-dashoffset="-622.03"/></g></svg>
+        <div style="flex:1"><h3 class="t-30 semi">Company size <span class="t-18 muted light">(employees)</span></h3><div class="legend t-24" style="margin-top:16px"><div><i style="background:var(--payday-blue-500)"></i>Corporate · 250–3,000<b>60%</b></div><div><i style="background:var(--jade-500)"></i>SME · 10–250<b>30%</b></div><div><i style="background:var(--lime-600)"></i>Enterprise · 3,000+<b>10%</b></div></div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot" style="grid-template-columns:1fr 1fr 1fr"><span><b class="semi">App registration rate:</b> share of employees who register within 3 months of onboarding.</span><span><b class="semi">Monthly usage:</b> share of eligible users who take an advance each month.</span><span style="text-align:left"><b class="semi">6-month usage:</b> share who take at least one advance within 6 months.</span></footer>
+</section>
+
+<!-- 27 CLOSING + CONTACT · L23 closing-framed -->
+<section class="slide L-closing-framed bg-midnight">
+  <div class="ph bleed"><img src="assets/photos/hall-1.jpg" alt="Ekko onboarding day at a client site" style="object-position:50% 50%"></div>
+  <div class="body">
+    <img class="a-aside" src="assets/logos/ekko-primary-payday-blue.svg" alt="ekko" style="width:200px">
+    <div class="a-meta t-18 muted">ekko.vn · 028 9999 9582<br>21 Tràng Tiền, Hoàn Kiếm, Hà Nội</div>
+    <h2 class="a-title mega" style="--mega:140px;align-self:center">Let’s make every day <span class="em">count</span></h2>
+    <div class="a-lead"><div class="kicker">CBDO</div><p class="t-30 semi" style="margin-top:6px">Nguyễn Sơn Trà (Richard)</p><p class="t-24 muted">(+84) 91 902 79 89 · tranguyen@ekko.vn</p></div>
+    <div class="a-cta"><span class="pill blue">Book a demo <i class="arw"></i></span></div>
+  </div>
+</section>
+
+</main>
+<div class="hud">← → to navigate · P to print / save PDF</div>
+<script>
+  // Phones: <div class="phone" data-src="screen-name" data-finish="midnight-pill">
+  document.querySelectorAll('.phone').forEach(p => {
+    const f = p.dataset.finish || 'midnight-pill';
+    p.innerHTML = `<div class="scr"><img src="assets/screens/${p.dataset.src}.png" alt=""></div><img class="frame" src="assets/frames/phone-${f}.svg" alt="">`;
+  });
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1) || '1', 10) - 1));
+  function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); slides.forEach(el => el.style.transform = `scale(${s})`); }
+  function show(n) { i = (n + slides.length) % slides.length; slides.forEach((el, k) => el.classList.toggle('active', k === i)); history.replaceState(null, '', '#' + (i + 1)); }
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => show(parseInt(location.hash.slice(1) || '1', 10) - 1));
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+    if (e.key.toLowerCase() === 'p') print();
+  });
+  addEventListener('click', e => show(i + (e.clientX > innerWidth / 2 ? 1 : -1)));
+  if (location.search.includes("clean")) document.body.classList.add("clean");
+  fit(); show(i);
+</script>
+</body>
+</html>

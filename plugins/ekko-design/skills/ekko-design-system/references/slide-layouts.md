@@ -8,6 +8,10 @@ everything here is rebuilt with Ekko tokens, Bricolage + Newsreader italic and t
 - CSS: `assets/templates/slide-layouts.css` (master + grid + devices + layouts). It needs `assets/tokens/ekko-tokens.css`.
 - Live examples: `assets/templates/slide-layouts.html`. Press ← → to page through, G for an overview grid, P to print.
   Every layout is filled with Ekko copy.
+- Full worked example: `assets/examples/financial-health-deck/`, the 27-slide Financial Health Package deck.
+  Its README has a slide map (layout, background and technique per slide), and `previews/overview.jpg` shows all
+  slides at once. Read it before planning a deck: it shows the light/brand rhythm, section dividers and how photos,
+  phones and logo walls sit in the layouts.
 - When you build a deck: pick a layout per slide from the table in §3. Copy its `<section>` from the template and
   replace the content. Don't hand-position with `position:absolute` unless the layout has no slot for the element.
 

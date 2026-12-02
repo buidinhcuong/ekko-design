@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1 (2026-12-02)
+
+- **Example deck** in `ekko-design-system`: `assets/examples/financial-health-deck/`, the complete 27-slide
+  Financial Health Package sales deck built with the slide layout system. It has its sources (`src/`), a build script
+  that inlines the skill's own `slide-layouts.css`, compressed photos / logos / app screens, per-slide previews and an
+  overview sheet, plus a README with a slide map (layout, background and technique per slide).
+
 ## 1.2.0 (2026-12-01)
 
 Four new skills, all built on `ekko-design-system` (they reference its tokens, fonts and logos instead of copying them).

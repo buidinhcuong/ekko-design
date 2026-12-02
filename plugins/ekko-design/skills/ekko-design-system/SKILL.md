@@ -16,7 +16,7 @@ whether it is an app screen or a pitch deck, uses the same tokens. If a value is
 |---|---|
 | App / web UI, dashboard, component, HTML/React/Tailwind/Flutter code | `color-usage.md`, `typography.md`, `layout-and-effects.md`, `components.md` |
 | Slides, pitch deck, presentation, one-pager, poster, social post | `brand-and-slides.md`, `color-usage.md`, `typography.md` |
-| A deck with real content (more than a cover): choose a layout per slide | `slide-layouts.md` (24 editorial layouts + CSS + live template) |
+| A deck with real content (more than a cover): choose a layout per slide | `slide-layouts.md` (24 editorial layouts + CSS + live template); full 27-slide example in `assets/examples/financial-health-deck/` |
 | Anything with a K-Wave (choosing a shape, its colour on a background, its thickness) | `k-wave.md` |
 | Anything that needs an icon | `icons.md` |
 | You need an exact value that isn't in the cheat sheet below | `tokens.md` (generated, has every token) |
@@ -107,7 +107,8 @@ lg 48h (12/20, r18, text-md) · xl 56h (14/20, r18, text-lg).
   `assets/tokens/tokens.json`, or from the tables in `references/tokens.md`, and create a theme object that
   keeps the Figma token names.
 - **Slides (HTML deck, PPTX, Google Slides, Keynote, Canva):** follow `references/brand-and-slides.md`.
-  For HTML decks start from `assets/templates/slide-template.html` (1920×1080 master).
+  For HTML decks start from `assets/templates/slide-template.html` (1920×1080 master). For a full deck, look at
+  `assets/examples/financial-health-deck/` first (27 slides, slide map in its README, previews in `previews/`).
 - **Figma:** use the published library components and bind variables. Never detach or paint raw hex.
   See `components.md`.
 
@@ -159,6 +160,7 @@ assets/
   templates/slide-template.html  1920×1080 deck master
   templates/slide-layouts.css    layout system (master + 12-col grid + devices + 24 layouts)
   templates/slide-layouts.html   every layout filled with Ekko copy (← →, G = overview grid)
+  examples/financial-health-deck/  complete 27-slide sales deck (src/, build.py, previews/, slide map in README.md)
 scripts/
   export-figma.js             re-export tokens from Figma
   build_tokens.py             regenerate CSS/Tailwind/tokens.md from tokens.json
