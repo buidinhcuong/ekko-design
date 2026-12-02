@@ -264,14 +264,18 @@
   "title title title title title title media media media media media media"
   "list list list list list list media media media media media media"
   "lead lead lead lead lead lead media media media media media media"; }
-.L-split-media .a-media { margin: -94px calc(-1 * var(--m)) calc(-1 * var(--m)) 0; border-radius: 48px 0 0 0; }
+/* Media is an inset card: 56 px from the top, outer side and bottom edges (same as the slide margin), 40 px radius on all corners */
+.L-split-media .a-media { margin: -94px 0 0 0; border-radius: 40px; }
+/* .bleed: the older look, media runs off the outer and bottom edges with one rounded corner */
+.L-split-media.bleed .a-media { margin: -94px calc(-1 * var(--m)) calc(-1 * var(--m)) 0; border-radius: 48px 0 0 0; }
 .L-split-media .a-list { align-self: center; }
 .L-split-media .a-lead { align-self: end; }
 .L-split-media.flip .body { grid-template-areas:
   "media media media media media media title title title title title title"
   "media media media media media media list list list list list list"
   "media media media media media media lead lead lead lead lead lead"; }
-.L-split-media.flip .a-media { margin: -94px 0 calc(-1 * var(--m)) calc(-1 * var(--m)); border-radius: 0 48px 0 0; }
+.L-split-media.flip .a-media { margin: -94px 0 0 0; border-radius: 40px; }
+.L-split-media.flip.bleed .a-media { margin: -94px 0 calc(-1 * var(--m)) calc(-1 * var(--m)); border-radius: 0 48px 0 0; }
 
 /* .bottom: the whole text group (kicker, title, list, lead) sits on the bottom margin, empty space above it */
 .L-split-media.bottom .body { grid-template-rows: 1fr auto auto auto; grid-template-areas:

@@ -23,7 +23,7 @@ everything here is rebuilt with Ekko tokens, Bricolage + Newsreader italic and t
    throughout a deck.
 5. **Small devices:** ↗ arrows (`.arw`, or circled with `.circ`), outline or light pills (`.pill`, `.pill.light`), corner crop marks (`.crop`), dots on a rule
    (`.dotline`), and a text tail that fades (`.fade .off`). Use at most two of them per slide.
-6. **Photos bleed or sit on the grid.** A photo either runs off one or two edges (cover-split, split-media,
+6. **Photos bleed, sit on the grid, or sit in an inset card.** Split slides put the media in a card inset by the slide margin (56 px top, outer side and bottom) with 40 px corners; `.bleed` runs it off the edges instead. A photo either runs off one or two edges (cover-split, split-media,
    editorial, image-band) or fills exact grid cells (gallery-row, bento). It never floats.
 7. **Rhythm across the deck:** alternate light (White / Paper) and brand (Midnight / Payday Blue) slides, and never
    use the same layout three times in a row. Section dividers break up long runs.
@@ -83,7 +83,7 @@ Type: `mega` (set `--mega`, 200–320 px), `d-160 d-128 d-96 d-72 d-60 d-48`, `t
 | L10 | `L-columns-numbered` | Benefits, offerings, pillars | 3–4 columns (`--cols`), each: arrow + 01., title ≤ 3 words, ≤ 15 words, optional image strip | Product/Service Offerings |
 | L11 | `L-editorial` | Case study, publication, quote with source | Kicker, headline ≤ 14 words, 1 big image bleeding bottom-left, 2 short paragraphs, mark/logo | Modernism, Midcentury, Brutalist |
 | L12 | `L-image-band` | Trust, place, context | Title + side note, full-width photo band, 3 columns ≤ 30 words each | Form Follows Function, Brutalist Architecture, Tennis |
-| L13 | `L-split-media` (+`.flip`, `.bottom`) | Feature + list, app/dashboard showcase | Title ≤ 8 words, 3–4 ruled items, CTA pill, media half (photo, phones, dashboard) | Select the model, Discover, Our Studio |
+| L13 | `L-split-media` (+`.flip`, `.bottom`, `.bleed`) | Feature + list, app/dashboard showcase | Title ≤ 8 words, 3–4 ruled items, CTA pill, media half (photo, phones, dashboard) | Select the model, Discover, Our Studio |
 | L14 | `L-gallery-row` | Photos from events, products, portfolio | Title + lead, 4–5 images (`--cols`, `--h`) with captions | Works, Clients, Notes on design, FILES/assets |
 | L15 | `L-device-row` | App flows | 3–5 phones (`--cols`), captions ≤ 3 words on a dotted rule | product card rows |
 | L16 | `L-index-cells` | Overview hub, recognition, categories | Mega word, 3–4 cells with ↗ headers, 2 panels | Identifont |
