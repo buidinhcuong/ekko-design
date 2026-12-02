@@ -1,81 +1,99 @@
-# Screen content: screenshots, HTML-built screens, dummy data
+# Screen content: real screens only
 
-## Screen size
+## The rule
 
-The Ekko app is designed at **402 × 874 pt** (iPhone 17 logical size; Figma file "[Ekko UI] - User
-Interface", pages "✦ User Interface", "Home - New concept", "Thanh toán"). The frame's screen hole is
-exactly that size, so a 402 × 874 frame exported at 1×/2×/3× (402 × 874, 804 × 1748, 1206 × 2622) fits
-with no crop. Other phone screenshots are fine too: they are cover-fitted (see below).
+Mockups show **the real Ekko app**, nothing else. The screens come from the design file **Ekko Screens.fig**
+(exported at 3×) and live in `assets/screens/<flow>/<name>--<node-id>.webp`. The index is `real-screens.md`; the
+data behind it is `assets/screens/catalog.json`.
 
-Export from Figma at **3×** for store screenshots and large slides (the phone is drawn up to ~2.2× on a
-1290-wide store image, so 2× sources look soft). 2× is enough for slides and social.
+- **Never invent UI.** Don't draw, build or rebuild a screen in HTML, canvas, SVG, Figma or with an image model,
+  and don't add anything to a real screen: no cards, toasts, badges, banners, buttons, icons, labels or text that
+  the screen doesn't already have. A layout that "needs" a screen the app doesn't have is a brief problem: tell the
+  user and offer the closest real screen.
+- **Never edit UI.** Don't recolour, restyle, re-word, move or hide anything inside a screen. The **only** allowed
+  change is the salary-advance fee and the net amount that follows from it (below).
+- **Never use a screen that shows "Khoản phải trả".** The two that did (`1:103575` Xác nhận yêu cầu ứng lương,
+  `1:104884` chi tiết chuyển tiền thành công) were removed from the skill; they're listed under "Không dùng" in
+  `real-screens.md`. Don't take them from the Figma file either. Use `ung-luong/ung-luong--1-103581` to show the
+  confirm step.
+- **Callouts are crops.** To pull a moment out of the phone (the limit card, the success header), crop that region
+  of a real screen with `.float-crop` and scale it 1.2–1.3×. Don't redraw it.
+- **A screenshot the user gives you** may be used as it is (`.screen > img`), with the same rules: no edits other
+  than the fee. Screenshots from real accounts (real names, bank accounts, salaries) are not for public work:
+  ask for the design export instead of blurring.
 
-## When you get screenshots
+## Choosing screens
 
-**Placement and scaling**
-- **Never stretch.** Scale uniformly to *cover* the 402 × 874 screen, centred horizontally. A distorted
-  screen is the fastest way to make a mockup look fake.
-- **Tall screenshots** (scroll captures, ratio taller than 874/402): keep the **top** by default (the status
-  bar and header anchor the screen). Use *center* / *bottom* only when the point of the slide is lower
-  down (e.g. a "Xác nhận" button), and then crop in Figma so the status bar is still on top.
-- **Wider screenshots** (older 16:9 phones, tablets, Android with nav bar): cover-fit crops the sides; if
-  that cuts content, re-export at 402 wide instead.
-- Keep the **status bar** in the image. A screen without it reads as a wireframe. Use a clean one:
-  9:41, full signal, Wi-Fi, full battery, no notification icons (the Figma `Status bar - iPhone` component).
-- Don't add the device's own rounded corners or notch to the screenshot: the frame does that.
-- Remove debug banners, toasts that aren't part of the story, keyboard (unless it's an input step), and
-  half-loaded skeletons.
+Open `real-screens.md`, find the flow (HOME, ỨNG LƯƠNG, LỊCH SỬ, THANH TOÁN, PHIẾU LƯƠNG…) and pick by the
+"Shows" column. Good defaults:
 
-**Privacy: replace real data before anything leaves your machine.** Screenshots from real accounts or
-staging often contain real employees. Check every screen for, and replace:
-
-| Real data | Replace with |
+| Story | Screens (file) |
 |---|---|
-| Full names | Common Vietnamese dummy names: Minh Anh, Nguyễn Văn An, Trần Thị Hoa, Lê Minh Tuấn, Phạm Thu Trang |
-| Phone numbers | `0912 345 678` style, or masked `09•• ••• 678` |
-| Bank account / card numbers | Masked, last 4 only: `VCB •••• 6868`, `TCB •••• 2468` |
-| Account holder (UPPERCASE in bank rows) | `NGUYEN MINH ANH` (no diacritics, like real bank names) |
-| Employee IDs / codes | Obviously fake but realistic: `MNV_000_1234`, `EK2612A4F7` |
-| Company / project names | Neutral dummies: Dự án Sao Mai, Công ty ABC, Nhà máy Bình Minh. Never a real client without written OK |
-| Amounts, salary, limits | Realistic, round VND: 4.400.000đ, 1.000.000đ, 10.000.000đ. Not someone's real salary |
-| Dates | Recent and plausible (e.g. kỳ lương T12, 05/12/2026). Avoid dates that reveal internal schedules |
-| Avatars / photos | Initials on Jade (`MA`), or licensed stock / brand photography. Never a colleague's photo |
-| Addresses, emails, CCCD numbers, signatures | Remove. Use an obviously fake value only if the layout needs it |
+| Home with the limit | `home/home-49--1-102625` (limit 3.000.000đ, functions), `home/home-43--1-102571` (limit detail open) |
+| Ask for an advance | `ung-luong/ung-luong--1-103556` (1.000.000đ chosen, fee row, Tiếp tục) |
+| Confirm | `ung-luong/ung-luong--1-103581` (account, amount, fee, net) |
+| Success | `ung-luong/ung-luong--1-103593` (Ứng lương thành công) |
+| History | `lich-su/history--1-104868` (list), `lich-su/history--1-104879` (detail) |
+| Payslip | `phieu-luong/history--1-217019` (list), `phieu-luong/history--1-217037` (detail) |
+| Timesheet | `bang-cham-cong/bang-cham-cong--1-105202` |
+| Bill payment | `thanh-toan/thanh-toan--2-297846` (hub), `thanh-toan/thanh-toan--2-298449` (success) |
+| First run | `on-boarding/on-boarding-1--1-39397`, `register/register-43--1-43975`, `new-otp-ui/auto-detect-otp--1-102088` |
 
-Edit the data in Figma (or in the HTML) and re-export. **Don't blur or black-bar it**: pixelation looks broken
-and can sometimes be reversed. Note the change in the hand-off if a real screen was altered.
+Flags in the index:
+- `lorem`: the design still has placeholder text. Don't use it in anything people will see.
+- `company:…`: the screen shows a real client's name (Ecopark, Perfetti Van Melle, Vinaconex). Only with the
+  user's OK, and never in public marketing.
+- `dialog-over`: a dialog dims the screen.
+- `money`: the fee and net amount can be changed.
 
-Money format: Vietnamese thousands dots + `đ` with no space (`1.000.000đ`), `+`/`−` for in/out, success
-green only for money coming in. Times as `09:41`, dates as `05/12/2026`.
+Show flows in the order a user goes through them (left → right, back → front).
 
-## When there is no screenshot: build the screen in HTML
+## Placing screens
 
-Use `assets/templates/screen-starter.html` as the base. It is a 402 × 874 page built only from
-`ekko-design-system` tokens with three sample screens (`#home`, `#withdraw`, `#success`) that follow the
-current app (Home v5 concept: project picker, Midnight balance card with "Ứng lương", functions grid,
-transaction list, tab bar with the centre + button).
+- `<div class="screen" data-real="<file>"></div>` inside the phone (`mockup.css`), with `../screens/screens.js` and
+  `../screens/real-screen.js` loaded. The screen is **cover-fitted, never stretched**: the design frames are 390 × 844 pt
+  (a few are 402 × 874), the phone hole is 402 × 874, so a 390-pt screen loses about 1 pt on each side.
+- Tall frames (scrolling screens such as `home/home-01--1-102391`, 390 × 1499) keep the **top** by default;
+  `data-align="center|bottom"` shows another part. The status bar stays visible at the top.
+- In Figma, Slides or Keynote, place the WebP under the frame SVG at x 21, y 18, 402 × 874 (cover), radius 56.
+- The composer (`mockup-composer.html`) starts with two real screens; drop the WebPs from `assets/screens/` into it.
 
-- Follow `ekko-design-system` › `components.md` for buttons, inputs, cards and tabs, and `color-usage.md` for
-  semantic tokens. Mobile type scale applies (the page is 402 wide, so the DS mobile sizes kick in).
-- Keep the app's real structure: status bar 54, 20 side padding, cards r24 on `bg-secondary`, primary
-  button lg (48 h, r18) in Payday Blue, one primary action per screen.
-- Icons: the DS icon set (`ekko-design-system/assets/icons/`, Stroke style, `currentColor`).
-- Text: the same dummy-data rules as above. Write copy the app would really show; don't put marketing
-  slogans inside the screen.
-- To use it: load it in an `<iframe>` (402 × 874) inside `.screen` (what the templates do), or render it to a
-  PNG and treat it as a screenshot:
+## Changing the fee (the only allowed edit)
 
-```bash
-python3 scripts/render.py assets/templates/screen-starter.html --fragment home --scale 3 -o home@3x.png   # 1206×2622
+Screens flagged `money` in the index can show a different salary-advance fee. Pass the new values as JSON:
+
+```html
+<div class="screen" data-real="ung-luong/ung-luong--1-103581"
+     data-money='{"fee_original":"15.000đ","fee":"15.000đ","net":"985.000đ"}'></div>
 ```
 
-When you have Figma access (figma-console MCP), you can export a real frame to study its layout, but build
-the shipped screen with tokens or use an approved export. Don't commit real exported screens with real data.
+| Key | On screen | Notes |
+|---|---|---|
+| `amount` | Số tiền | The advance itself. Change only if the user asks |
+| `fee_original` | the struck-through fee next to *Phí giao dịch* | The fee before a promotion |
+| `fee` | the fee the user pays (black, right of the row) | `0đ` on screens with the 100% promotion badge |
+| `net` | **Tổng thực nhận** | Recalculate: `net = amount − fee` |
 
-## Light / dark
+- Every value must add up on the screen and across the screens of one mockup (same amount, same fee). Format money
+  as `1.000.000đ` (`EkkoRealScreens.vnd(985000)` → `985.000đ`).
+- `real-screen.js` covers the old number with the screen's own background and writes the new one in the screen's
+  font (Bricolage Grotesque, opsz 14), size, colour and alignment, measured from the Figma file. The fee row stays
+  right-aligned with its 12 pt gap. Keys a screen doesn't have are ignored with a console warning.
+- The promotion badge (`100%PHIGIAODICH`) is UI and stays. If the new fee isn't fully waived, the screen still says
+  it is: tell the user, and use a screen without the badge where one exists (`ung-luong/ung-luong--1-103538`,
+  `show-promotions-card/ung-luong--1-103620`).
+- Bill-payment screens (THANH TOÁN) show a bill fee and "Tổng tiền phải trả", not the advance fee: don't change them.
+- Look at the rendered PNG at 100%: the new digits must sit on the same baseline as the label.
 
-Screens default to light (`data-theme="light"` on `<html>`). For a dark-mode showcase set
-`data-theme="dark"` in the screen page only; the composition around it stays on its own background.
-`screen-starter.html` uses semantic tokens for surfaces and text, but it was only checked in light mode, and a few
-brand fills (the Midnight balance card, the home indicator) are fixed on purpose: review it before shipping dark. Don't
-mix a light and a dark screen in one duo/trio unless the slide is about dark mode.
+## Updating the screens
+
+When the design file changes: open it in Figma, set a 3× PNG export with suffix `__<flow>__<node-id>` on every
+screen (or select the frames and export), export to a folder, add any new screen to `assets/screens/catalog.json`
+(not the ones under `excluded`), then run:
+
+```bash
+python3 scripts/import_screens.py ~/Downloads/ekko-screens   # convert to WebP, measure money fields, rebuild the index
+python3 scripts/import_screens.py --measure                  # only re-measure after editing catalog.json
+```
+
+The script warns when a money field has no visible text (a hidden row) and skips it.

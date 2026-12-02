@@ -70,6 +70,6 @@ the task. Asset paths inside a skill are relative to that skill's folder.
 | `ekko-design-system` | 302 Figma tokens (CSS / Tailwind / JSON), 60+ component specs, 4,500+ icons, logos, K-Wave lines, brand voice, UI starter |
 | `ekko-slide` | 1920×1080 slide master, 27 editorial layouts, HTML templates, balance check, PDF export, a 27-slide example deck |
 | `ekko-social-post` | Platform sizes and safe zones, 10 post recipes, carousel K-Wave, captions and hashtags, PNG/PDF render script |
-| `ekko-app-mockup` | Ekko phone frames, sample screens at 402×874, drag-and-drop composer, store screenshot templates |
+| `ekko-app-mockup` | Ekko phone frames, the real app screens (Ekko Screens.fig, real UI only), drag-and-drop composer, store screenshot templates |
 | `ekko-motion` | Motion scale and easings, UI micro-interactions, video scenes and safe zones, audio, GSAP/Lottie/Remotion routes |
 | `ekko-ux-writing` | VI/EN glossary, the "not a loan" rule, copy patterns, notifications/SMS/OTP, formatting, lint script |

@@ -1,0 +1,3300 @@
+{
+ "source": "Ekko Screens.fig (Figma), exported 2026-12-02 at 3x",
+ "font": "Bricolage Grotesque, opsz 14, Regular",
+ "screens": [
+  {
+   "file": "on-boarding/start--1-34052",
+   "id": "1:34052",
+   "flow": "ON BOARDING",
+   "figma_name": "Start",
+   "title": "Màn khởi động (logo)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "on-boarding/on-boarding-3--1-34060",
+   "id": "1:34060",
+   "flow": "ON BOARDING",
+   "figma_name": "On-boarding / 3",
+   "title": "Kết nối ngay với công ty của bạn",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "on-boarding/on-boarding-2--1-35278",
+   "id": "1:35278",
+   "flow": "ON BOARDING",
+   "figma_name": "On-boarding / 2",
+   "title": "Chi tiêu hợp lý, tiết kiệm thông minh",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "on-boarding/on-boarding-1--1-39397",
+   "id": "1:39397",
+   "flow": "ON BOARDING",
+   "figma_name": "On-boarding / 1",
+   "title": "Ứng lương linh hoạt, chủ động tài chính",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "register/register-05--1-43915",
+   "id": "1:43915",
+   "flow": "REGISTER",
+   "figma_name": "Register - 05",
+   "title": "Xác thực số điện thoại (nhập OTP)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "register/register-06--1-43923",
+   "id": "1:43923",
+   "flow": "REGISTER",
+   "figma_name": "Register - 06",
+   "title": "Xác thực số điện thoại (đã nhập OTP)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "register/register-07--1-43931",
+   "id": "1:43931",
+   "flow": "REGISTER",
+   "figma_name": "Register - 07",
+   "title": "Thiết lập mật khẩu mới (lỗi xác nhận)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "register/register-17--1-43943",
+   "id": "1:43943",
+   "flow": "REGISTER",
+   "figma_name": "Register - 17",
+   "title": "Thiết lập mật khẩu mới",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "register/register-32--1-43953",
+   "id": "1:43953",
+   "flow": "REGISTER",
+   "figma_name": "Register - 32",
+   "title": "Thiết lập mật khẩu mới",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "register/register-08--1-43963",
+   "id": "1:43963",
+   "flow": "REGISTER",
+   "figma_name": "Register - 08",
+   "title": "Thiết lập mật khẩu mới",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "register/register-43--1-43975",
+   "id": "1:43975",
+   "flow": "REGISTER",
+   "figma_name": "Register - 43",
+   "title": "Xin chào, nhập số điện thoại",
+   "px": [
+    1170,
+    2793
+   ],
+   "pt": [
+    390,
+    931
+   ]
+  },
+  {
+   "file": "register/register-90--1-48102",
+   "id": "1:48102",
+   "flow": "REGISTER",
+   "figma_name": "Register - 90",
+   "title": "Xin chào, số điện thoại + tên công ty",
+   "px": [
+    1170,
+    2985
+   ],
+   "pt": [
+    390,
+    995
+   ]
+  },
+  {
+   "file": "register/register-56--1-52230",
+   "id": "1:52230",
+   "flow": "REGISTER",
+   "figma_name": "Register - 56",
+   "title": "Xin chào, đã nhập số điện thoại",
+   "px": [
+    1170,
+    2793
+   ],
+   "pt": [
+    390,
+    931
+   ]
+  },
+  {
+   "file": "auto-detect-otp/auto-detect-otp--1-101986",
+   "id": "1:101986",
+   "flow": "Auto detect OTP",
+   "figma_name": "Auto detect OTP",
+   "title": "OTP tự điền từ tin nhắn (bàn phím)",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ]
+  },
+  {
+   "file": "auto-detect-otp/auto-detect-otp--1-102013",
+   "id": "1:102013",
+   "flow": "Auto detect OTP",
+   "figma_name": "Auto detect OTP",
+   "title": "OTP tự điền từ tin nhắn (bàn phím)",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ]
+  },
+  {
+   "file": "auto-detect-otp/auto-detect-otp--1-102051",
+   "id": "1:102051",
+   "flow": "Auto detect OTP",
+   "figma_name": "Auto detect OTP",
+   "title": "OTP đã điền",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ]
+  },
+  {
+   "file": "auto-detect-otp/auto-detect-otp--1-102058",
+   "id": "1:102058",
+   "flow": "Auto detect OTP",
+   "figma_name": "Auto detect OTP",
+   "title": "Chờ OTP, gửi lại mã sau 59s",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ]
+  },
+  {
+   "file": "new-otp-ui/auto-detect-otp--1-102088",
+   "id": "1:102088",
+   "flow": "New OTP UI",
+   "figma_name": "Auto detect OTP",
+   "title": "OTP mới: tự điền từ tin nhắn",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ]
+  },
+  {
+   "file": "new-otp-ui/auto-detect-otp--1-102118",
+   "id": "1:102118",
+   "flow": "New OTP UI",
+   "figma_name": "Auto detect OTP",
+   "title": "OTP mới: tự điền từ tin nhắn",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ]
+  },
+  {
+   "file": "new-otp-ui/auto-detect-otp--1-102148",
+   "id": "1:102148",
+   "flow": "New OTP UI",
+   "figma_name": "Auto detect OTP",
+   "title": "OTP mới: tự điền từ tin nhắn",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ]
+  },
+  {
+   "file": "new-otp-ui/auto-detect-otp--1-102178",
+   "id": "1:102178",
+   "flow": "New OTP UI",
+   "figma_name": "Auto detect OTP",
+   "title": "OTP mới: chờ mã, gửi lại sau 59s",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ]
+  },
+  {
+   "file": "new-otp-ui/auto-detect-otp--1-102189",
+   "id": "1:102189",
+   "flow": "New OTP UI",
+   "figma_name": "Auto detect OTP",
+   "title": "OTP mới: tự điền từ tin nhắn",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ]
+  },
+  {
+   "file": "khac/register-101--1-102221",
+   "id": "1:102221",
+   "flow": "Khác",
+   "figma_name": "Register - 101",
+   "title": "Hệ thống đang bảo trì",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "login/login-01--1-102239",
+   "id": "1:102239",
+   "flow": "LOGIN",
+   "figma_name": "Login - 01",
+   "title": "Đăng nhập (nhập mật khẩu)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "login/login-02--1-102248",
+   "id": "1:102248",
+   "flow": "LOGIN",
+   "figma_name": "Login - 02",
+   "title": "Đăng nhập, sai mật khẩu",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "login/login-7--1-102259",
+   "id": "1:102259",
+   "flow": "LOGIN",
+   "figma_name": "Login - 7",
+   "title": "Đăng nhập, đang nhập mật khẩu",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quen-mat-khau/login-3--1-102315",
+   "id": "1:102315",
+   "flow": "QUÊN MẬT KHẨU",
+   "figma_name": "Login - 3",
+   "title": "Đăng nhập, bấm Quên mật khẩu",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quen-mat-khau/login-4--1-102324",
+   "id": "1:102324",
+   "flow": "QUÊN MẬT KHẨU",
+   "figma_name": "Login - 4",
+   "title": "Đăng nhập, hộp xác nhận quên mật khẩu",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quen-mat-khau/register-27--1-102340",
+   "id": "1:102340",
+   "flow": "QUÊN MẬT KHẨU",
+   "figma_name": "Register - 27",
+   "title": "Xác thực số điện thoại (nhập OTP)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quen-mat-khau/register-28--1-102348",
+   "id": "1:102348",
+   "flow": "QUÊN MẬT KHẨU",
+   "figma_name": "Register - 28",
+   "title": "Xác thực số điện thoại (đã nhập OTP)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quen-mat-khau/register-29--1-102356",
+   "id": "1:102356",
+   "flow": "QUÊN MẬT KHẨU",
+   "figma_name": "Register - 29",
+   "title": "Thiết lập mật khẩu mới (lỗi xác nhận)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quen-mat-khau/register-30--1-102368",
+   "id": "1:102368",
+   "flow": "QUÊN MẬT KHẨU",
+   "figma_name": "Register - 30",
+   "title": "Thiết lập mật khẩu mới",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quen-mat-khau/register-31--1-102378",
+   "id": "1:102378",
+   "flow": "QUÊN MẬT KHẨU",
+   "figma_name": "Register - 31",
+   "title": "Thiết lập mật khẩu mới",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "home/home-01--1-102391",
+   "id": "1:102391",
+   "flow": "HOME",
+   "figma_name": "Home - 01",
+   "title": "Trang chủ đầy đủ (cuộn dài): hạn mức 3.000.000đ, chức năng, tin tức",
+   "px": [
+    1170,
+    4497
+   ],
+   "pt": [
+    390,
+    1499
+   ]
+  },
+  {
+   "file": "home/home-22--1-102427",
+   "id": "1:102427",
+   "flow": "HOME",
+   "figma_name": "Home - 22",
+   "title": "Trang chủ, chi tiết hạn mức: đã cấp 6.000.000đ",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "home/home-24--1-102475",
+   "id": "1:102475",
+   "flow": "HOME",
+   "figma_name": "Home - 24",
+   "title": "Trang chủ, chưa được cấp hạn mức (0đ)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "home/home-27--1-102523",
+   "id": "1:102523",
+   "flow": "HOME",
+   "figma_name": "Home - 27",
+   "title": "Trang chủ, hạn mức 0đ, kỳ hạn mức tiếp theo 12/11",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "home/home-43--1-102571",
+   "id": "1:102571",
+   "flow": "HOME",
+   "figma_name": "Home - 43",
+   "title": "Trang chủ, chi tiết hạn mức: đã ứng 3.000.000đ",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "home/home-49--1-102625",
+   "id": "1:102625",
+   "flow": "HOME",
+   "figma_name": "Home - 49",
+   "title": "Trang chủ, hạn mức 3.000.000đ, chức năng (Thanh toán…)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "home/home-50--1-102667",
+   "id": "1:102667",
+   "flow": "HOME",
+   "figma_name": "Home - 50",
+   "title": "Trang chủ, hạn mức 3.000.000đ, chức năng (Đặt đồ ăn…)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "home/home-23--1-102709",
+   "id": "1:102709",
+   "flow": "HOME",
+   "figma_name": "Home - 23",
+   "title": "Trang chủ, khả dụng 3.000.000đ, đã cấp 6.000.000đ",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "home/home-26--1-102757",
+   "id": "1:102757",
+   "flow": "HOME",
+   "figma_name": "Home - 26",
+   "title": "Trang chủ, kỳ hạn mức tiếp theo 12/11",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "home/home-25--1-102805",
+   "id": "1:102805",
+   "flow": "HOME",
+   "figma_name": "Home - 25",
+   "title": "Trang chủ, khả dụng 6.000.000đ, đã cấp 6.000.000đ",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong/ung-luong--1-103538",
+   "id": "1:103538",
+   "flow": "ỨNG LƯƠNG",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương, chưa nhập số tiền",
+   "money": [
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 340,
+     "y": 330,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      340.7,
+      335.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "0đ",
+     "x": 20,
+     "y": 780,
+     "w": 30,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      21.3,
+      787.0,
+      28.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong/ung-luong--1-103547",
+   "id": "1:103547",
+   "flow": "ỨNG LƯƠNG",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương 1.000.000đ, khuyến mãi phí",
+   "money": [
+    {
+     "key": "fee_original",
+     "text": "10.000đ",
+     "x": 276,
+     "y": 330,
+     "w": 52,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#7C7C7C",
+     "bg": "#FFFFFF",
+     "ink": [
+      275.0,
+      335.0,
+      54.0,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 340,
+     "y": 330,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      340.7,
+      335.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "990.000đ",
+     "x": 20,
+     "y": 780,
+     "w": 110,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      21.3,
+      787.0,
+      108.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong/ung-luong--1-103556",
+   "id": "1:103556",
+   "flow": "ỨNG LƯƠNG",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương 1.000.000đ, khuyến mãi phí",
+   "money": [
+    {
+     "key": "fee_original",
+     "text": "10.000đ",
+     "x": 276,
+     "y": 330,
+     "w": 52,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#7C7C7C",
+     "bg": "#FFFFFF",
+     "ink": [
+      275.0,
+      335.0,
+      54.0,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 340,
+     "y": 330,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      340.7,
+      335.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 20,
+     "y": 780,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      20.7,
+      787.0,
+      121.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong/ung-luong--1-103565",
+   "id": "1:103565",
+   "flow": "ỨNG LƯƠNG",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương 1.000.000đ, khuyến mãi phí",
+   "money": [
+    {
+     "key": "fee_original",
+     "text": "10.000đ",
+     "x": 276,
+     "y": 330,
+     "w": 52,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#7C7C7C",
+     "bg": "#FFFFFF",
+     "ink": [
+      275.0,
+      335.0,
+      54.0,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 340,
+     "y": 330,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      340.7,
+      335.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "990.000đ",
+     "x": 20,
+     "y": 780,
+     "w": 110,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      21.3,
+      787.0,
+      108.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong/ung-luong--1-103581",
+   "id": "1:103581",
+   "flow": "ỨNG LƯƠNG",
+   "figma_name": "Ứng lương",
+   "title": "Xác nhận yêu cầu ứng lương",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 282,
+     "y": 271,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      282.7,
+      276.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee_original",
+     "text": "10.000đ",
+     "x": 272,
+     "y": 307,
+     "w": 52,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#7C7C7C",
+     "bg": "#FFFFFF",
+     "ink": [
+      271.0,
+      312.0,
+      54.0,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 336,
+     "y": 307,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      336.7,
+      312.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 232,
+     "y": 395,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      233.3,
+      402.0,
+      121.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong/ung-luong--1-103587",
+   "id": "1:103587",
+   "flow": "ỨNG LƯƠNG",
+   "figma_name": "Ứng lương",
+   "title": "Ứng lương thành công, ủng hộ Ekko",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 282,
+     "y": 251,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      282.7,
+      256.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee_original",
+     "text": "10.000đ",
+     "x": 272,
+     "y": 287,
+     "w": 52,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#7C7C7C",
+     "bg": "#FFFFFF",
+     "ink": [
+      271.0,
+      292.0,
+      54.0,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 336,
+     "y": 287,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      336.7,
+      292.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 232,
+     "y": 375,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      233.3,
+      382.0,
+      121.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2628
+   ],
+   "pt": [
+    390,
+    876
+   ]
+  },
+  {
+   "file": "ung-luong/ung-luong--1-103593",
+   "id": "1:103593",
+   "flow": "ỨNG LƯƠNG",
+   "figma_name": "Ứng lương",
+   "title": "Ứng lương thành công",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 282,
+     "y": 251,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      282.7,
+      256.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 336,
+     "y": 287,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      336.7,
+      292.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 232,
+     "y": 339,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      233.3,
+      346.0,
+      121.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong/login-5--1-103598",
+   "id": "1:103598",
+   "flow": "ỨNG LƯƠNG",
+   "figma_name": "Login - 5",
+   "title": "Xác nhận mật khẩu trước khi ứng",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "ung-luong/login-6--1-103604",
+   "id": "1:103604",
+   "flow": "ỨNG LƯƠNG",
+   "figma_name": "Login - 6",
+   "title": "Xác nhận mật khẩu (đã nhập)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "show-promotions-card/ung-luong--1-103611",
+   "id": "1:103611",
+   "flow": "Show Promotions card",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương, thẻ khuyến mãi",
+   "money": [
+    {
+     "key": "fee_original",
+     "text": "10.000đ",
+     "x": 276,
+     "y": 262,
+     "w": 52,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#7C7C7C",
+     "bg": "#FFFFFF",
+     "ink": [
+      275.0,
+      267.0,
+      54.0,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 340,
+     "y": 262,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      340.7,
+      267.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 20,
+     "y": 780,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      20.7,
+      787.0,
+      121.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "show-promotions-card/ung-luong--1-103620",
+   "id": "1:103620",
+   "flow": "Show Promotions card",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương, thẻ khuyến mãi (chưa nhập)",
+   "money": [
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 340,
+     "y": 262,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      340.7,
+      267.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "0đ",
+     "x": 20,
+     "y": 780,
+     "w": 30,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      21.3,
+      787.0,
+      28.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "khac/ung-luong--1-103950",
+   "id": "1:103950",
+   "flow": "Khác",
+   "figma_name": "Ứng lương",
+   "title": "Ứng lương thành công",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 282,
+     "y": 251,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      282.7,
+      256.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee_original",
+     "text": "10.000đ",
+     "x": 272,
+     "y": 287,
+     "w": 52,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#7C7C7C",
+     "bg": "#FFFFFF",
+     "ink": [
+      271.0,
+      292.0,
+      54.0,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 336,
+     "y": 287,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      336.7,
+      292.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 232,
+     "y": 375,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      233.3,
+      382.0,
+      121.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "lich-su/history--1-104868",
+   "id": "1:104868",
+   "flow": "LỊCH SỬ",
+   "figma_name": "History",
+   "title": "Lịch sử giao dịch (danh sách)",
+   "px": [
+    1170,
+    3093
+   ],
+   "pt": [
+    390,
+    1031
+   ]
+  },
+  {
+   "file": "lich-su/history--1-104879",
+   "id": "1:104879",
+   "flow": "LỊCH SỬ",
+   "figma_name": "History",
+   "title": "Chi tiết: ứng lương thành công",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 282,
+     "y": 419,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      282.7,
+      424.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "0đ",
+     "x": 336,
+     "y": 455,
+     "w": 18,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      336.7,
+      460.0,
+      17.0,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 232,
+     "y": 507,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      233.3,
+      514.0,
+      121.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "lich-su/history--1-104889",
+   "id": "1:104889",
+   "flow": "LỊCH SỬ",
+   "figma_name": "History",
+   "title": "Chi tiết: quà tặng từ Ekko",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "lich-su/history--1-104894",
+   "id": "1:104894",
+   "flow": "LỊCH SỬ",
+   "figma_name": "History",
+   "title": "Chi tiết: ủng hộ cho Ekko",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "lich-su/history--1-104899",
+   "id": "1:104899",
+   "flow": "LỊCH SỬ",
+   "figma_name": "History",
+   "title": "Chi tiết: ứng lương thất bại",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "lich-su/history--1-104904",
+   "id": "1:104904",
+   "flow": "LỊCH SỬ",
+   "figma_name": "History",
+   "title": "Chi tiết: chuyển tiền thất bại",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "empty-screen/home-48--1-104920",
+   "id": "1:104920",
+   "flow": "Empty screen",
+   "figma_name": "Home - 48",
+   "title": "Trang chủ đầy đủ (cuộn dài), chức năng mở rộng",
+   "px": [
+    1170,
+    4497
+   ],
+   "pt": [
+    390,
+    1499
+   ]
+  },
+  {
+   "file": "empty-screen/history--1-104983",
+   "id": "1:104983",
+   "flow": "Empty screen",
+   "figma_name": "History",
+   "title": "Không có lịch sử giao dịch",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "empty-screen/history--1-105004",
+   "id": "1:105004",
+   "flow": "Empty screen",
+   "figma_name": "History",
+   "title": "Không có thông báo",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "bang-cham-cong/bang-cham-cong--1-105202",
+   "id": "1:105202",
+   "flow": "Bảng chấm công",
+   "figma_name": "Bảng chấm công",
+   "title": "Bảng chấm công tháng",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "bang-cham-cong/bang-cham-cong--1-105236",
+   "id": "1:105236",
+   "flow": "Bảng chấm công",
+   "figma_name": "Bảng chấm công",
+   "title": "Lịch làm việc (lịch tháng)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "mascot-support/register-91--1-154933",
+   "id": "1:154933",
+   "flow": "Mascot Support",
+   "figma_name": "Register - 91",
+   "title": "Xin chào + mascot, công ty FTEL",
+   "px": [
+    1170,
+    2847
+   ],
+   "pt": [
+    390,
+    949
+   ]
+  },
+  {
+   "file": "mascot-support/register-92--1-159067",
+   "id": "1:159067",
+   "flow": "Mascot Support",
+   "figma_name": "Register - 92",
+   "title": "Xin chào + mascot, công ty FTEL",
+   "px": [
+    1170,
+    2847
+   ],
+   "pt": [
+    390,
+    949
+   ]
+  },
+  {
+   "file": "mascot-support/register-96--1-163201",
+   "id": "1:163201",
+   "flow": "Mascot Support",
+   "figma_name": "Register - 96",
+   "title": "Xin chào + mascot, nhập tên công ty",
+   "px": [
+    1170,
+    2682
+   ],
+   "pt": [
+    390,
+    894
+   ]
+  },
+  {
+   "file": "mascot-support/register-97--1-167331",
+   "id": "1:167331",
+   "flow": "Mascot Support",
+   "figma_name": "Register - 97",
+   "title": "Xin chào + mascot, nhập số điện thoại",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "mascot-support/register-98--1-171460",
+   "id": "1:171460",
+   "flow": "Mascot Support",
+   "figma_name": "Register - 98",
+   "title": "Xin chào + mascot, tên công ty không bắt buộc",
+   "px": [
+    1170,
+    2682
+   ],
+   "pt": [
+    390,
+    894
+   ]
+  },
+  {
+   "file": "mascot-support/register-99--1-175590",
+   "id": "1:175590",
+   "flow": "Mascot Support",
+   "figma_name": "Register - 99",
+   "title": "Xin chào + mascot, đã nhập số điện thoại",
+   "px": [
+    1170,
+    2682
+   ],
+   "pt": [
+    390,
+    894
+   ]
+  },
+  {
+   "file": "mascot-support/register-100--1-179719",
+   "id": "1:179719",
+   "flow": "Mascot Support",
+   "figma_name": "Register - 100",
+   "title": "Ekko chưa tìm thấy bạn, form hỗ trợ",
+   "px": [
+    1170,
+    3390
+   ],
+   "pt": [
+    390,
+    1130
+   ]
+  },
+  {
+   "file": "thong-bao/history--1-183851",
+   "id": "1:183851",
+   "flow": "THÔNG BÁO",
+   "figma_name": "History",
+   "title": "Thông báo: tuần mới, hạn mức mới",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thong-bao/history--1-183857",
+   "id": "1:183857",
+   "flow": "THÔNG BÁO",
+   "figma_name": "History",
+   "title": "Thông báo: lời mời kết bạn",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thong-bao/history--1-183863",
+   "id": "1:183863",
+   "flow": "THÔNG BÁO",
+   "figma_name": "History",
+   "title": "Thông báo: ứng lương thành công",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thong-bao/history--1-183871",
+   "id": "1:183871",
+   "flow": "THÔNG BÁO",
+   "figma_name": "History",
+   "title": "Thông báo: ứng lương không được duyệt",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thong-bao/history--1-183878",
+   "id": "1:183878",
+   "flow": "THÔNG BÁO",
+   "figma_name": "History",
+   "title": "Thông báo: quà tặng từ Ekko",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thong-bao/history--1-183883",
+   "id": "1:183883",
+   "flow": "THÔNG BÁO",
+   "figma_name": "History",
+   "title": "Chi tiết thông báo: thay đổi quy chế ứng lương",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thong-bao/history--1-183894",
+   "id": "1:183894",
+   "flow": "THÔNG BÁO",
+   "figma_name": "History",
+   "title": "Chi tiết thông báo: yêu cầu ứng lương thành công",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "khac/history--1-183904",
+   "id": "1:183904",
+   "flow": "Khác",
+   "figma_name": "History",
+   "title": "Chi tiết thông báo: yêu cầu ứng lương thành công",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quan-ly-thong-bao/quan-ly-thong-bao--1-183923",
+   "id": "1:183923",
+   "flow": "QUẢN LÝ THÔNG BÁO",
+   "figma_name": "Quản lý thông báo",
+   "title": "Quản lý thông báo (cuộn dài)",
+   "px": [
+    1170,
+    3516
+   ],
+   "pt": [
+    390,
+    1172
+   ]
+  },
+  {
+   "file": "quan-ly-thong-bao/quan-ly-thong-bao--1-183949",
+   "id": "1:183949",
+   "flow": "QUẢN LÝ THÔNG BÁO",
+   "figma_name": "Quản lý thông báo",
+   "title": "Quản lý thông báo",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quan-ly-thong-bao/quan-ly-thong-bao--1-183977",
+   "id": "1:183977",
+   "flow": "QUẢN LÝ THÔNG BÁO",
+   "figma_name": "Quản lý thông báo",
+   "title": "Quản lý thông báo, đã tắt",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quan-ly-thong-bao/home-39--1-183982",
+   "id": "1:183982",
+   "flow": "QUẢN LÝ THÔNG BÁO",
+   "figma_name": "Home - 39",
+   "title": "Trang chủ, dư nợ phí giao dịch 10.000đ",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "quan-ly-thong-bao/profile--1-184037",
+   "id": "1:184037",
+   "flow": "QUẢN LÝ THÔNG BÁO",
+   "figma_name": "Profile",
+   "title": "Cá nhân (cuộn dài)",
+   "px": [
+    1170,
+    3210
+   ],
+   "pt": [
+    390,
+    1070
+   ]
+  },
+  {
+   "file": "quan-ly-thong-bao/ung-luong--1-184104",
+   "id": "1:184104",
+   "flow": "QUẢN LÝ THÔNG BÁO",
+   "figma_name": "Ứng lương",
+   "title": "Chuyển tiền thành công, hộp thoại Lưu ý bật thông báo",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ],
+   "flags": [
+    "dialog-over"
+   ]
+  },
+  {
+   "file": "profile/profile-white-user--1-184117",
+   "id": "1:184117",
+   "flow": "PROFILE",
+   "figma_name": "Profile - White user",
+   "title": "Cá nhân, người dùng chưa liên kết công ty",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "profile/profile-ho-so-nhan-vien--1-184144",
+   "id": "1:184144",
+   "flow": "PROFILE",
+   "figma_name": "Profile - Hồ sơ nhân viên",
+   "title": "Hồ sơ nhân viên",
+   "flags": [
+    "company:ECOPARK"
+   ],
+   "px": [
+    1170,
+    2946
+   ],
+   "pt": [
+    390,
+    982
+   ]
+  },
+  {
+   "file": "profile/profile-log-out--1-184182",
+   "id": "1:184182",
+   "flow": "PROFILE",
+   "figma_name": "Profile - Log out",
+   "title": "Hồ sơ nhân viên, hộp đăng xuất",
+   "flags": [
+    "company:ECOPARK"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "profile/profile--1-184221",
+   "id": "1:184221",
+   "flow": "PROFILE",
+   "figma_name": "Profile",
+   "title": "Cá nhân (cuộn dài)",
+   "px": [
+    1170,
+    3210
+   ],
+   "pt": [
+    390,
+    1070
+   ]
+  },
+  {
+   "file": "profile/profile-thay-doi-ngon-ngu--1-184288",
+   "id": "1:184288",
+   "flow": "PROFILE",
+   "figma_name": "Profile - Thay đổi ngôn ngữ",
+   "title": "Cá nhân, chọn ngôn ngữ",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "profile/profile-doi-mat-khau-mk-cu--1-184370",
+   "id": "1:184370",
+   "flow": "PROFILE",
+   "figma_name": "Profile - Đổi mật khẩu - MK cũ",
+   "title": "Đổi mật khẩu: mật khẩu cũ",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "profile/profile-doi-mat-khau-mk-moi--1-184378",
+   "id": "1:184378",
+   "flow": "PROFILE",
+   "figma_name": "Profile - Đổi mật khẩu - MK mới",
+   "title": "Đổi mật khẩu: mật khẩu mới",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "profile/profile-doi-mat-khau-mk-moi-confirm--1-184388",
+   "id": "1:184388",
+   "flow": "PROFILE",
+   "figma_name": "Profile - Đổi mật khẩu - MK mới - Confirm",
+   "title": "Đổi mật khẩu: xác nhận",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "khac/profile-ho-so-nhan-vien--1-184400",
+   "id": "1:184400",
+   "flow": "Khác",
+   "figma_name": "Profile - Hồ sơ nhân viên",
+   "title": "Hồ sơ nhân viên",
+   "flags": [
+    "company:PERFETTI VAN MELLE"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "chinh-sach-va-dieu-khoan/history--1-184439",
+   "id": "1:184439",
+   "flow": "CHÍNH SÁCH VÀ ĐIỀU KHOẢN",
+   "figma_name": "History",
+   "title": "Chính sách và điều khoản (danh sách phụ lục)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "chinh-sach-va-dieu-khoan/history--1-184448",
+   "id": "1:184448",
+   "flow": "CHÍNH SÁCH VÀ ĐIỀU KHOẢN",
+   "figma_name": "History",
+   "title": "Chính sách và điều khoản (danh sách phụ lục)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "chinh-sach-va-dieu-khoan/history--1-184459",
+   "id": "1:184459",
+   "flow": "CHÍNH SÁCH VÀ ĐIỀU KHOẢN",
+   "figma_name": "History",
+   "title": "Phụ lục hợp đồng (nội dung)",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "chinh-sach-va-dieu-khoan/history--1-184467",
+   "id": "1:184467",
+   "flow": "CHÍNH SÁCH VÀ ĐIỀU KHOẢN",
+   "figma_name": "History",
+   "title": "Phụ lục hợp đồng, đã ký",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "chinh-sach-va-dieu-khoan/history--1-184474",
+   "id": "1:184474",
+   "flow": "CHÍNH SÁCH VÀ ĐIỀU KHOẢN",
+   "figma_name": "History",
+   "title": "Phụ lục hợp đồng, hết hiệu lực",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "chinh-sach-va-dieu-khoan/register-21--1-184481",
+   "id": "1:184481",
+   "flow": "CHÍNH SÁCH VÀ ĐIỀU KHOẢN",
+   "figma_name": "Register - 21",
+   "title": "Xác nhận mật khẩu",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "chinh-sach-va-dieu-khoan/register-22--1-184499",
+   "id": "1:184499",
+   "flow": "CHÍNH SÁCH VÀ ĐIỀU KHOẢN",
+   "figma_name": "Register - 22",
+   "title": "Xác thực Smart OTP",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "cau-hoi-thuong-gap/history--1-184522",
+   "id": "1:184522",
+   "flow": "CÂU HỎI THƯỜNG GẶP",
+   "figma_name": "History",
+   "title": "Câu hỏi thường gặp",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "cau-hoi-thuong-gap/history--1-184534",
+   "id": "1:184534",
+   "flow": "CÂU HỎI THƯỜNG GẶP",
+   "figma_name": "History",
+   "title": "Câu hỏi thường gặp (mở một câu)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "dang-ky-ung-luong/history--1-211857",
+   "id": "1:211857",
+   "flow": "ĐĂNG KÝ ỨNG LƯƠNG",
+   "figma_name": "History",
+   "title": "Phiếu đăng ký ứng lương",
+   "px": [
+    1170,
+    2994
+   ],
+   "pt": [
+    390,
+    998
+   ]
+  },
+  {
+   "file": "dang-ky-ung-luong/home-29--1-211874",
+   "id": "1:211874",
+   "flow": "ĐĂNG KÝ ỨNG LƯƠNG",
+   "figma_name": "Home - 29",
+   "title": "Trang chủ, chưa đủ điều kiện, Đăng ký ứng lương",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "dang-ky-ung-luong/home-30--1-211922",
+   "id": "1:211922",
+   "flow": "ĐĂNG KÝ ỨNG LƯƠNG",
+   "figma_name": "Home - 30",
+   "title": "Trang chủ, chưa đủ điều kiện, Đăng ký ứng lương",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "dang-ky-ung-luong/home-31--1-211972",
+   "id": "1:211972",
+   "flow": "ĐĂNG KÝ ỨNG LƯƠNG",
+   "figma_name": "Home - 31",
+   "title": "Gửi yêu cầu đăng ký thành công",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "gioi-thieu-ban-be/history--1-212024",
+   "id": "1:212024",
+   "flow": "GIỚI THIỆU BẠN BÈ",
+   "figma_name": "History",
+   "title": "Giới thiệu bạn bè: mã giới thiệu",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "gioi-thieu-ban-be/history--1-216167",
+   "id": "1:216167",
+   "flow": "GIỚI THIỆU BẠN BÈ",
+   "figma_name": "History",
+   "title": "Giới thiệu bạn bè: nhập mã",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "gioi-thieu-ban-be/home--1-216173",
+   "id": "1:216173",
+   "flow": "GIỚI THIỆU BẠN BÈ",
+   "figma_name": "Home",
+   "title": "Trang chủ, lối vào giới thiệu bạn bè",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "gioi-thieu-ban-be/home--1-216223",
+   "id": "1:216223",
+   "flow": "GIỚI THIỆU BẠN BÈ",
+   "figma_name": "Home",
+   "title": "Trang chủ, lối vào giới thiệu bạn bè",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "gioi-thieu-ban-be/home--1-216276",
+   "id": "1:216276",
+   "flow": "GIỚI THIỆU BẠN BÈ",
+   "figma_name": "Home",
+   "title": "Trang chủ, lối vào giới thiệu bạn bè",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "gioi-thieu-ban-be/home-51--1-216328",
+   "id": "1:216328",
+   "flow": "GIỚI THIỆU BẠN BÈ",
+   "figma_name": "Home - 51",
+   "title": "Trang chủ, chức năng có Giới thiệu bạn bè",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "phieu-luong/history--1-217019",
+   "id": "1:217019",
+   "flow": "PHIẾU LƯƠNG",
+   "figma_name": "History",
+   "title": "Phiếu lương (danh sách theo tháng)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "phieu-luong/history--1-217028",
+   "id": "1:217028",
+   "flow": "PHIẾU LƯƠNG",
+   "figma_name": "History",
+   "title": "Phiếu lương (danh sách, ẩn số)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "phieu-luong/history--1-217037",
+   "id": "1:217037",
+   "flow": "PHIẾU LƯƠNG",
+   "figma_name": "History",
+   "title": "Chi tiết phiếu lương",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "phieu-luong/history--1-217046",
+   "id": "1:217046",
+   "flow": "PHIẾU LƯƠNG",
+   "figma_name": "History",
+   "title": "Chi tiết phiếu lương (cuộn dài)",
+   "px": [
+    1170,
+    3858
+   ],
+   "pt": [
+    390,
+    1286
+   ]
+  },
+  {
+   "file": "phieu-luong/history--1-217055",
+   "id": "1:217055",
+   "flow": "PHIẾU LƯƠNG",
+   "figma_name": "History",
+   "title": "Chi tiết phiếu lương (thu gọn)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "phieu-luong/history--1-217077",
+   "id": "1:217077",
+   "flow": "PHIẾU LƯƠNG",
+   "figma_name": "History",
+   "title": "Chi tiết phiếu lương: các khoản thu nhập",
+   "px": [
+    1170,
+    2748
+   ],
+   "pt": [
+    390,
+    916
+   ]
+  },
+  {
+   "file": "phieu-luong/history--1-217105",
+   "id": "1:217105",
+   "flow": "PHIẾU LƯƠNG",
+   "figma_name": "History",
+   "title": "Chi tiết phiếu lương (cuộn dài)",
+   "px": [
+    1170,
+    3858
+   ],
+   "pt": [
+    390,
+    1286
+   ]
+  },
+  {
+   "file": "khac/history--1-217159",
+   "id": "1:217159",
+   "flow": "Khác",
+   "figma_name": "History",
+   "title": "Phiếu lương tháng 02/2026 (cuộn dài)",
+   "px": [
+    1170,
+    3963
+   ],
+   "pt": [
+    390,
+    1321
+   ]
+  },
+  {
+   "file": "thay-doi-avatar/profile-ho-so-nhan-vien--1-217193",
+   "id": "1:217193",
+   "flow": "THAY ĐỔI AVATAR",
+   "figma_name": "Profile - Hồ sơ nhân viên",
+   "title": "Hồ sơ nhân viên, đổi ảnh đại diện",
+   "flags": [
+    "company:ECOPARK"
+   ],
+   "px": [
+    1170,
+    2697
+   ],
+   "pt": [
+    390,
+    899
+   ]
+  },
+  {
+   "file": "thay-doi-avatar/profile-ho-so-nhan-vien--1-217230",
+   "id": "1:217230",
+   "flow": "THAY ĐỔI AVATAR",
+   "figma_name": "Profile - Hồ sơ nhân viên",
+   "title": "Hồ sơ nhân viên, chọn ảnh",
+   "flags": [
+    "company:ECOPARK"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217276",
+   "id": "1:217276",
+   "flow": "BỔ SUNG THÔNG TIN",
+   "figma_name": "Thông tin bổ sung",
+   "title": "Hồ sơ nhân viên",
+   "flags": [
+    "company:ECOPARK"
+   ],
+   "px": [
+    1170,
+    2667
+   ],
+   "pt": [
+    390,
+    889
+   ]
+  },
+  {
+   "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217313",
+   "id": "1:217313",
+   "flow": "BỔ SUNG THÔNG TIN",
+   "figma_name": "Thông tin bổ sung",
+   "title": "Thông tin bổ sung (trống)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217319",
+   "id": "1:217319",
+   "flow": "BỔ SUNG THÔNG TIN",
+   "figma_name": "Thông tin bổ sung",
+   "title": "Thông tin bổ sung, chọn giới tính",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217326",
+   "id": "1:217326",
+   "flow": "BỔ SUNG THÔNG TIN",
+   "figma_name": "Thông tin bổ sung",
+   "title": "Thông tin bổ sung, chọn năm sinh",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217331",
+   "id": "1:217331",
+   "flow": "BỔ SUNG THÔNG TIN",
+   "figma_name": "Thông tin bổ sung",
+   "title": "Thông tin bổ sung, đã điền",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217337",
+   "id": "1:217337",
+   "flow": "BỔ SUNG THÔNG TIN",
+   "figma_name": "Thông tin bổ sung",
+   "title": "Thông tin bổ sung, đã điền",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217343",
+   "id": "1:217343",
+   "flow": "BỔ SUNG THÔNG TIN",
+   "figma_name": "Thông tin bổ sung",
+   "title": "Xác nhận thông tin nhân viên",
+   "flags": [
+    "company:ECOPARK"
+   ],
+   "px": [
+    1170,
+    3024
+   ],
+   "pt": [
+    390,
+    1008
+   ]
+  },
+  {
+   "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217351",
+   "id": "1:217351",
+   "flow": "BỔ SUNG THÔNG TIN",
+   "figma_name": "Thông tin bổ sung",
+   "title": "Xác nhận thông tin nhân viên",
+   "flags": [
+    "company:ECOPARK"
+   ],
+   "px": [
+    1170,
+    2916
+   ],
+   "pt": [
+    390,
+    972
+   ]
+  },
+  {
+   "file": "bo-sung-thong-tin/home-35--1-217359",
+   "id": "1:217359",
+   "flow": "BỔ SUNG THÔNG TIN",
+   "figma_name": "Home - 35",
+   "title": "Trang chủ sau khi bổ sung thông tin",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "khac/thong-tin-bo-sung--1-217409",
+   "id": "1:217409",
+   "flow": "Khác",
+   "figma_name": "Thông tin bổ sung",
+   "title": "Xác nhận thông tin nhân viên",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "tin-tuc/tin-tuc--1-217475",
+   "id": "1:217475",
+   "flow": "TIN TỨC",
+   "figma_name": "Tin tức",
+   "title": "Tin tức (danh mục)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "tin-tuc/tin-tuc--1-217496",
+   "id": "1:217496",
+   "flow": "TIN TỨC",
+   "figma_name": "Tin tức",
+   "title": "Bài tin tức",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "tin-tuc/tin-tuc--1-217504",
+   "id": "1:217504",
+   "flow": "TIN TỨC",
+   "figma_name": "Tin tức",
+   "title": "Bài tin tức",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "tin-tuc/tin-tuc--1-217543",
+   "id": "1:217543",
+   "flow": "TIN TỨC",
+   "figma_name": "Tin tức",
+   "title": "Bài tin tức, bình luận",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "tin-tuc/tin-tuc--1-217582",
+   "id": "1:217582",
+   "flow": "TIN TỨC",
+   "figma_name": "Tin tức",
+   "title": "Bài tin tức, bình luận",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "tin-tuc/tin-tuc--1-217631",
+   "id": "1:217631",
+   "flow": "TIN TỨC",
+   "figma_name": "Tin tức",
+   "title": "Người đã thả cảm xúc",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "tin-tuc/tin-tuc--1-217695",
+   "id": "1:217695",
+   "flow": "TIN TỨC",
+   "figma_name": "Tin tức",
+   "title": "Bài tin tức, thả cảm xúc",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "tin-tuc/tin-tuc--1-217735",
+   "id": "1:217735",
+   "flow": "TIN TỨC",
+   "figma_name": "Tin tức",
+   "title": "Bài tin tức, thả cảm xúc",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "tin-tuc/home-40--1-217784",
+   "id": "1:217784",
+   "flow": "TIN TỨC",
+   "figma_name": "Home - 40",
+   "title": "Trang chủ, dư nợ phí giao dịch",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "khac/tin-tuc--1-217837",
+   "id": "1:217837",
+   "flow": "Khác",
+   "figma_name": "Tin tức",
+   "title": "Bài tin tức",
+   "flags": [
+    "lorem"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "khac/tin-tuc--1-217845",
+   "id": "1:217845",
+   "flow": "Khác",
+   "figma_name": "Tin tức",
+   "title": "Bài tin tức (Vinaconex)",
+   "flags": [
+    "company:VINACONEX"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "khac/xac-nhan-dang-ky-trich-no-tu-dong-tu-bidv-01--1-218018",
+   "id": "1:218018",
+   "flow": "Khác",
+   "figma_name": "Xác nhận đăng ký trích nợ tự động từ BIDV 01",
+   "title": "Xác nhận đăng ký trích nợ tự động BIDV",
+   "flags": [
+    "company:ECOPARK"
+   ],
+   "px": [
+    1170,
+    2940
+   ],
+   "pt": [
+    390,
+    980
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-297793",
+   "id": "2:297793",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Thanh toán: hợp đồng thanh toán của bạn",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-297846",
+   "id": "2:297846",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Thanh toán: hóa đơn mới, lịch sử",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-297873",
+   "id": "2:297873",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Tiền điện: chọn nhà cung cấp",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-297906",
+   "id": "2:297906",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Hóa đơn đã lưu",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-297945",
+   "id": "2:297945",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Hóa đơn đã lưu (trống)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-297969",
+   "id": "2:297969",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Điện thoại: chọn nhà cung cấp",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-297991",
+   "id": "2:297991",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Điện thoại: Viettel, chọn mệnh giá",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298036",
+   "id": "2:298036",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Tiền điện: EVN Hà Nội, nhập mã khách hàng",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298063",
+   "id": "2:298063",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Tiền điện: đã nhập mã khách hàng",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298090",
+   "id": "2:298090",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Tiền điện: xác nhận giao dịch",
+   "px": [
+    1170,
+    2634
+   ],
+   "pt": [
+    390,
+    878
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298143",
+   "id": "2:298143",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Tiền điện: xác nhận giao dịch",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298196",
+   "id": "2:298196",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Tiền điện: danh sách nhà cung cấp",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298230",
+   "id": "2:298230",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Tiền điện: chưa có hóa đơn cần thanh toán",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298254",
+   "id": "2:298254",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Xác nhận mật khẩu",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298260",
+   "id": "2:298260",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Xác nhận mật khẩu",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298266",
+   "id": "2:298266",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Xác nhận mật khẩu (đã nhập)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298272",
+   "id": "2:298272",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Xác nhận mật khẩu (đã nhập)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298278",
+   "id": "2:298278",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Kiểm tra trạng thái yêu cầu (tiền điện)",
+   "px": [
+    1170,
+    2748
+   ],
+   "pt": [
+    390,
+    916
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298339",
+   "id": "2:298339",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Kiểm tra trạng thái yêu cầu (tiền điện)",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298400",
+   "id": "2:298400",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Kiểm tra trạng thái yêu cầu (điện thoại)",
+   "px": [
+    1170,
+    2541
+   ],
+   "pt": [
+    390,
+    847
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298449",
+   "id": "2:298449",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Thanh toán thành công",
+   "px": [
+    1170,
+    3021
+   ],
+   "pt": [
+    390,
+    1007
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298510",
+   "id": "2:298510",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Thanh toán thất bại",
+   "px": [
+    1170,
+    2640
+   ],
+   "pt": [
+    390,
+    880
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298552",
+   "id": "2:298552",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Thanh toán thành công (điện thoại)",
+   "px": [
+    1170,
+    2640
+   ],
+   "pt": [
+    390,
+    880
+   ]
+  },
+  {
+   "file": "thanh-toan/thanh-toan--2-298600",
+   "id": "2:298600",
+   "flow": "THANH TOÁN",
+   "figma_name": "Thanh toán",
+   "title": "Lịch sử giao dịch: tất cả, ứng lương, hóa đơn",
+   "px": [
+    1170,
+    3093
+   ],
+   "pt": [
+    390,
+    1031
+   ]
+  },
+  {
+   "file": "thanh-toan/home-52--2-298661",
+   "id": "2:298661",
+   "flow": "THANH TOÁN",
+   "figma_name": "Home - 52",
+   "title": "Trang chủ, chức năng có Thanh toán",
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "file": "ung-luong/ung-luong--1-103575",
+   "id": "1:103575",
+   "title": "Xác nhận yêu cầu ứng lương",
+   "reason": "Shows \"Khoản phải trả\". Not to be used (user rule, 2026-12-02)."
+  },
+  {
+   "file": "lich-su/history--1-104884",
+   "id": "1:104884",
+   "title": "Chi tiết: chuyển tiền thành công",
+   "reason": "Shows \"Khoản phải trả\". Not to be used (user rule, 2026-12-02)."
+  }
+ ]
+}

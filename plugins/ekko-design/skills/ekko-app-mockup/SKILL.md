@@ -1,12 +1,14 @@
 ---
 name: ekko-app-mockup
-description: Present Ekko app screens inside phone frames for marketing, slides, social, landing pages, case studies and App Store / Google Play screenshots. Covers placing and cropping real screenshots (never stretched, status bar kept, real names, phone numbers, bank accounts and amounts replaced with Vietnamese dummy data), building a screen in HTML from Ekko tokens when there is no screenshot, composition recipes (single, duo, trio, tilted, floating cards, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export (browser composer or headless-Chrome script). Ships a generic phone frame (SVG), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
+description: Present Ekko app screens inside phone frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 174 real screens exported from the Ekko app design (Ekko Screens.fig) with an index; mockups may only show these real screens (never invented or edited UI, only the salary-advance fee and net amount may change). Covers placing and cropping screens (never stretched, status bar kept), composition recipes (single, duo, trio, tilted, a floating crop of a real screen, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export (browser composer or headless-Chrome script). Ships a generic phone frame (SVG), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
 ---
 
 # Ekko App Mockup
 
 Ekko's app screens are the product's best ad: they show a worker getting paid today. This skill puts those
 screens into a clean, generic phone frame and composes them for decks, social, the web and the stores.
+The screens themselves are **the real app**: 174 screens exported from the design file *Ekko Screens.fig*, in
+`assets/screens/`, listed in `references/real-screens.md`.
 **Read `ekko-design-system` first** (at least its `SKILL.md` and `references/brand-and-slides.md`): every color,
 font, radius, shadow, logo and K-Wave here comes from it. This skill adds the frame, the layouts and the
 store rules. It never adds new colors.
@@ -19,27 +21,37 @@ store rules. It never adds new colors.
 | A product slide for a deck | `compositions.md`, DS `brand-and-slides.md` (archetype 7) | `slide-product-screens.html` |
 | A social post / story / landing hero | `compositions.md` | `social-post.html` |
 | App Store / Google Play screenshots, feature graphic | `references/store-screenshots.md` | `app-store-screenshot.html`, composer for 1024×500 |
-| A screen to put in the frame, with no screenshot | `references/screen-content.md` | `screen-starter.html` |
-| Anything with a screenshot from a real account | `screen-content.md` › Privacy | |
+| Choosing which app screens to show | `references/real-screens.md` (index), `screen-content.md` | `assets/screens/<file>.webp` |
+| A different salary-advance fee on a screen | `screen-content.md` › Changing the fee | `data-money` in `real-screen.js` |
+| A screenshot the user gives you | `screen-content.md` | `.screen > img` |
 
 ## Step 2: Follow the non-negotiables
 
+0. **Real UI only.** Every app screen in a mockup comes from `assets/screens/` (the real screens from
+   *Ekko Screens.fig*) or from a screenshot the user gave you. Never draw, build, rebuild or "improve" app UI
+   in HTML, canvas, Figma or an image model, and never add UI that the real screens don't have: no extra cards,
+   toasts, badges, buttons, banners or text inside the screen. A floating callout is a **crop of a real screen**
+   (`.float-crop`), not a new card. If no real screen shows what the brief asks for, say so and offer the closest
+   real screen; don't invent one.
+   **The one allowed edit:** the salary-advance fee (phí giao dịch) and the net amount that follows from it
+   (tổng thực nhận), via `data-money` (see `screen-content.md` › Changing the fee). Nothing else.
+   **Never use a screen that shows "Khoản phải trả"** (removed from the skill; see "Không dùng" in `real-screens.md`).
 1. **Use the generic Ekko frame only** (`assets/frames/`). It's drawn from scratch with no maker logo,
    so it is safe for public, paid and store use, and it doesn't date the artwork. Don't paste Apple or
    Samsung marketing device images or mockup-site frames: their licences rarely allow it and they
    go out of date every product cycle.
 2. **Never stretch a screen.** Scale uniformly to cover the 402 × 874 screen and crop. Tall captures keep
    the top (status bar + header) unless the story is lower down. Distortion is what makes mockups look fake.
-3. **Real data never leaves the building.** Before you export, replace names, phone numbers, bank
-   accounts, employee IDs, company names and real amounts with realistic Vietnamese dummy data
-   (`Minh Anh`, `VCB •••• 6868`, `4.400.000đ`). Edit the data, don't blur it. See `screen-content.md`.
+3. **Pick clean screens.** The real screens already use dummy data (Nguyễn Văn Anh, 0987654321). Skip screens
+   flagged `lorem` (placeholder text) and, for public work, `company:…` (a real client's name) unless the user
+   says otherwise. Screenshots from real accounts must not be used publicly: ask for a design export instead.
 4. **Keep the status bar** (clean 9:41, full battery). A screen without one reads as a wireframe.
 5. **Background decides the colors** (headline, italic accent, logo, K-Wave), per the brand rules:
    Jade → Midnight text, Payday Blue accent · Midnight / Payday Blue → White text, Lime accent, Lime logo ·
    White / `bg-secondary` → Base/Black text, Payday Blue accent and logo. No White on Jade, no Lime on white.
 6. **One K-Wave per layout**, behind the phones, entering and leaving off the edges. **One hero phone**
-   per layout; the others support it. **One floating card** at most.
-7. **Shadows come from the DS:** `shadow-xl` under phones, `shadow-lg` under floating cards. No glows, no
+   per layout; the others support it. **One floating crop** of a real screen at most.
+7. **Shadows come from the DS:** `shadow-xl` under phones, `shadow-lg` under a floating crop. No glows, no
    heavy drop shadows. Tilt is subtle: every angle ≤ 15°, or Vietnamese diacritics become unreadable.
 8. **Fonts must load before export:** Bricolage Grotesque (Google Fonts) and Newsreader 60pt italic for the
    one emphasised phrase. Check the PNG: a system-font fallback means the render ran offline or too early.
@@ -71,13 +83,16 @@ It reads the size from `<meta name="ekko:size" content="WxH">`. `--transparent` 
 ```html
 <div class="device" style="--s:.9; left:960px; top:150px">          <!-- 444×910 × --s -->
   <div class="phone"><div class="body" style="--ry:-12deg; --rx:6deg">   <!-- tilt optional -->
-    <div class="screen"><img src="home@3x.png" alt=""></div>           <!-- or an <iframe> of screen-starter.html#home -->
+    <div class="screen" data-real="home/home-49--1-102625"></div>     <!-- a real screen, see references/real-screens.md -->
     <img class="frame" src="../frames/phone-midnight.svg" alt="">
   </div></div>
 </div>
 ```
 
-**C. Figma / Slides / Keynote.** Place `assets/frames/phone-<finish>.svg` on top of the screenshot. Put the
+Load `../screens/screens.js` and `../screens/real-screen.js` on the page; they fill every `.screen[data-real]` and
+`.float-crop[data-real]` (and apply `data-money`). A screenshot from the user goes in as `<img>` instead.
+
+**C. Figma / Slides / Keynote.** Place `assets/frames/phone-<finish>.svg` on top of a real screen (`assets/screens/…webp`). Put the
 screenshot at x 21, y 18 (frame units), 402 × 874, corner radius 56, then scale the group. Use the DS
 `shadow-xl` effect on the group.
 
@@ -88,15 +103,18 @@ clip for screenshots x 19, y 16, 406 × 878, r 58 · body r 74. Finishes: `midni
 **Shipping a template:** templates link the sibling skill's files
 (`../../../ekko-design-system/assets/tokens/ekko-tokens.css`, logos, K-Wave). When you hand files to someone,
 copy `ekko-tokens.css` **and** `fonts/` (side by side, as `tokens/` + `fonts/`), the logo SVGs, `../frames/`,
-`mockup.css` and `screen-starter.html` next to the page and fix the paths. Each template says so in a comment.
+`mockup.css` and the `../screens/` folder (the WebP files you use, `screens.js`, `real-screen.js`) next to the page
+and fix the paths. Each template says so in a comment.
 
 ## Step 4: Check before you deliver
 
 - [ ] Frame is the generic Ekko frame; one finish for the whole layout/series
 - [ ] Screens are cover-fitted, not stretched; status bar present; corners clipped cleanly by the frame
-- [ ] No real personal data: names, phones, bank accounts, IDs, company names, real amounts all dummy
+- [ ] Every screen is a real one from `assets/screens/` (or the user's screenshot); no drawn or added UI
+- [ ] Only the fee and the amounts that follow from it changed (`data-money`); the numbers add up
+- [ ] No `lorem` screens; no `company:…` screens in public work without the user's OK
 - [ ] Background, headline, accent, logo and K-Wave colors follow the table (`compositions.md`)
-- [ ] One hero phone, one K-Wave, at most one floating card; tilt ≤ 15°
+- [ ] One hero phone, one K-Wave, at most one floating crop; tilt ≤ 15°
 - [ ] Headline in Bricolage with one Newsreader 60pt italic phrase; Vietnamese diacritics not clipped
 - [ ] Official logo SVG, official color, clear space kept, ≥ 80 px wide
 - [ ] Exact output size (and 2× for slides/social when asked); store PNGs opaque (no alpha)
@@ -110,18 +128,24 @@ SKILL.md                          ← you are here
 references/
   compositions.md                 frame geometry, finishes, layout recipes, background/logo/K-Wave table, sizes
   store-screenshots.md            App Store + Google Play sizes (Dec 2026), series & caption rules, v1 → v2 note
-  screen-content.md               screenshot placement/cropping, privacy & dummy data, HTML-built screens
+  real-screens.md                 GENERATED index of the 174 real screens (flow, what it shows, flags, money)
+  screen-content.md               real-UI rule, choosing/cropping screens, changing the fee
 assets/
+  screens/<flow>/<name>--<id>.webp  174 real app screens, 3x lossless WebP (from Ekko Screens.fig)
+  screens/catalog.json            source list: Figma node id, flow, title, flags, money fields
+  screens/screens.js              GENERATED data for real-screen.js
+  screens/real-screen.js          fills .screen / .float-crop with real screens; data-money changes the fee
+  screens/composer-defaults.js    GENERATED 2 real screens (data URIs) shown in the composer
   frames/phone-<finish>[-pill].svg  generic phone frames (midnight, black, silver, payday-blue)
   frames/frames.js                same frames + geometry for the composer (inline, so canvas export works offline)
   templates/mockup-composer.html  drag-and-drop composer → PNG (canvas)
   templates/slide-product-screens.html  1920×1080 product slide (archetype 7)
   templates/social-post.html      1080×1350 social post, tilted phone
   templates/app-store-screenshot.html   1290×2796 store series (#1–#3), renders other store sizes with --size
-  templates/screen-starter.html   402×874 sample screens (#home, #withdraw, #success) from DS tokens
-  templates/mockup.css            shared phone / floating card / background classes
+  templates/mockup.css            shared phone / floating crop / background classes
   previews/*.jpg                  what the templates and frames look like
 scripts/
   render.py                       HTML → PNG/JPG at exact size and 2× via headless Chrome (stdlib only)
   build_frames.py                 regenerates the frame SVGs and frames.js
+  import_screens.py               imports a new Figma export of Ekko Screens.fig (WebP, measure money fields, index)
 ```

@@ -40,8 +40,10 @@ Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
   (`scripts/export-pptx/`, hướng dẫn trong `references/canva-export.md`).
 - **`ekko-social-post`**: kích thước & vùng an toàn từng nền tảng, công thức 10 dạng post, K-Wave chạy liền qua carousel,
   hashtag pill, line text, copy & hashtag theo giọng Ekko. 5 template HTML + `scripts/render.py` xuất PNG/PDF đúng kích thước.
-- **`ekko-app-mockup`**: khung điện thoại riêng của Ekko (4 màu, không dùng hình thiết bị có bản quyền), màn hình mẫu 402×874
-  dựng từ token, công cụ **mockup composer** (kéo thả ảnh chụp màn hình → xuất PNG), template slide/social/App Store (brand v2).
+- **`ekko-app-mockup`**: khung điện thoại riêng của Ekko (4 màu, không dùng hình thiết bị có bản quyền), **172 màn hình thật**
+  xuất từ file thiết kế *Ekko Screens.fig* kèm danh mục tra cứu. Mockup **chỉ dùng UI thật**: không vẽ, không thêm, không sửa UI;
+  chỉ được đổi phí ứng lương (tổng thực nhận tính lại theo); không dùng màn hình có "Khoản phải trả". Có công cụ
+  **mockup composer** (kéo thả màn hình → xuất PNG), template slide/social/App Store (brand v2).
 - **`ekko-motion`**: thang chuyển động đề xuất (thời lượng, easing CSS + GSAP), hoạt ảnh UI, cảnh video (intro, "Bước 1/4", outro
   "Có Ekko là Ok!"), vùng an toàn Reels/TikTok, âm thanh (-14 LUFS, nhạc có bản quyền), mẫu kịch bản voice, demo GSAP 1920×1080.
 - **`ekko-ux-writing`**: bảng thuật ngữ lấy từ app thật (ứng lương, hạn mức, kỳ lương…), quy tắc "không phải khoản vay",

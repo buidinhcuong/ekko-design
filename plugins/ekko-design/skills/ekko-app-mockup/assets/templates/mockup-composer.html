@@ -10,11 +10,13 @@
   Works offline (file:// is fine) except Google Fonts: Bricolage Grotesque needs a connection the first time.
 
   Depends on: ../frames/frames.js (frame SVGs + geometry, inline so canvas export is never "tainted")
+              ../screens/composer-defaults.js (2 real Ekko screens shown before you drop your own, as data URIs)
               ekko-tokens.css (UI + every canvas color is read from the DS CSS variables)
   Shipping: copy ekko-tokens.css + fonts/ (side by side) and frames.js next to this file and fix the 2 paths.
 -->
 <link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
 <script src="../frames/frames.js"></script>
+<script src="../screens/composer-defaults.js"></script>
 <style>
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -111,7 +113,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
   </header>
   <section>
     <h1>Đặt màn hình app vào <em>khung điện thoại</em></h1>
-    <p class="lead">Thả ảnh chụp màn hình vào (tối đa 3 ảnh), hoặc dán <kbd>⌘ V</kbd> / <kbd>Ctrl V</kbd>. Chọn bố cục, khổ ảnh, nền và tiêu đề rồi tải PNG. Nhớ thay tên, số điện thoại, số tài khoản và số tiền thật bằng dữ liệu mẫu trước khi xuất.</p>
+    <p class="lead">Thả ảnh chụp màn hình vào (tối đa 3 ảnh), hoặc dán <kbd>⌘ V</kbd> / <kbd>Ctrl V</kbd>. Chọn bố cục, khổ ảnh, nền và tiêu đề rồi tải PNG. Chỉ dùng màn hình thật của app (thư mục <code>assets/screens</code>), không vẽ thêm hay sửa UI.</p>
   </section>
 
   <div class="main">
@@ -137,7 +139,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
         </div>
         <input class="vh" type="file" id="file" accept="image/*" multiple>
         <div class="shots" id="shots"></div>
-        <span class="hint" id="shots-hint">Chưa có ảnh: đang dùng màn hình mẫu dựng bằng token Ekko.</span>
+        <span class="hint" id="shots-hint">Chưa có ảnh: đang dùng 2 màn hình thật của app Ekko.</span>
       </div>
 
       <div class="opt">
@@ -199,10 +201,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
         <div class="checks">
           <label class="check"><input type="checkbox" id="o-logo">Logo</label>
           <label class="check"><input type="checkbox" id="o-wave">K-Wave</label>
-          <label class="check"><input type="checkbox" id="o-toast">Thẻ nổi</label>
         </div>
-        <input type="text" id="toast-title" placeholder="Ứng lương thành công">
-        <input type="text" id="toast-sub" placeholder="+1.000.000đ đã về tài khoản">
       </div>
 
       <div class="opt">
@@ -259,7 +258,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
 
   const defaults = { layout: 'single', size: 'portrait', bg: 'jade', finish: 'midnight', camera: 'punch', scale: '1',
     headline: 'Nhận lương\n*linh hoạt*', subline: 'Vì bạn xứng đáng hưởng thụ thành quả lao động của mình!',
-    logo: true, wave: true, toast: false, toastTitle: 'Ứng lương thành công', toastSub: '+1.000.000đ đã về tài khoản' };
+    logo: true, wave: true };
   const opts = { ...defaults };
   try { Object.assign(opts, JSON.parse(localStorage.getItem('ekko-mockup-composer-v1') || '{}')); } catch {}
   const save = () => { try { localStorage.setItem('ekko-mockup-composer-v1', JSON.stringify(opts)); } catch {} };
@@ -281,60 +280,9 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
     } catch {}
   })();
 
-  // ---------- sample screens (drawn with DS tokens, 402×874 @3x) ----------
-  function sample(kind) {
-    const S = 3, W = 402 * S, H = 874 * S, cv = document.createElement('canvas');
-    cv.width = W; cv.height = H;
-    const x = cv.getContext('2d'); x.scale(S, S);
-    const F = (w, s) => `${w} ${s}px "Bricolage Grotesque", system-ui, sans-serif`;
-    const rr = (X, Y, w, h, r, fill) => { x.beginPath(); x.roundRect(X, Y, w, h, r); x.fillStyle = fill; x.fill(); };
-    const t = (s, X, Y, font, fill, align = 'left') => { x.font = font; x.fillStyle = fill; x.textAlign = align; x.fillText(s, X, Y); };
-    const g9 = tok('--grey-900', '#141414'), g6 = tok('--grey-600', '#5E5E5E'), g4 = tok('--grey-400', '#A5A5A5'), wh = tok('--base-white', '#FFFFFF'),
-      blue = tok('--payday-blue-500', '#3E58F1'), b50 = tok('--payday-blue-50', '#EDF0FE'), mid = tok('--ekko-midnight', '#00034F');
-    x.fillStyle = kind === 'success' ? wh : tok('--grey-100', '#F5F5F5'); x.fillRect(0, 0, 402, 874);
-    t('9:41', 40, 34, F(600, 17), g9);
-    if (kind === 'success') {
-      x.beginPath(); x.arc(201, 150, 40, 0, 7); x.fillStyle = tok('--success-50', '#F4FBEA'); x.fill();
-      x.beginPath(); x.arc(201, 150, 28, 0, 7); x.fillStyle = tok('--success-500', '#7CC731'); x.fill();
-      x.strokeStyle = wh; x.lineWidth = 3; x.lineCap = 'round'; x.lineJoin = 'round';
-      x.beginPath(); x.moveTo(189, 151); x.lineTo(197, 159); x.lineTo(214, 141); x.stroke();
-      t('Ứng lương thành công', 201, 232, F(600, 22), g9, 'center');
-      t('1.000.000đ', 201, 282, F(600, 32), blue, 'center');
-      t('Tiền đã về tài khoản của bạn', 201, 312, F(400, 14), g6, 'center');
-      rr(20, 340, 362, 176, 24, tok('--grey-100', '#F5F5F5'));
-      [['Mã yêu cầu', 'EK2612A4F7'], ['Thời gian', '05/12/2026 · 09:41'], ['Tài khoản nhận', 'VCB •••• 6868'], ['Phí giao dịch', '0đ']].forEach(([k, v], i) => {
-        t(k, 36, 376 + i * 38, F(400, 14), g6); t(v, 366, 376 + i * 38, F(500, 14), g9, 'right'); });
-      rr(20, 762, 362, 48, 18, blue); t('Về trang chủ', 201, 792, F(500, 16), wh, 'center');
-    } else {
-      x.beginPath(); x.arc(42, 92, 22, 0, 7); x.fillStyle = tok('--jade-200', '#AEDFDA'); x.fill();
-      t('MA', 42, 98, F(600, 15), mid, 'center');
-      t('Chào buổi sáng,', 76, 86, F(400, 14), g6); t('Minh Anh', 76, 108, F(600, 18), g9);
-      rr(20, 130, 362, 52, 16, wh); t('Dự án Sao Mai', 36, 162, F(500, 16), g9);
-      rr(20, 194, 362, 232, 24, mid);
-      t('Có thể ứng ngay · Kỳ lương T12', 40, 228, F(400, 14), tok('--payday-blue-200', '#BCC6F8'));
-      t('4.400.000đ', 40, 272, F(600, 32), wh);
-      rr(40, 296, 322, 48, 18, blue); t('+  Ứng lương', 201, 326, F(500, 16), wh, 'center');
-      rr(40, 362, 322, 8, 4, tok('--payday-blue-800', '#192465')); rr(40, 362, 206, 8, 4, tok('--payday-blue-400', '#6076EE')); rr(40, 362, 64, 8, 4, tok('--lime-500', '#B3F42C'));
-      [['Đã ứng', '2.000.000đ'], ['Đã cấp', '6.400.000đ'], ['Hạn mức', '10.000.000đ']].forEach(([k, v], i) => {
-        t(k, 40 + i * 108, 392, F(400, 12), tok('--payday-blue-200', '#BCC6F8')); t(v, 40 + i * 108, 410, F(500, 12), wh); });
-      t('Chức năng', 20, 466, F(600, 18), g9);
-      rr(20, 482, 362, 104, 24, wh);
-      ['Thanh toán', 'Chuyển tiền', 'Chấm công', 'Giới thiệu'].forEach((s, i) => {
-        const cx = 20 + 45 + i * 90.6; x.beginPath(); x.arc(cx, 522, 24, 0, 7); x.fillStyle = b50; x.fill(); t(s, cx, 570, F(400, 12), g9, 'center'); });
-      t('Lịch sử giao dịch', 20, 626, F(600, 18), g9); t('Xem tất cả', 382, 626, F(400, 14), blue, 'right');
-      rr(20, 642, 362, 136, 24, wh);
-      [['Ứng lương', '09:41 hôm nay', '+1.000.000đ'], ['Thanh toán tiền điện', 'Hôm qua', '−356.000đ']].forEach(([a, b, v], i) => {
-        const y = 642 + 16 + i * 60; x.beginPath(); x.arc(56, y + 24, 20, 0, 7); x.fillStyle = tok('--grey-50', '#FBFBFB'); x.fill();
-        t(a, 88, y + 20, F(500, 14), g9); t(b, 88, y + 38, F(400, 12), g4);
-        t(v, 366, y + 30, F(600, 14), v.startsWith('+') ? tok('--success-600', '#629C28') : g9, 'right'); });
-      x.fillStyle = wh; x.fillRect(0, 786, 402, 88);
-      ['Trang chủ', 'Lịch sử', '', 'Học tập', 'Cá nhân'].forEach((s, i) => { if (s) t(s, 40 + i * 80.5, 830, F(i ? 400 : 600, 12), i ? g4 : blue, 'center'); });
-      x.beginPath(); x.arc(201, 790, 28, 0, 7); x.fillStyle = blue; x.fill(); t('+', 201, 800, F(400, 30), wh, 'center');
-    }
-    rr(134, 861, 134, 5, 3, g9);
-    return loadImg(cv.toDataURL('image/png'));
-  }
-  const samples = fontsReady.then(() => Promise.all([sample('home'), sample('success')]));
+  // ---------- default screens: real Ekko screens from "Ekko Screens.fig" (../screens/composer-defaults.js) ----------
+  // Shown until the user drops their own screenshots. Never draw app UI here: only real exported screens.
+  const samples = Promise.all((window.EKKO_COMPOSER_DEFAULTS || []).map(loadImg));
 
   // ---------- geometry ----------
   const FW = P.width, FH = P.height, SCR = P.screen, CLIP = P.clip, BODY = P.body;
@@ -405,20 +353,6 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
     });
   }
 
-  function drawToast(ctx, x, y, k) {
-    const w = 300 * k, h = 66 * k;
-    withShadow(ctx, '--shadow-lg', k, () => { ctx.beginPath(); ctx.roundRect(x, y, w, h, 24 * k); ctx.fillStyle = tok('--base-white', '#FFFFFF'); ctx.fill(); });
-    ctx.beginPath(); ctx.roundRect(x + .5 * k, y + .5 * k, w - k, h - k, 23.5 * k); ctx.strokeStyle = tok('--grey-200', '#ECECEC'); ctx.lineWidth = k; ctx.stroke();
-    const cx = x + 36 * k, cy = y + h / 2;
-    ctx.beginPath(); ctx.arc(cx, cy, 20 * k, 0, 7); ctx.fillStyle = tok('--success-500', '#7CC731'); ctx.fill();
-    ctx.strokeStyle = tok('--base-white', '#FFFFFF'); ctx.lineWidth = 2.4 * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(cx - 8 * k, cy + .5 * k); ctx.lineTo(cx - 2.5 * k, cy + 6 * k); ctx.lineTo(cx + 8.5 * k, cy - 6 * k); ctx.stroke();
-    ctx.textAlign = 'left';
-    ctx.font = `600 ${16 * k}px "Bricolage Grotesque", system-ui, sans-serif`; ctx.fillStyle = tok('--grey-900', '#141414');
-    ctx.fillText(opts.toastTitle || defaults.toastTitle, x + 68 * k, y + 29 * k, w - 80 * k);
-    ctx.font = `400 ${14 * k}px "Bricolage Grotesque", system-ui, sans-serif`; ctx.fillStyle = tok('--grey-600', '#5E5E5E');
-    ctx.fillText(opts.toastSub || '', x + 68 * k, y + 49 * k, w - 80 * k);
-  }
 
   // ---------- render ----------
   async function render(scale = 1) {
@@ -496,13 +430,6 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
       await drawPhone(ctx, shot.img, shot.align, x, y, k, frame);
       if (ph.slot === 0) front = { x, y, k };
     }
-    // Floating toast, pulled out of the front phone (shadow-lg)
-    if (opts.toast && front) {
-      const tk = front.k * 1.25;
-      let tx = front.x - 40 * tk, ty = front.y + FH * front.k * .58;
-      tx = Math.max(8, Math.min(tx, W - 308 * tk)); ty = Math.min(ty, H - 80 * tk);
-      drawToast(ctx, tx, ty, tk);
-    }
     return cv;
   }
 
@@ -521,17 +448,15 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
   function syncControls() {
     document.querySelectorAll('[data-opt]').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(String(opts[g.dataset.opt]) === b.dataset.v))));
     $('#headline').value = opts.headline; $('#subline').value = opts.subline;
-    $('#o-logo').checked = opts.logo; $('#o-wave').checked = opts.wave; $('#o-toast').checked = opts.toast;
-    $('#toast-title').value = opts.toastTitle; $('#toast-sub').value = opts.toastSub;
-    $('#toast-title').hidden = $('#toast-sub').hidden = !opts.toast;
+    $('#o-logo').checked = opts.logo; $('#o-wave').checked = opts.wave;
   }
   document.querySelectorAll('[data-opt]').forEach(g => g.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     opts[g.dataset.opt] = b.dataset.v; save(); syncControls(); refresh();
   }));
-  [['#headline', 'headline'], ['#subline', 'subline'], ['#toast-title', 'toastTitle'], ['#toast-sub', 'toastSub']].forEach(([s, k]) =>
+  [['#headline', 'headline'], ['#subline', 'subline']].forEach(([s, k]) =>
     $(s).addEventListener('input', (e) => { opts[k] = e.target.value; save(); refresh(); }));
-  [['#o-logo', 'logo'], ['#o-wave', 'wave'], ['#o-toast', 'toast']].forEach(([s, k]) =>
+  [['#o-logo', 'logo'], ['#o-wave', 'wave']].forEach(([s, k]) =>
     $(s).addEventListener('change', (e) => { opts[k] = e.target.checked; save(); syncControls(); refresh(); }));
 
   const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -548,7 +473,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
           ${wide ? '<span class="hint warn">Ảnh rộng hơn màn hình: hai bên sẽ bị cắt</span>' : ''}</div></div>
         <button class="btn btn-clear" type="button" data-remove="${i}" aria-label="Xoá ảnh ${i + 1}">Xoá</button></div>`;
     }).join('');
-    $('#shots-hint').textContent = shots.length ? (shots.length < { single: 1, duo: 2, trio: 3 }[opts.layout] ? 'Máy còn thiếu ảnh sẽ dùng màn hình mẫu.' : 'Ảnh 1 là máy phía trước.') : 'Chưa có ảnh: đang dùng màn hình mẫu dựng bằng token Ekko.';
+    $('#shots-hint').textContent = shots.length ? (shots.length < { single: 1, duo: 2, trio: 3 }[opts.layout] ? 'Máy còn thiếu ảnh sẽ dùng màn hình thật mặc định.' : 'Ảnh 1 là máy phía trước.') : 'Chưa có ảnh: đang dùng 2 màn hình thật của app Ekko.';
   }
   $('#shots').addEventListener('click', (e) => {
     const rm = e.target.closest('[data-remove]');

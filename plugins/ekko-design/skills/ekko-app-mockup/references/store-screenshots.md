@@ -72,10 +72,9 @@ Logo at (114, 190), 300 wide · headline at x 114, y 420 · subline at y 820 · 
 
 ## Workflow
 
-1. Get the screens: export the real frames from Figma ("[Ekko UI] - User Interface", 402 × 874) at 3×
-   (1206 × 2622), or build them in HTML (`screen-starter.html`). Apply `screen-content.md`: dummy data,
-   clean status bar (9:41, full battery, full signal).
-2. Put each screen in `app-store-screenshot.html` (replace the iframe `src` mapping or use `<img>`).
+1. Pick the screens from `real-screens.md` (real app screens from Ekko Screens.fig, 3×). Never build or draw a
+   screen. Apply `screen-content.md` (no `lorem` / `company:` screens, nothing with "Khoản phải trả").
+2. Put each screen in `app-store-screenshot.html` (edit the `SCREENS` map of `data-real` files).
 3. Render every size from the one design (it scales uniformly, never stretches):
 
 ```bash

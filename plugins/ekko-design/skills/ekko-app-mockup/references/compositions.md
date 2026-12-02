@@ -59,15 +59,15 @@ All positions below are for the native frame (444 × 910) and are multiplied by 
 | **Duo, staggered** | Back phone at (0, 0), front phone at (+275, +64), same scale. Front = the hero screen | Before/after, two steps of a flow |
 | **Trio** | Centre phone front at (270, 0) scale 1; side phones scale 0.86 at y +103, behind | Overviews ("3 bước để ứng lương") |
 | **Tilted** | `perspective(2400px) rotateY(-10…-14deg) rotateX(4…6deg) rotateZ(0…2deg)` on `.body` | One hero phone on social / landing hero. Keep every angle ≤ 15°: steeper tilts make Vietnamese text unreadable |
-| **Phone + floating card** | A toast (`shadow-lg`, r24, `bg-primary`, `border-secondary`) or balance card, 1.2–1.3× app scale, overlapping the phone edge by ~40 pt | To call out the moment that matters ("Ứng lương thành công") |
+| **Phone + floating crop** | A crop of a real screen (`.float-crop`: the success header, the limit card), `shadow-lg`, r20–24, 1.2–1.3× app scale, overlapping the phone edge by ~40 pt | To call out the moment that matters ("Ứng lương thành công") |
 | **Phone bleeding off the bottom** | Phone top at ~45% of the height, bottom runs off the edge | Store screenshots, stories, tall social |
 | **Phone + headline (slide)** | Archetype 7: Jade or `bg-secondary`, header row, phones in the right half, title 60/68 Medium + 24/32 Light body bottom-left | Product slides in decks |
 
 Rules that keep these readable:
 - **One hero.** In a duo/trio the front/centre phone carries the message; the others support it.
 - **Show real flows in order.** Left → right / back → front follows the user's path through the app.
-- **Floating cards repeat what is on the screen** (a toast, the balance), at app scale × 1.2–1.3. Use one
-  per layout. Don't invent UI that the app doesn't have.
+- **A floating callout is a crop of a real screen** (`.float-crop`), at app scale × 1.2–1.3. Use one per layout.
+  Never draw a card, toast or badge: only real UI from `assets/screens/` (see `screen-content.md`).
 - **Glass icons** (Brand Guideline Figma, "◆ Band Itendity" page, node `3728:4583`) may float around a phone
   as decoration in marketing pieces. They live only in Figma: export them from there, don't redraw them.
 - Never rotate, skew or recolor the frame beyond the finishes above. Never put a phone on its side unless the
@@ -110,11 +110,11 @@ Logo: primary logo top-left (or the symbol in the slide header row), ≥ 80 px w
 
 | File | What |
 |---|---|
-| `mockup-composer.html` | Browser tool: drop screenshots → frame, layout, size, background, headline, logo, K-Wave, toast → PNG (canvas, 1×/2×) |
-| `slide-product-screens.html` | 1920 × 1080 archetype 7, duo + toast on Jade |
-| `social-post.html` | 1080 × 1350, tilted phone on Payday Blue + K-Wave + toast |
+| `mockup-composer.html` | Browser tool: drop real screens → frame, layout, size, background, headline, logo, K-Wave → PNG (canvas, 1×/2×) |
+| `slide-product-screens.html` | 1920 × 1080 archetype 7, duo of real screens + a floating crop on Jade |
+| `social-post.html` | 1080 × 1350, tilted phone on Payday Blue + K-Wave + a floating crop |
 | `app-store-screenshot.html` | 1290 × 2796 series (`#1`…`#3`) |
-| `screen-starter.html` | The 402 × 874 sample screens (`#home`, `#withdraw`, `#success`) used inside the frames |
-| `mockup.css` | Shared phone / floating-card / background classes |
+| `mockup.css` | Shared phone / floating-crop / background classes |
+| `../screens/real-screen.js` | Fills `.screen` / `.float-crop` with real screens; `data-money` changes the fee |
 
 Previews of each are in `assets/previews/`.

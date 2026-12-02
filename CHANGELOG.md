@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.0 (2026-12-02)
+
+- **Mockups use the real app only.** `ekko-app-mockup` now ships 172 real screens exported at 3× from the design file
+  *Ekko Screens.fig* (`assets/screens/`, lossless WebP) with an index (`references/real-screens.md`: flow, what each
+  screen shows, flags for placeholder text and client names).
+- New rule: never draw, add or edit app UI. The only allowed change is the salary-advance fee and the net amount
+  (`data-money` in `real-screen.js`, which redraws the number in the screen's own font, size and colour).
+  Screens that show "Khoản phải trả" are excluded.
+- Removed the token-built sample screens (`screen-starter.html`) and the drawn toast / chip cards. Floating callouts
+  are now crops of a real screen (`.float-crop`). The composer starts with real screens and no longer draws a card.
+- Templates (slide, social, App Store) use real screens. `scripts/import_screens.py` imports a new Figma export.
+
 ## 1.6.0 (2026-12-02)
 
 - **Works beyond Claude.** One-line installers for Codex, Gemini CLI, Cursor and GitHub Copilot

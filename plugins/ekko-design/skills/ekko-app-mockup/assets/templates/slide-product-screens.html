@@ -6,14 +6,17 @@
 <title>Ekko slide: product screens (1920×1080)</title>
 <!--
   Slide archetype 7 "Product screens" (ekko-design-system references/brand-and-slides.md):
-  Jade background, header row, two staggered phones + one floating toast, 1–2 lines of copy.
+  Jade background, header row, two staggered phones + one floating crop of a real screen, 1–2 lines of copy.
+  Screens are the real app (../screens, index in references/real-screens.md). Never draw or invent UI.
   Render:  python3 ../../scripts/render.py slide-product-screens.html --scale 2
-  Swap a screen: replace an <iframe> with <img src="your-screenshot.png" alt=""> (cover-fit, top aligned).
+  Swap a screen: change data-real to another file from references/real-screens.md (cover-fit, top aligned).
   Shipping: copy ekko-tokens.css + fonts/ (side by side), the logo/K-Wave SVGs, ../frames/*.svg,
-  mockup.css and screen-starter.html next to your file, then fix the paths below.
+  mockup.css and ../screens/ (WebP + screens.js + real-screen.js) next to your file, then fix the paths below.
 -->
 <link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
 <link rel="stylesheet" href="mockup.css">
+<script src="../screens/screens.js"></script>
+<script src="../screens/real-screen.js"></script>
 <style>
   html, body { width: 1920px; height: 1080px; }
   .canvas { width: 1920px; height: 1080px; }
@@ -43,25 +46,22 @@
 
   <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Ekko</span><span>Dec 2026</span><span>Sản phẩm</span><span>Ứng lương</span><span class="num">07</span></header>
 
-  <!-- Back phone: request screen -->
+  <!-- Back phone: confirm the request -->
   <div class="device" style="--s:.9; left:960px; top:150px">
     <div class="phone"><div class="body">
-      <div class="screen"><iframe src="screen-starter.html#withdraw" title="Màn hình yêu cầu ứng lương" scrolling="no"></iframe></div>
+      <div class="screen" data-real="ung-luong/ung-luong--1-103581" aria-label="Màn hình xác nhận yêu cầu ứng lương"></div>
       <img class="frame" src="../frames/phone-midnight.svg" alt="">
     </div></div>
   </div>
   <!-- Front phone: home -->
   <div class="device" style="--s:.9; left:1336px; top:214px">
     <div class="phone"><div class="body">
-      <div class="screen"><iframe src="screen-starter.html#home" title="Màn hình trang chủ" scrolling="no"></iframe></div>
+      <div class="screen" data-real="home/home-49--1-102625" aria-label="Màn hình trang chủ"></div>
       <img class="frame" src="../frames/phone-midnight.svg" alt="">
     </div></div>
   </div>
-  <!-- Floating toast pulled out of the screen (shadow-lg) -->
-  <div class="float" style="--s:1.3; left:1150px; top:760px">
-    <div class="toast"><span class="ok"><svg viewBox="0 0 24 24" fill="none"><path d="M19 6.5L8.5 17.5L5 14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
-      <div><b>Ứng lương thành công</b><span>+1.000.000đ đã về tài khoản</span></div></div>
-  </div>
+  <!-- Floating callout = a crop of a real screen (here: the success header of ung-luong--1-103593). Never a drawn card. -->
+  <div class="float-crop" data-real="ung-luong/ung-luong--1-103593" data-crop="20,92,350,52" data-radius="20" style="--s:1.25; left:1080px; top:800px"></div>
 
   <div class="copy">
     <h1>Làm hôm nay,<br>nhận lương <span class="em">hôm nay.</span></h1>

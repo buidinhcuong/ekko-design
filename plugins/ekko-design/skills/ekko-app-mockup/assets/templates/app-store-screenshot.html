@@ -13,10 +13,13 @@
     for n in 1 2 3; do python3 ../../scripts/render.py app-store-screenshot.html --fragment $n -o store-$n.png; done
   Other sizes: pass --size, e.g. --size 1320x2868 (6.9"), 1242x2688 (6.5"), 1080x1920 (Google Play).
   Shipping: copy ekko-tokens.css + fonts/ (side by side), the logo SVG, ../frames/*.svg, mockup.css and
-  screen-starter.html (or your real screenshots) next to your file, then fix the paths below.
+  ../screens/ (WebP + screens.js + real-screen.js) next to your file, then fix the paths below.
+  Screens are the real app (references/real-screens.md). Never draw or invent UI.
 -->
 <link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
 <link rel="stylesheet" href="mockup.css">
+<script src="../screens/screens.js"></script>
+<script src="../screens/real-screen.js"></script>
 <style>
   html, body { width: 100vw; height: 100vh; }
   .canvas { position: absolute; left: 0; top: 0; width: 1290px; height: 2796px; }
@@ -50,17 +53,17 @@
   <!-- Phone: 988 wide, top 1230, bleeds off the bottom (same spot on every slide) -->
   <div class="device" style="--s:2.225; left:151px; top:1230px">
     <div class="phone"><div class="body">
-      <div class="screen"><iframe id="screen" src="screen-starter.html#home" title="Màn hình ứng dụng Ekko" scrolling="no"></iframe></div>
+      <div class="screen" id="screen" aria-label="Màn hình ứng dụng Ekko"></div>
       <img class="frame" src="../frames/phone-black.svg" alt="">
     </div></div>
   </div>
 </main>
 <script>
-  // Slide n → caption + screen. Replace the iframe with <img src="shot-n.png"> for real screenshots.
-  const SCREENS = { 1: 'home', 2: 'withdraw', 3: 'success' };
+  // Slide n → caption + real screen (files from references/real-screens.md).
+  const SCREENS = { 1: 'home/home-49--1-102625', 2: 'ung-luong/ung-luong--1-103556', 3: 'ung-luong/ung-luong--1-103581' };
   const n = String(parseInt((location.hash || '#1').slice(1), 10) || 1);
   document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.dataset.n === n));
-  document.getElementById('screen').src = 'screen-starter.html#' + (SCREENS[n] || 'home');
+  document.getElementById('screen').dataset.real = SCREENS[n] || SCREENS[1];   // real-screen.js fills it on load
 
   // Other store sizes: render with --size WxH. The 1290×2796 design is scaled uniformly (never stretched):
   // App Store sizes (≈ 0.46 ratio) cover-fit, losing at most a few px at the edges; Google Play 9:16
