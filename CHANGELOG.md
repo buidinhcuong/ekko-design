@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.2 (2026-12-02)
+
+- **Canva export: split text boxes line up.**
+  - Pieces of one line (Bricolage + Newsreader italic) now share the same top and height, with the text centred
+    vertically. Before, each box took its own font's height and Canva aligned them by the bottom edge, so the italic
+    word dropped.
+  - Boxes never overlap, so the space before the italic word is kept.
+  - Negative letter-spacing, which Canva drops, is folded into the font size, with one factor per font family per
+    block, so a line stays even.
+
 ## 1.5.1 (2026-12-02)
 
 - **Canva: one font per text box.** Canva can't keep Bricolage and the Newsreader italic in the same text box. The PPTX

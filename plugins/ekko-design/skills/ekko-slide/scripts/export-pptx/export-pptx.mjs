@@ -153,6 +153,19 @@ function extract(slideIndex, opts = {}) {
     };
   }
 
+  // Switch a block to how Canva/PowerPoint draw it: default optical-size cut, and no negative letter-spacing
+  // (negative tracking is not written to the PPTX; it is folded into the font size instead).
+  function neutral(container, on) {
+    const els = [container, ...container.querySelectorAll('*')];
+    for (const e of els) {
+      if (on) {
+        const ls = parseFloat(getComputedStyle(e).letterSpacing) || 0;
+        e.style.setProperty('font-optical-sizing', 'none', 'important');
+        if (ls < 0) e.style.setProperty('letter-spacing', '0px', 'important');
+      } else { e.style.removeProperty('font-optical-sizing'); e.style.removeProperty('letter-spacing'); }
+    }
+  }
+
   // Collect a run of inline content (text nodes + inline elements) into one text box.
   function flush(group, container) {
     const runs = []; const nodes = [];
@@ -225,12 +238,11 @@ function extract(slideIndex, opts = {}) {
         for (const q of rg.getClientRects()) { const k = Math.round(q.top / 8); const o = by.get(k) || { l: 1e9, r: -1e9 }; o.l = Math.min(o.l, q.left); o.r = Math.max(o.r, q.right); by.set(k, o); } }
         return Math.max(...[...by.values()].map(o => o.r - o.l)); };
       const w0 = lineW();
-      container.style.setProperty('font-optical-sizing', 'none', 'important');
-      container.querySelectorAll('*').forEach(e => e.style.setProperty('font-optical-sizing', 'none', 'important'));
+      neutral(container, true);
       container.style.setProperty('white-space', 'nowrap', 'important');
       const w1 = lineW();
-      container.style.removeProperty('font-optical-sizing'); container.style.removeProperty('white-space');
-      container.querySelectorAll('*').forEach(e => e.style.removeProperty('font-optical-sizing'));
+      container.style.removeProperty('white-space');
+      neutral(container, false);
       if (w1 > w0 * 1.01) fit = Math.max(0.7, w0 / w1);
     }
     const ccs = getComputedStyle(container);
@@ -257,11 +269,9 @@ function extract(slideIndex, opts = {}) {
       if (toks.length) {
         // optical-size compensation per token (narrow display cut in the browser vs default cut in Canva)
         toks.forEach(t => { t.w0 = t.q.width; });
-        container.style.setProperty('font-optical-sizing', 'none', 'important');
-        container.querySelectorAll('*').forEach(e => e.style.setProperty('font-optical-sizing', 'none', 'important'));
+        neutral(container, true);
         toks.forEach(t => { const q1 = t.rg.getClientRects()[0]; t.w1 = q1 ? q1.width : t.w0; });
-        container.style.removeProperty('font-optical-sizing');
-        container.querySelectorAll('*').forEach(e => e.style.removeProperty('font-optical-sizing'));
+        neutral(container, false);
         // cluster tokens into visual lines by their vertical centre
         const lineC = [];
         toks.forEach((t, k) => {
@@ -271,6 +281,8 @@ function extract(slideIndex, opts = {}) {
           t.line = li;
           if (t.spaceBefore === null) { const p = toks[k - 1]; t.spaceBefore = p ? (p.n !== t.n && /\s$/.test(p.n.textContent)) || (p.n === t.n) : false; }
         });
+        const lineBox = new Map();
+        toks.forEach(t => { const b = lineBox.get(t.line) || { t: 1e9, b: -1e9 }; b.t = Math.min(b.t, t.q.top); b.b = Math.max(b.b, t.q.bottom); lineBox.set(t.line, b); });
         // consecutive tokens on the same line with the same family form one piece
         const pieces = [];
         toks.forEach(t => {
@@ -289,6 +301,16 @@ function extract(slideIndex, opts = {}) {
           merged.push({ ...p, left, lastLine: p.line, single: perLine.get(p.line) === 1 });
         }
         pieces.length = 0; pieces.push(...merged);
+        const famFit = new Map();                 // one size factor per font family per block, so a line stays even
+        for (const f of new Set(toks.map(t => t.fam))) {
+          const ft = toks.filter(t => t.fam === f); const w0 = ft.reduce((s, t) => s + t.w0, 0), w1 = ft.reduce((s, t) => s + t.w1, 0);
+          famFit.set(f, w1 > w0 * 1.01 ? Math.max(0.7, w0 / w1) : 1);
+        }
+        pieces.forEach((p, k) => {               // free space to the right, so boxes on one line never overlap
+          const right = Math.max(...p.toks.map(t => t.q.right));
+          const nx = pieces.slice(k + 1).find(o => o.line === p.lastLine);
+          p.room = nx ? Math.max(0, Math.min(...nx.toks.map(t => t.q.left)) - right) : 40;
+        });
         for (const p of pieces) {
           const runsP = [];
           p.toks.forEach((t, k) => {
@@ -300,10 +322,15 @@ function extract(slideIndex, opts = {}) {
           runsP.forEach(r => delete r._el);
           const l = Math.min(...p.toks.map(t => t.q.left)), tp = Math.min(...p.toks.map(t => t.q.top));
           const rr = Math.max(...p.toks.map(t => t.q.right)), bt = Math.max(...p.toks.map(t => t.q.bottom));
-          const w0 = p.toks.reduce((s, t) => s + t.w0, 0), w1 = p.toks.reduce((s, t) => s + t.w1, 0);
-          const pfit = w1 > w0 * 1.01 ? Math.max(0.7, w0 / w1) : 1;
-          items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: tp - S.top, w: rr - l, h: bt - tp },
-            runs: runsP, align: 'left', lh: p.lastLine > p.line ? lh : bt - tp, fit: pfit, single: true, piece: true });
+          const pfit = famFit.get(p.fam);
+          if (p.lastLine > p.line) {           // merged single-font lines: top-aligned block with the block's line height
+            items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: tp - S.top, w: rr - l, h: bt - tp },
+              runs: runsP, align: 'left', lh, fit: pfit, single: true, piece: true });
+          } else {                              // pieces sharing a line: same top and height, text centred vertically
+            const lb = lineBox.get(p.line);
+            items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: lb.t - S.top, w: rr - l, h: lb.b - lb.t },
+              runs: runsP, align: 'left', lh: lb.b - lb.t, fit: pfit, single: true, piece: true, mid: true, room: p.room });
+          }
         }
         return;
       }
@@ -428,16 +455,17 @@ for (const si of pick) {
         if (r.br) { if (runs.length) runs[runs.length - 1].options.breakLine = true; else runs.push({ text: '', options: { breakLine: true } }); return; }
         runs.push({ text: r.text, options: {
           fontFace: faceFor(r), fontSize: Math.round(PT(r.size * (it.fit || 1)) * 10) / 10, bold: opt.weights ? r.weight >= 700 : r.weight >= 600, italic: r.italic,
-          color: r.color, transparency: tr(r.alpha), charSpacing: r.ls ? PT(r.ls * (it.fit || 1)) : undefined, superscript: r.sup || undefined,
+          color: r.color, transparency: tr(r.alpha), charSpacing: r.ls > 0 ? PT(r.ls * (it.fit || 1)) : undefined, superscript: r.sup || undefined,
           underline: r.underline ? { style: 'sng' } : undefined,
         } });
       });
       const align = { start: 'left', left: 'left', right: 'right', end: 'right', center: 'center', justify: 'justify' }[it.align] || 'left';
       // a little extra room so a different font engine never forces an extra line
-      const extra = it.single ? Math.max(it.r.w * 0.08, 24) : it.r.w * 0.06;
+      const extra = it.mid ? Math.min(it.room, Math.max(8, it.r.w * 0.04)) : it.single ? Math.max(it.r.w * 0.08, 24) : it.r.w * 0.06;
       let bx = it.r.x; if (align === 'right') bx -= extra; else if (align === 'center') bx -= extra / 2;
-      s.addText(runs, { x: IN(bx), y, w: IN(it.r.w + extra), h: Math.max(h, IN(it.lh)), margin: 0, valign: 'top', align,
-        lineSpacing: PT(it.lh), wrap: !it.single, fit: 'none', paraSpaceBefore: 0, paraSpaceAfter: 0 });
+      const spacing = it.mid ? { lineSpacingMultiple: 1 } : { lineSpacing: PT(it.lh) };
+      s.addText(runs, { x: IN(bx), y, w: IN(it.r.w + extra), h: Math.max(h, IN(it.lh)), margin: 0, valign: it.mid ? 'middle' : 'top', align,
+        ...spacing, wrap: !it.single, fit: 'none', paraSpaceBefore: 0, paraSpaceAfter: 0 });
       nText++;
     } else if (it.type === 'img') {
       const cx = Math.max(0, it.r.x), cy = Math.max(0, it.r.y);

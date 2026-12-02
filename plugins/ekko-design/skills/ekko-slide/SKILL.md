@@ -110,8 +110,10 @@ node export-pptx.mjs path/to/deck/index.html -o Deck-Canva.pptx
   or replaced.
 - **Fonts:** Canva must have Bricolage Grotesque and Newsreader. If they are missing, upload them to the Brand Kit first.
 - **One font per text box (Canva rule):** Canva can't mix two font families in one text box. The export splits any
-  line that mixes Bricolage and the Newsreader italic into one box per font, placed exactly where it was. Tell the
-  user that the italic word is its own box in Canva. Never turn this split off for a Canva hand-off.
+  line that mixes Bricolage and the Newsreader italic into one box per font, placed exactly where it was. The boxes
+  of one line share the same top and height and are **centred vertically** (never bottom-aligned, or the italic word
+  drops below the line). They never overlap, and negative letter-spacing is folded into the font size because Canva
+  drops it. Tell the user that the italic word is its own box in Canva. Never turn this split off for a Canva hand-off.
 
 Give the user the file together with the 3-step Canva import from the reference. Opaque pictures are stored as
 JPEG, so a 27-slide deck is about 30 MB, well under Canva's upload limit.
