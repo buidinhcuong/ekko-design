@@ -151,7 +151,7 @@ Gõ riêng `/ekko-design` (không kèm yêu cầu) để xem danh sách việc c
 vào Canva chọn **Tạo thiết kế → Nhập tệp** (hoặc kéo file vào trang chủ Canva). Chữ sửa được, ảnh thay được.
 Nếu Canva báo thiếu font, thêm Bricolage Grotesque và Newsreader vào Brand Kit rồi nhập lại.
 Canva không cho 2 font trong cùng một text box, nên chữ nghiêng Newsreader (vd. *count.*) được tách thành text box
-riêng, đặt đúng vị trí. Các box trên cùng một dòng có chung chiều cao và căn giữa theo chiều dọc, nên không bị lệch dòng.
+riêng, đặt đúng vị trí. Mỗi box giữ chiều cao riêng, các box cùng dòng căn thẳng tâm với nhau nên không bị lệch dòng.
 Khi sửa câu đứng trước, nhớ kéo text box chữ nghiêng theo (chọn cả hai → Align middle nếu cần).
 
 | Yêu cầu nói về… | Skill được chọn |

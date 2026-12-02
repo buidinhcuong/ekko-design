@@ -35,23 +35,25 @@ What the export does about it:
 
 - When a block mixes families, it is **split into one text box per font per line**. Each box is placed exactly
   where the browser drew it, so "Make every day" and "*count.*" become two boxes that sit side by side.
-- **Boxes on the same line are centred, not bottom-aligned.** Every piece of one line gets the same top and the same
-  height (the line's full height), with the text centred vertically (`anchor="ctr"`, single line spacing).
-  Bricolage and Newsreader have different ascent and descent. If each box took its own font's height, Canva would
-  align them by the bottom edge and the italic word would sit lower than the rest of the line.
-- **The gap between pieces is kept, and boxes never overlap.** Each box ends before the next piece starts, so
-  "Security &" and "*data protection*" keep the space between them.
-- **Negative letter-spacing is not written to the PPTX.** Canva drops it, which made Bricolage pieces wider and
-  pushed them into the italic word. Instead, the tightening (and the optical-size difference) is folded into the font
-  size, with one factor per font family per text block, so every piece of a line stays the same size. Positive
-  tracking on small caps labels is kept.
+- **Pieces on one line are centred on each other.** Each box keeps its own natural height (its font's line box:
+  Newsreader is shorter than Bricolage), and the boxes are placed so their **vertical centres line up** on the
+  line's centre, with the text centred inside (`anchor="ctr"`).
+  - Never stretch the boxes to the same height.
+  - Never align them by the top or the bottom edge, or the italic word drops below the line.
+- **Widths must match what Canva draws.** Canva and PowerPoint use the static default cut of Bricolage (optical size
+  12), about 11% wider than the display cut the browser uses at headline sizes. Canva also drops negative
+  letter-spacing. The export measures each block with `opsz 12` and no negative tracking, then scales the font size
+  down so lines keep the browser's width. It uses one factor per font family per block, so every piece of a line
+  stays the same size. Positive tracking on caps labels is kept.
+- **Single-line boxes are 15% wider than their text.** Canva clips or wraps text at the box edge; that is how
+  "product to" lost its last letter. A box may overlap the next piece's box, but the text inside it doesn't.
 - Lines that use only one font stay together (consecutive lines merge into one box), so paragraphs stay easy to edit.
 - Different weights or colours of the **same** family (a bold lead-in, a blue word) stay in one box. Canva handles that.
 - `--mixed-fonts` turns the split off, for PowerPoint or Keynote only.
 
 **What to tell the user:** when editing in Canva, an italic emphasis word is its own text box. If they lengthen the
-text before it, they need to nudge the italic box along. The boxes on one line are the same height, so moving one
-sideways keeps them on the same line.
+text before it, they need to nudge the italic box along. Moving a box sideways keeps it on its line, because the
+boxes share a centre.
 Selecting both boxes and choosing **Align middle** in Canva restores the alignment after edits.
 
 **When writing slides that will go to Canva:**

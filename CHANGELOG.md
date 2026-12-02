@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.3 (2026-12-02)
+
+- **Canva export: centre-aligned pieces at natural height.** Boxes of one mixed-font line keep their own height and
+  are placed so their vertical centres line up (1.5.2 stretched them to one height).
+- **No more clipped Bricolage text in Canva.**
+  - Widths are now measured with the static default cut Canva uses (Bricolage `opsz 12`, ~11% wider than the browser's
+    display cut) and without negative tracking, and the font size is scaled to match.
+  - Single-line boxes get 15% spare width, because Canva clips or wraps at the box edge.
+
 ## 1.5.2 (2026-12-02)
 
 - **Canva export: split text boxes line up.**

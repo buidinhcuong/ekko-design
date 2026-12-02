@@ -159,10 +159,13 @@ function extract(slideIndex, opts = {}) {
     const els = [container, ...container.querySelectorAll('*')];
     for (const e of els) {
       if (on) {
-        const ls = parseFloat(getComputedStyle(e).letterSpacing) || 0;
+        const cs = getComputedStyle(e); const ls = parseFloat(cs.letterSpacing) || 0;
+        // Canva / PowerPoint use the static default cut of Bricolage (optical size 12), which is ~11% wider than
+        // the display cut the browser picks at large sizes.
+        if (/Bricolage/i.test(cs.fontFamily)) e.style.setProperty('font-variation-settings', "'opsz' 12", 'important');
         e.style.setProperty('font-optical-sizing', 'none', 'important');
         if (ls < 0) e.style.setProperty('letter-spacing', '0px', 'important');
-      } else { e.style.removeProperty('font-optical-sizing'); e.style.removeProperty('letter-spacing'); }
+      } else { e.style.removeProperty('font-optical-sizing'); e.style.removeProperty('letter-spacing'); e.style.removeProperty('font-variation-settings'); }
     }
   }
 
@@ -327,9 +330,10 @@ function extract(slideIndex, opts = {}) {
             items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: tp - S.top, w: rr - l, h: bt - tp },
               runs: runsP, align: 'left', lh, fit: pfit, single: true, piece: true });
           } else {                              // pieces sharing a line: same top and height, text centred vertically
-            const lb = lineBox.get(p.line);
-            items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: lb.t - S.top, w: rr - l, h: lb.b - lb.t },
-              runs: runsP, align: 'left', lh: lb.b - lb.t, fit: pfit, single: true, piece: true, mid: true, room: p.room });
+            // keep the piece's own height (its font's line box); centre it on the line's centre
+            const lb = lineBox.get(p.line); const cy = (lb.t + lb.b) / 2; const ph = bt - tp;
+            items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: cy - ph / 2 - S.top, w: rr - l, h: ph },
+              runs: runsP, align: 'left', lh: ph, fit: pfit, single: true, piece: true, mid: true, room: p.room });
           }
         }
         return;
@@ -461,7 +465,7 @@ for (const si of pick) {
       });
       const align = { start: 'left', left: 'left', right: 'right', end: 'right', center: 'center', justify: 'justify' }[it.align] || 'left';
       // a little extra room so a different font engine never forces an extra line
-      const extra = it.mid ? Math.min(it.room, Math.max(8, it.r.w * 0.04)) : it.single ? Math.max(it.r.w * 0.08, 24) : it.r.w * 0.06;
+      const extra = it.single ? Math.max(it.r.w * 0.15, 32) : it.r.w * 0.08;   // Canva wraps to the box width, so leave room
       let bx = it.r.x; if (align === 'right') bx -= extra; else if (align === 'center') bx -= extra / 2;
       const spacing = it.mid ? { lineSpacingMultiple: 1 } : { lineSpacing: PT(it.lh) };
       s.addText(runs, { x: IN(bx), y, w: IN(it.r.w + extra), h: Math.max(h, IN(it.lh)), margin: 0, valign: it.mid ? 'middle' : 'top', align,
