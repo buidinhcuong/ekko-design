@@ -1,0 +1,15 @@
+{
+  "name": "ekko-export-pptx",
+  "private": true,
+  "type": "module",
+  "description": "Export an Ekko HTML deck to an editable PPTX (Canva, PowerPoint, Google Slides, Keynote).",
+  "bin": {
+    "ekko-export-pptx": "export-pptx.mjs"
+  },
+  "dependencies": {
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0",
+    "pptxgenjs": "3.12.0",
+    "puppeteer-core": "23.11.1"
+  }
+}

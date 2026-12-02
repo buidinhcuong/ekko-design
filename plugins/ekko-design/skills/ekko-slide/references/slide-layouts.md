@@ -1,6 +1,6 @@
 # Slide layouts (editorial system)
 
-24 layouts for 1920×1080 decks, on top of the slide master in `slide-master.md`. They come from a curated
+27 layouts for 1920×1080 decks, on top of the slide master in `slide-master.md`. They come from a curated
 moodboard: the "Slide layout" Pinterest board, 101 pins of Swiss / editorial decks and portfolio sites, reviewed
 2026-12. Only the **structure** was kept (grid, hierarchy, devices). Their fonts, colours and photos were not;
 everything here is rebuilt with Ekko tokens, Bricolage + Newsreader italic and the K-Wave.
@@ -99,9 +99,12 @@ Type: `mega` (set `--mega`, 200–320 px), `d-160 d-128 d-96 d-72 d-60 d-48`, `t
 | L22 | `L-people-row` | Team, contacts | 3–5 portraits, role pill, name, ≤ 10 words | Company Team |
 | L23 | `L-closing-framed` | Closing, contact, CTA | Full-bleed photo, white card with logo, mega 2 words, contact, one CTA pill | Connect with us B53 |
 | L24 | `L-stair-blocks` | 3–4 ranked numbers, steps of a process, a story that builds | One block per column (`--i` 0–3 sets the step down), figure ≤ 3 characters with a `(%)`/`(step)` superscript, label pair ≤ 8 words, title + note in the free space under the stairs. Colours: Midnight → Jade-300 → Lime → Payday Blue on Paper | Market share ranked 50 / 24 / 26 |
+| L25 | `L-cover-frame` | Cover for a proposal or product launch, when the brand colour should lead | Wordmark ≤ 18 characters on one line (`--word`, default 292 px, fill the width), lead ≤ 4 words with an italic word, 3 facts ≤ 5 words each, a dark stage with phones or a mockup, 1 tag pill, 1 tagline. `--frame` / `--stage` change the colours | STUDIO—N |
+| L26 | `L-cover-panel` | Cover with an editorial, magazine feel | Dark panel on the left (820 px) with the mockup and K-Wave, meta row, intro ≤ 25 words + contacts, a tagline with ↘, title 2 lines anchored bottom-right (`--t`, default 140 px) | NEST |
+| L27 | `L-cover-band` | Light cover that shows the product | Title 2 lines left-aligned (`--t`, default 176 px), a bracketed note + tagline on the right, a rounded band (`--band`, Jade) with 3–5 phones cut by the bottom edge | Amazing — Residences |
 
 **Choosing quickly:**
-- Opening → L01 or L02, then L03 or L04.
+- Opening → L01, L02, L25, L26 or L27, then L03 or L04. Use the app/mockup on covers, not stock photos.
 - Each section → L06, then 3–6 content slides.
 - Lists → L10 (parallel ideas) · L18 or L24 (sequence) · L19 (time) · L20 (comparison).
 - Proof → L07, L08, L09, L24 (numbers) · L11, L16, L17 (stories, logos) · L14 (photos).

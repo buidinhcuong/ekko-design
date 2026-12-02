@@ -16,7 +16,7 @@ whether it is an app screen or a pitch deck, uses the same tokens. If a value is
 |---|---|
 | App / web UI, dashboard, component, HTML/React/Tailwind/Flutter code | `color-usage.md`, `typography.md`, `layout-and-effects.md`, `components.md` |
 | Slides, pitch deck, presentation, one-pager, poster, social post | `brand-and-slides.md`, `color-usage.md`, `typography.md` |
-| Any slide deck / presentation (master, 24 layouts, templates, 27-slide example) | the **`ekko-slide`** skill |
+| Any slide deck / presentation (master, 27 layouts, templates, 27-slide example) | the **`ekko-slide`** skill |
 | Anything with a K-Wave (choosing a shape, its colour on a background, its thickness) | `k-wave.md` |
 | Anything that needs an icon | `icons.md` |
 | You need an exact value that isn't in the cheat sheet below | `tokens.md` (generated, has every token) |
@@ -107,7 +107,7 @@ lg 48h (12/20, r18, text-md) · xl 56h (14/20, r18, text-lg).
   `assets/tokens/tokens.json`, or from the tables in `references/tokens.md`, and create a theme object that
   keeps the Figma token names.
 - **Slides (HTML deck, PPTX, Google Slides, Keynote, Canva):** use the **`ekko-slide`** skill (slide master,
-  24 editorial layouts, HTML templates and a complete 27-slide example deck). Brand rules still come from
+  27 editorial layouts, HTML templates and a complete 27-slide example deck). Brand rules still come from
   `references/brand-and-slides.md`.
 - **Figma:** use the published library components and bind variables. Never detach or paint raw hex.
   See `components.md`.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.0 (2026-12-02)
+
+- **Editable PPTX export for Canva** (`ekko-slide/scripts/export-pptx/`, `references/canva-export.md`). It turns a
+  finished HTML deck into a 16:9 PPTX:
+  - text becomes native text boxes, keeping fonts, sizes, colours, italic Newsreader runs and frozen headline breaks;
+  - panels, pills and rules become native shapes;
+  - photos, phones, logos, K-Wave and charts become separate pictures (JPEG when opaque, PNG when transparent).
+  It also compensates for Bricolage's optical sizes so headlines keep their width in Canva and PowerPoint.
+  `ekko-slide` Step 6 and the `/ekko-design` router now **always offer** this export once a deck is done.
+- **3 new cover layouts** taken from the Slide layout board: `L25 cover-frame` (STUDIO—N), `L26 cover-panel` (NEST)
+  and `L27 cover-band` (Amazing — Residences). They are in `slide-layouts.css`, the live template and
+  `slide-layouts.md` (27 layouts now). Covers show the app or a mockup instead of stock photos.
+
 ## 1.4.0 (2026-12-02)
 
 - **New router skill `ekko-design`.** Type `/ekko-design <request>` and it picks and loads the right sub-skills

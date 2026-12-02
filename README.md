@@ -12,7 +12,7 @@ app, website, dashboard, slide, pitch deck, poster, social post… Mọi màu, f
 |---|---|
 | [`ekko-design`](plugins/ekko-design/skills/ekko-design/SKILL.md) | **Cửa vào chung:** gõ `/ekko-design` + yêu cầu, Claude tự chọn các skill con bên dưới |
 | [`ekko-design-system`](plugins/ekko-design/skills/ekko-design-system/SKILL.md) | Bất kỳ thiết kế nào cho Ekko: UI app/web (HTML, React, Tailwind, Flutter, Figma) và truyền thông brand (poster, social, email…). **Nền tảng**, các skill khác lấy token từ đây |
-| [`ekko-slide`](plugins/ekko-design/skills/ekko-slide/SKILL.md) | Slide & bài thuyết trình 1920×1080: pitch deck, deck bán hàng, proposal, báo cáo. Slide master, 24 layout editorial, template HTML, xuất PDF, **deck mẫu 27 slide** |
+| [`ekko-slide`](plugins/ekko-design/skills/ekko-slide/SKILL.md) | Slide & bài thuyết trình 1920×1080: pitch deck, deck bán hàng, proposal, báo cáo. Slide master, 27 layout editorial, template HTML, xuất PDF, **deck mẫu 27 slide** |
 | [`ekko-social-post`](plugins/ekko-design/skills/ekko-social-post/SKILL.md) | Bài đăng social: Facebook, Instagram, LinkedIn, TikTok, Zalo, YouTube thumbnail, story, carousel, banner, ảnh bìa |
 | [`ekko-app-mockup`](plugins/ekko-design/skills/ekko-app-mockup/SKILL.md) | Đặt màn hình app Ekko vào khung điện thoại cho slide, social, landing page, ảnh App Store / Google Play |
 | [`ekko-motion`](plugins/ekko-design/skills/ekko-motion/SKILL.md) | Chuyển động & video: hoạt ảnh UI, logo reveal, K-Wave động, video hướng dẫn, reel/TikTok (CSS, GSAP, Lottie, Rive, Remotion) |
@@ -31,10 +31,13 @@ Skill `ekko-design-system` gồm:
 - **Script cập nhật**: export từ Figma → `tokens.json` → sinh lại CSS/Tailwind/tài liệu.
 
 Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
-- **`ekko-slide`**: slide master 1920×1080 (header, lề, cỡ chữ, nền), **24 layout editorial** trên lưới 12 cột
+- **`ekko-slide`**: slide master 1920×1080 (header, lề, cỡ chữ, nền), **27 layout editorial** trên lưới 12 cột
   (`assets/templates/slide-layouts.html` xem trực tiếp, ← →, phím G xem dạng lưới), K-Wave làm nền slide chuyển chương,
   quy tắc cân bằng chữ/khoảng trống, xuất PDF, và **deck mẫu hoàn chỉnh 27 slide** Financial Health Package
   (`assets/examples/financial-health-deck/`: mã nguồn, ảnh xem trước từng slide, bảng giải thích layout từng slide).
+  Có 5 kiểu cover (mega, split, frame, panel, band). Làm xong slide, Claude luôn đề xuất **xuất file PPTX để tải lên Canva**:
+  chữ là text box sửa được, khung màu là shape, ảnh/điện thoại/K-Wave là hình riêng thay được
+  (`scripts/export-pptx/`, hướng dẫn trong `references/canva-export.md`).
 - **`ekko-social-post`**: kích thước & vùng an toàn từng nền tảng, công thức 10 dạng post, K-Wave chạy liền qua carousel,
   hashtag pill, line text, copy & hashtag theo giọng Ekko. 5 template HTML + `scripts/render.py` xuất PNG/PDF đúng kích thước.
 - **`ekko-app-mockup`**: khung điện thoại riêng của Ekko (4 màu, không dùng hình thiết bị có bản quyền), màn hình mẫu 402×874
@@ -144,6 +147,10 @@ Chỉ cần nhớ một lệnh. Claude đọc yêu cầu và tự chọn skill c
 
 Gõ riêng `/ekko-design` (không kèm yêu cầu) để xem danh sách việc có thể làm.
 
+**Làm slide xong → sửa tiếp trên Canva:** Claude sẽ hỏi có xuất file PPTX không. Đồng ý thì nhận file `.pptx`,
+vào Canva chọn **Tạo thiết kế → Nhập tệp** (hoặc kéo file vào trang chủ Canva). Chữ sửa được, ảnh thay được.
+Nếu Canva báo thiếu font, thêm Bricolage Grotesque và Newsreader vào Brand Kit rồi nhập lại.
+
 | Yêu cầu nói về… | Skill được chọn |
 |---|---|
 | Slide, deck, pitch, proposal, bài thuyết trình | `ekko-slide` + `ekko-design-system` |
@@ -186,7 +193,7 @@ ekko-design-skills/
 │       │   ├── references/              # màu, chữ, layout, component, icon, brand, K-Wave, token
 │       │   ├── assets/                  # tokens (CSS/Tailwind/JSON), fonts, logos, k-wave, icons, ui-starter
 │       │   └── scripts/                 # export-figma.js, build_tokens.py
-│       ├── ekko-slide/                  # slide master, 24 layout, template, deck mẫu 27 slide
+│       ├── ekko-slide/                  # slide master, 27 layout, template, deck mẫu 27 slide
 │       ├── ekko-social-post/            # template post + render.py
 │       ├── ekko-app-mockup/             # khung điện thoại, composer, template + render.py
 │       ├── ekko-motion/                 # motion tokens, demo GSAP, tài liệu video/âm thanh

@@ -1,6 +1,6 @@
 ---
 name: ekko-slide
-description: Design and build Ekko slide decks and presentations at 1920×1080. Covers sales and partner decks, pitch decks, proposals, reports, section dividers, KPI slides and product screens. It holds the Ekko slide master (header row, margins, type for slides, backgrounds), 24 editorial layouts on a 12-column grid (slide-layouts.css plus a live template), deck recipes, the K-Wave as a full-width background, a balance check, PDF export, and a complete 27-slide example deck (Financial Health Package) with sources and previews. Use it whenever someone asks for Ekko slides, a deck, a presentation, a pitch, a proposal or a keynote. That includes HTML decks, PPTX, Google Slides, Keynote, Figma Slides and Canva, and Vietnamese requests such as "slide", "làm slide", "bài thuyết trình", "pitch deck", "deck giới thiệu", "proposal" or "trình chiếu". Always use it together with ekko-design-system, which holds the tokens, fonts, logos, icons, brand rules and K-Wave lines.
+description: Design and build Ekko slide decks and presentations at 1920×1080. Covers sales and partner decks, pitch decks, proposals, reports, section dividers, KPI slides and product screens. It holds the Ekko slide master (header row, margins, type for slides, backgrounds), 27 editorial layouts on a 12-column grid (slide-layouts.css plus a live template), deck recipes, the K-Wave as a full-width background, a balance check, PDF export, an editable PPTX export for Canva, and a complete 27-slide example deck (Financial Health Package) with sources and previews. Use it whenever someone asks for Ekko slides, a deck, a presentation, a pitch, a proposal or a keynote. That includes HTML decks, PPTX, Google Slides, Keynote, Figma Slides and Canva, and Vietnamese requests such as "slide", "làm slide", "bài thuyết trình", "pitch deck", "deck giới thiệu", "proposal" or "trình chiếu". Always use it together with ekko-design-system, which holds the tokens, fonts, logos, icons, brand rules and K-Wave lines.
 ---
 
 # Ekko Slide
@@ -35,6 +35,7 @@ Before you design, make sure you know these (ask if they aren't obvious):
 | K-Wave shapes, colour per background, stroke width, full-width background waves | `ekko-design-system/references/k-wave.md` |
 | Logo, voice, photography, colour roles | `ekko-design-system/references/brand-and-slides.md`, `color-usage.md`, `typography.md` |
 | Phones and app screens on slides | the `ekko-app-mockup` skill |
+| Handing the deck over as an editable file (Canva, PowerPoint, Google Slides, Keynote) | `references/canva-export.md` |
 
 ## Step 3: Plan the deck before building it
 
@@ -44,7 +45,9 @@ rhythm:
 - Mostly light slides (White or Paper), with a brand slide (Midnight, Payday Blue or Jade) every 3–5 slides.
 - Never use the same layout three times in a row.
 - Put a section divider (`L-section-number`) every 4–7 slides.
-- Use one cover (`L-cover-mega` or `L-cover-split`) and one closer (`L-closing-framed`).
+- Use one cover and one closer (`L-closing-framed`). Pick the cover from `L-cover-mega`, `L-cover-split`,
+  `L-cover-frame`, `L-cover-panel` or `L-cover-band`, and show the app or a mockup on it, not a stock photo. When the
+  user hasn't chosen a cover style, it's worth offering 2–3 of these as options.
 
 For a typical B2B deck, follow the example deck's flow: cover → vision → proof → clients → benefits → section per
 product (how it works, app, portal, integration, pricing) → roll-out → security → closing quote → numbers → contact.
@@ -83,16 +86,40 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
   It waits for images to load; headless `--screenshot` does not. Use `drop-shadow` on phone frames, not
   `box-shadow`, which prints as grey boxes.
 
+## Step 6: Offer an editable file for Canva (always)
+
+When the slides are finished and approved, **always offer** to export an editable PPTX that the user can upload to
+Canva, or open in PowerPoint, Google Slides or Keynote. Do this even if they didn't ask. Most of the team edits and
+presents from Canva, and a PDF or HTML can't be edited there. Ask in one line, in the user's language. For example:
+*"Bạn có muốn xuất file PPTX để tải lên Canva và sửa chữ, thay ảnh trực tiếp không?"*
+
+On a yes, follow `references/canva-export.md`:
+
+```bash
+cd ekko-slide/scripts/export-pptx && npm install          # once
+node export-pptx.mjs path/to/deck/index.html -o Deck-Canva.pptx
+```
+
+- **What stays editable:** every text box (fonts, sizes, colours, italic runs, line breaks), and panels, cards, pills
+  and rules as real shapes.
+- **What becomes a separate picture:** photos, phones, logos, K-Wave lines, icons and charts. Each one can be moved
+  or replaced.
+- **Fonts:** Canva must have Bricolage Grotesque and Newsreader. If they are missing, upload them to the Brand Kit first.
+
+Give the user the file together with the 3-step Canva import from the reference. Opaque pictures are stored as
+JPEG, so a 27-slide deck is about 30 MB, well under Canva's upload limit.
+
 ## File map
 
 ```
 SKILL.md                         ← you are here
 references/
   slide-master.md                header row, margins, type for slides, backgrounds, 8 archetypes, pitch flow, tool notes
-  slide-layouts.md               24 editorial layouts: grid, devices, when to use, content limits, checklist
+  slide-layouts.md               27 editorial layouts: grid, devices, when to use, content limits, checklist
+  canva-export.md                editable PPTX for Canva / PowerPoint / Google Slides: run, import, fonts, limits
 assets/
   templates/slide-template.html  1920×1080 master with 8 basic archetypes
-  templates/slide-layouts.css    layout system (master + 12-col grid + devices + 24 layouts + backgrounds)
+  templates/slide-layouts.css    layout system (master + 12-col grid + devices + 27 layouts + backgrounds)
   templates/slide-layouts.html   every layout filled with Ekko copy (← →, G = overview grid, P = print)
   examples/financial-health-deck/
     README.md                    slide map: layout, background and technique for all 27 slides
@@ -100,6 +127,8 @@ assets/
     src/                         slides-1/2/3.html, deck.css, symbols.svg, build.py
     assets/                      photos, partner logos, app screens, phone frame (compressed)
     previews/                    overview.jpg + slide-01…27.jpg
+scripts/
+  export-pptx/export-pptx.mjs    HTML deck → editable PPTX (text boxes, shapes, pictures); `npm install` once
 ```
 
 Templates and the example link to `../../../ekko-design-system/assets/` (tokens, fonts, logos, K-Wave), so view them

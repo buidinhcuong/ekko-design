@@ -11,6 +11,6 @@ mkdir -p "$DIST"
 for skill_dir in "$ROOT"/plugins/*/skills/*/; do
   name="$(basename "$skill_dir")"
   [ -f "$skill_dir/SKILL.md" ] || continue
-  (cd "$(dirname "$skill_dir")" && zip -qr "$DIST/$name.zip" "$name" -x '*.DS_Store' -x '*/__pycache__/*')
+  (cd "$(dirname "$skill_dir")" && zip -qr "$DIST/$name.zip" "$name" -x '*.DS_Store' -x '*/__pycache__/*' -x '*/node_modules/*')
   echo "dist/$name.zip  ($(du -h "$DIST/$name.zip" | cut -f1))"
 done

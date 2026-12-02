@@ -411,3 +411,51 @@
   .slide { position: relative; page-break-after: always; }
   @page { size: 1920px 1080px; margin: 0; }
 }
+
+/* ── L25 cover-frame ("STUDIO—N"): brand-colour frame around a white sheet, one-line wordmark across the top,
+   a lead + 3 facts strip, and a dark stage for phones / mockup filling the lower half. ───────────────────── */
+.L-cover-frame { background: var(--frame, var(--payday-blue-500)); }
+.L-cover-frame .sheet-card { position: absolute; inset: 40px; background: var(--base-white); border-radius: 40px; overflow: hidden; color: var(--ekko-midnight); }
+.L-cover-frame .top { position: absolute; left: 48px; right: 48px; top: 40px; display: flex; justify-content: space-between; font-size: 20px; line-height: 26px; font-weight: 300; }
+.L-cover-frame .top .brand { display: flex; gap: 16px; align-items: center; font-weight: 600; }
+.L-cover-frame .top .brand svg { width: 40px; height: 40px; color: var(--payday-blue-500); }
+.L-cover-frame .word { position: absolute; left: 44px; right: 44px; top: 112px; font-size: var(--word, 292px); line-height: .84; font-weight: 600;
+  letter-spacing: -.05em; white-space: nowrap; color: var(--payday-blue-500); }
+.L-cover-frame .strip { position: absolute; left: 48px; right: 48px; top: 420px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 32px; align-items: start; font-size: 20px; line-height: 28px; }
+.L-cover-frame .strip .lead { grid-column: 1 / span 5; font-size: 44px; line-height: 1.05; }
+.L-cover-frame .strip .fact:nth-child(2) { grid-column: 6 / span 2; }
+.L-cover-frame .strip .fact:nth-child(3) { grid-column: 8 / span 2; }
+.L-cover-frame .strip .fact:nth-child(4) { grid-column: 10 / span 3; }
+.L-cover-frame .strip .fact small { display: block; color: var(--grey-500); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.L-cover-frame .stage { position: absolute; left: 48px; right: 48px; top: 530px; bottom: 48px; border-radius: 32px; overflow: hidden;
+  background: var(--stage, var(--ekko-midnight)); color: var(--base-white); }
+.L-cover-frame .stage .tag { position: absolute; left: 48px; top: 44px; z-index: 4; }
+.L-cover-frame .stage .line { position: absolute; left: 48px; bottom: 44px; z-index: 4; font-size: 44px; line-height: 1.1; font-weight: 300; }
+.L-cover-frame .stage .line .em { color: var(--lime-500); }
+
+/* ── L26 cover-panel ("NEST"): dark media panel bleeding off the left, top and bottom edges; meta, intro and
+   contacts on the right; a 2-line title anchored to the bottom-right corner. ─────────────────────────────── */
+.L-cover-panel { background: var(--grey-100); color: var(--ekko-midnight); }
+.L-cover-panel .panel { position: absolute; left: 0; top: 0; bottom: 0; width: 820px; overflow: hidden; background: var(--panel-bg, var(--ekko-midnight)); }
+.L-cover-panel .panel > .mark { position: absolute; left: 56px; top: 56px; width: 54px; height: 54px; color: var(--base-white); z-index: 4; }
+.L-cover-panel .meta { position: absolute; left: 876px; right: 56px; top: 56px; display: grid; grid-template-columns: 2fr 1fr 1fr auto; column-gap: 32px;
+  font-size: 20px; line-height: 26px; font-weight: 300; }
+.L-cover-panel .meta > :first-child { font-weight: 600; }
+.L-cover-panel .intro { position: absolute; left: 876px; right: 56px; top: 200px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px;
+  font-size: 22px; line-height: 32px; font-weight: 300; }
+.L-cover-panel .intro > :last-child { color: var(--grey-600); }
+.L-cover-panel .line { position: absolute; left: 876px; bottom: 380px; font-size: 28px; line-height: 1.2; }
+.L-cover-panel .line .arw { color: var(--payday-blue-500); margin-right: 14px; }
+.L-cover-panel .title { position: absolute; right: 56px; bottom: 56px; text-align: right; font-size: var(--t, 140px); line-height: .95; font-weight: 600;
+  letter-spacing: -.045em; white-space: nowrap; }
+.L-cover-panel .title .em { font-weight: 400; letter-spacing: -.02em; }
+
+/* ── L27 cover-band ("Amazing — Residences"): big 2-line title on white, a bracketed note on the right, and a
+   rounded band of app screens cut by the bottom edge. ──────────────────────────────────────────────────── */
+.L-cover-band { color: var(--ekko-midnight); }
+.L-cover-band .title { position: absolute; left: 56px; top: 176px; font-size: var(--t, 176px); line-height: .98; font-weight: 500; letter-spacing: -.035em; white-space: nowrap; }
+.L-cover-band .note { position: absolute; right: 56px; top: 196px; text-align: right; font-size: 24px; line-height: 32px; font-weight: 300; }
+.L-cover-band .note .em { color: var(--payday-blue-500); }
+.L-cover-band .band { position: absolute; left: 56px; right: 56px; top: 620px; bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; background: var(--band, var(--jade-200)); }
+.L-cover-band .band .row { position: absolute; z-index: 2; left: 0; right: 0; top: 64px; display: flex; justify-content: center; gap: 40px; }

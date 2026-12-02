@@ -54,13 +54,15 @@ to read for the task.
   and export.
 - Answer the user in the language they wrote in (Vietnamese by default). Copy in the design follows the brief.
 - Before you deliver, run the checks at the end of each loaded skill, and say what you verified.
+- **When a slide deck is finished**, always offer the editable PPTX for Canva (`ekko-slide`, Step 6) in one line,
+  e.g. "Bạn có muốn xuất file PPTX để tải lên Canva và sửa chữ, thay ảnh trực tiếp không?"
 
 ## Sub-skills at a glance
 
 | Skill | What it holds |
 |---|---|
 | `ekko-design-system` | 302 Figma tokens (CSS / Tailwind / JSON), 60+ component specs, 4,500+ icons, logos, K-Wave lines, brand voice, UI starter |
-| `ekko-slide` | 1920×1080 slide master, 24 editorial layouts, HTML templates, balance check, PDF export, a 27-slide example deck |
+| `ekko-slide` | 1920×1080 slide master, 27 editorial layouts, HTML templates, balance check, PDF export, a 27-slide example deck |
 | `ekko-social-post` | Platform sizes and safe zones, 10 post recipes, carousel K-Wave, captions and hashtags, PNG/PDF render script |
 | `ekko-app-mockup` | Ekko phone frames, sample screens at 402×874, drag-and-drop composer, store screenshot templates |
 | `ekko-motion` | Motion scale and easings, UI micro-interactions, video scenes and safe zones, audio, GSAP/Lottie/Remotion routes |

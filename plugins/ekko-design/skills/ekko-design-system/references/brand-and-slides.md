@@ -129,7 +129,7 @@ Avoid generic Western-office stock and staged handshakes.
 
 ## Slides and decks → `ekko-slide` skill
 
-The slide master (1920×1080 header row, margins, type for slides, backgrounds), the 24 editorial layouts, the HTML
+The slide master (1920×1080 header row, margins, type for slides, backgrounds), the 27 editorial layouts, the HTML
 templates and a complete 27-slide example deck now live in the **`ekko-slide`** skill
 (`../../ekko-slide/SKILL.md`). Use this file for the brand rules those slides follow: logo, K-Wave, voice, photography.
 
