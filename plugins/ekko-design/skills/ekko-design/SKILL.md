@@ -62,6 +62,8 @@ the task. Asset paths inside a skill are relative to that skill's folder.
 - **When a slide deck is finished**, always offer the editable PPTX for Canva (`ekko-slide`, Step 6) in one line,
   e.g. "Bạn có muốn xuất file PPTX để tải lên Canva và sửa chữ, thay ảnh trực tiếp không?" Canva allows only one
   font per text box, so the export puts each italic Newsreader phrase in its own box (see `ekko-slide/references/canva-export.md`).
+  This holds in every agent. If you can't run commands (a chat app), offer it anyway and follow "No terminal?" in
+  that reference.
 
 ## Sub-skills at a glance
 

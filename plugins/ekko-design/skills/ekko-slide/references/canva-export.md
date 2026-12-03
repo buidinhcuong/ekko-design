@@ -5,11 +5,22 @@ Canva, PowerPoint, Google Slides or Keynote.
 
 ## 1. Run the export
 
+Copy the exporter into the working folder, so it works even when the installed skill folder is read-only
+(Codex and other sandboxed agents):
+
 ```bash
-cd ekko-slide/scripts/export-pptx
-npm install                                                      # first time only (pptxgenjs, puppeteer-core)
-node export-pptx.mjs ../../assets/examples/financial-health-deck/index.html -o Financial-Health-Canva.pptx
+cp -R <ekko-slide folder>/scripts/export-pptx ./.ekko-export-pptx   # e.g. ~/.agents/skills/ekko-slide, ~/.gemini/skills/ekko-slide
+cd .ekko-export-pptx
+npm install                                                          # first time only (pptxgenjs, puppeteer-core); needs network
+node export-pptx.mjs ../path/to/deck/index.html -o ../Deck-Canva.pptx
 ```
+
+In a checkout of the repo or Claude Code you can also run it in place:
+`cd ekko-slide/scripts/export-pptx && npm install && node export-pptx.mjs …`.
+
+**No terminal?** Chat apps (ChatGPT, Gemini app, Projects) can't run this. Still offer the export, then tell the user
+to open the deck's HTML in an agent that can run commands (Claude Code, Codex, Gemini CLI, Cursor, Copilot) and ask
+for "xuất PPTX cho Canva", or to run the three commands above themselves. Don't make the PPTX another way.
 
 **Options**
 

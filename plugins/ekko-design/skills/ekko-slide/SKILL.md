@@ -89,6 +89,7 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
 - **PDF:** use Chrome print-to-PDF (`P` in the deck, or headless `--print-to-pdf` against a local HTTP server).
   It waits for images to load; headless `--screenshot` does not. Use `drop-shadow` on phone frames, not
   `box-shadow`, which prints as grey boxes.
+- **Then go to Step 6** and offer the editable PPTX for Canva in the same message you deliver the deck in.
 
 ## Step 6: Offer an editable file for Canva (always)
 
@@ -97,12 +98,24 @@ Canva, or open in PowerPoint, Google Slides or Keynote. Do this even if they did
 presents from Canva, and a PDF or HTML can't be edited there. Ask in one line, in the user's language. For example:
 *"Bạn có muốn xuất file PPTX để tải lên Canva và sửa chữ, thay ảnh trực tiếp không?"*
 
-On a yes, follow `references/canva-export.md`:
+This applies in every agent (Claude, Codex, Gemini, Cursor, Copilot, ChatGPT…), and whether you were loaded through
+the `ekko-design` router or directly. Don't end a deck task without this offer.
+
+On a yes, follow `references/canva-export.md`. Copy the exporter into the working folder first, because the installed
+skill folder may be read-only (Codex and other sandboxed agents can't write there):
 
 ```bash
-cd ekko-slide/scripts/export-pptx && npm install          # once
-node export-pptx.mjs path/to/deck/index.html -o Deck-Canva.pptx
+cp -R <this skill's folder>/scripts/export-pptx ./.ekko-export-pptx   # e.g. ~/.agents/skills/ekko-slide/…
+cd .ekko-export-pptx && npm install                                    # once; needs network (approve it if asked)
+node export-pptx.mjs ../path/to/deck/index.html -o ../Deck-Canva.pptx
 ```
+
+- **Needs** Node 18+ and Chrome, Chromium or Edge (`--chrome <path>` if it isn't found).
+- **If you can't run commands** (ChatGPT, Gemini app, Claude Projects and other chat apps), still offer. Then give the
+  user the deck's HTML and say the PPTX is made by opening it in an agent that can run commands (Claude Code, Codex,
+  Gemini CLI, Cursor, Copilot) with "xuất PPTX cho Canva", or by running the 3 commands above on their computer.
+- **Don't build the PPTX another way** (python-pptx, an image per slide, an online converter). It won't keep the
+  Canva rules below, and text wouldn't be editable.
 
 - **What stays editable:** every text box (fonts, sizes, colours, italic runs, line breaks), and panels, cards, pills
   and rules as real shapes.

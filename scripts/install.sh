@@ -75,7 +75,7 @@ for agent in "${agents[@]}"; do
     [ -f "$skill/SKILL.md" ] || continue
     rm -rf "${dest:?}/$name"
     cp -R "$skill" "$dest/$name"
-    find "$dest/$name" \( -name .DS_Store -o -name __pycache__ \) -prune -exec rm -rf {} + 2>/dev/null || true
+    find "$dest/$name" \( -name .DS_Store -o -name __pycache__ -o -name node_modules \) -prune -exec rm -rf {} + 2>/dev/null || true
   done
   echo "✔ $agent: Ekko skills installed in $dest"
 done

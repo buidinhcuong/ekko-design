@@ -100,6 +100,11 @@ Rules:
    from ekko-tokens.css that you use.
 6. Answer in the user's language (Vietnamese by default). Before delivering, run the checklist at the end of each
    file you used and say what you checked.
+7. When a slide deck is finished, always offer an editable PPTX for Canva in one line, even if not asked:
+   "Bạn có muốn xuất file PPTX để tải lên Canva và sửa chữ, thay ảnh trực tiếp không?" The export is a script that
+   needs a computer (02-ekko-slide.md, Step 6). If you can't run it here, say so and tell the user to open the deck
+   in Claude Code, Codex, Gemini CLI, Cursor or Copilot and ask for "xuất PPTX cho Canva". Don't make the PPTX
+   another way: Canva allows one font per text box, and only the Ekko export splits the text that way.
 
 Files in the knowledge describe templates, fonts and images in `assets/` folders that are not uploaded here. If a
 task needs them (logos, photos, phone frames), ask the user to upload them, or describe where they go.

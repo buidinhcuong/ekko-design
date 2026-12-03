@@ -35,7 +35,7 @@ Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
   (`assets/templates/slide-layouts.html` xem trực tiếp, ← →, phím G xem dạng lưới), K-Wave làm nền slide chuyển chương,
   quy tắc cân bằng chữ/khoảng trống, xuất PDF, và **deck mẫu hoàn chỉnh 27 slide** Financial Health Package
   (`assets/examples/financial-health-deck/`: mã nguồn, ảnh xem trước từng slide, bảng giải thích layout từng slide).
-  Có 5 kiểu cover (mega, split, frame, panel, band). Làm xong slide, Claude luôn đề xuất **xuất file PPTX để tải lên Canva**:
+  Có 5 kiểu cover (mega, split, frame, panel, band). Làm xong slide, AI (Claude, Codex, Gemini, Cursor, Copilot, ChatGPT) luôn đề xuất **xuất file PPTX để tải lên Canva**:
   chữ là text box sửa được, khung màu là shape, ảnh/điện thoại/K-Wave là hình riêng thay được
   (`scripts/export-pptx/`, hướng dẫn trong `references/canva-export.md`).
 - **`ekko-social-post`**: kích thước & vùng an toàn từng nền tảng, công thức 10 dạng post, K-Wave chạy liền qua carousel,
@@ -230,7 +230,9 @@ Chỉ cần nhớ một lệnh. Claude đọc yêu cầu và tự chọn skill c
 
 Gõ riêng `/ekko-design` (không kèm yêu cầu) để xem danh sách việc có thể làm.
 
-**Làm slide xong → sửa tiếp trên Canva:** Claude sẽ hỏi có xuất file PPTX không. Đồng ý thì nhận file `.pptx`,
+**Làm slide xong → sửa tiếp trên Canva:** AI sẽ hỏi có xuất file PPTX không, ở mọi công cụ. Việc xuất cần chạy lệnh
+trên máy, nên làm được trong Claude Code, Codex, Gemini CLI, Cursor, Copilot. Trong ChatGPT, Gemini app hay Project,
+AI vẫn đề xuất rồi hướng dẫn mở deck sang một trong các công cụ trên để xuất. Đồng ý thì nhận file `.pptx`,
 vào Canva chọn **Tạo thiết kế → Nhập tệp** (hoặc kéo file vào trang chủ Canva). Chữ sửa được, ảnh thay được.
 Nếu Canva báo thiếu font, thêm Bricolage Grotesque và Newsreader vào Brand Kit rồi nhập lại.
 Canva không cho 2 font trong cùng một text box, nên chữ nghiêng Newsreader (vd. *count.*) được tách thành text box

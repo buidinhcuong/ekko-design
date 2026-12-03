@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.2 (2026-12-03)
+
+- **Canva offer in every agent.** `ekko-slide` Step 5 now leads into Step 6, and Step 6 says the PPTX offer applies in
+  Claude, Codex, Gemini, Cursor, Copilot and ChatGPT, whether the skill was loaded through the router or directly.
+- The exporter is copied into the working folder before `npm install`, so it works when the installed skill folder
+  is read-only (Codex sandbox). Tested from a Codex-style install (`~/.agents/skills`, read-only).
+- Chat apps that can't run commands still offer the export and tell the user where to run it; they don't build a
+  PPTX another way. The knowledge pack's `INSTRUCTIONS.md` gets the same rule (rule 7).
+- `install.sh` no longer copies a local `node_modules`.
+
 ## 1.7.1 (2026-12-02)
 
 - **Screens updated from the new Figma export.** `ekko-app-mockup` now has 175 real screens. The ỨNG LƯƠNG flow is split
