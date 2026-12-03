@@ -53,10 +53,10 @@ Show flows in the order a user goes through them (left → right, back → front
 
 - `<div class="screen" data-real="<file>"></div>` inside the phone (`mockup.css`), with `../screens/screens.js` and
   `../screens/real-screen.js` loaded. The screen is **cover-fitted, never stretched**: the design frames are 390 × 844 pt
-  (a few are 402 × 874), the phone hole is 402 × 874, so a 390-pt screen loses about 1 pt on each side.
+  (a few are 402 × 874), the phone screen box is 404 × 876, so a 390-pt screen is scaled up about 3.8% and loses under 1 pt on each side.
 - Tall frames (scrolling screens such as `home/home-01--1-102391`, 390 × 1499) keep the **top** by default;
   `data-align="center|bottom"` shows another part. The status bar stays visible at the top.
-- In Figma, Slides or Keynote, place the WebP under the frame SVG at x 21, y 18, 402 × 874 (cover), radius 56.
+- In Figma, Slides or Keynote, place the WebP under the frame PNG (frame at 448 × 914) at x 22, y 19, 404 × 876 (cover), radius 52.
 - The composer (`mockup-composer.html`) starts with two real screens; drop the WebPs from `assets/screens/` into it.
 
 ## Changing the fee (the only allowed edit)

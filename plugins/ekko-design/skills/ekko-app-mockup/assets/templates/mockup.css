@@ -1,11 +1,11 @@
 /* Ekko app mockup: shared CSS for the static composition templates.
    Load after ekko-tokens.css. Every color, radius and shadow is a DS token.
 
-   <div class="device" style="--s:.9; left:900px; top:150px">        size = 444×910 × --s
-     <div class="phone">                                                 native 444×910, scaled
+   <div class="device" style="--s:.9; left:900px; top:150px">        size = 448×914 × --s
+     <div class="phone">                                                 native 448×914, scaled
        <div class="body" style="--ry:-12deg; --rx:4deg">                optional tilt
-         <div class="screen" data-real="home/home-49--1-102625"></div>   402×874 hole, filled by ../screens/real-screen.js
-         <img class="frame" src="../frames/phone-midnight.svg" alt="">
+         <div class="screen" data-real="home/home-49--1-102625"></div>   404×876, filled by ../screens/real-screen.js
+         <img class="frame" src="../frames/phone-black.webp" alt="">   black | burgundy | blue | silver
        </div>
      </div>
    </div>
@@ -35,22 +35,22 @@ body { position: relative; font-family: var(--font-primary); -webkit-font-smooth
 .wave path { stroke: var(--wave); fill: none; stroke-linecap: round; }
 
 /* Device */
-.device { position: absolute; width: calc(444px * var(--s, 1)); height: calc(910px * var(--s, 1)); }
-.device .phone { position: absolute; left: 0; top: 0; width: 444px; height: 910px; transform: scale(var(--s, 1)); transform-origin: 0 0; }
+.device { position: absolute; width: calc(448px * var(--s, 1)); height: calc(914px * var(--s, 1)); }
+.device .phone { position: absolute; left: 0; top: 0; width: 448px; height: 914px; transform: scale(var(--s, 1)); transform-origin: 0 0; }
 .device .body {
   position: absolute; inset: 0;
   transform: perspective(2400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg));
   transform-origin: 50% 50%;
 }
-.device .body::before { /* DS shadow under the phone body (the body is 438 wide; the keys stick out 3 each side) */
-  content: ""; position: absolute; left: 3px; right: 3px; top: 0; bottom: 0; border-radius: 74px; box-shadow: var(--shadow-xl);
+.device .body::before { /* DS shadow under the phone body (body 430×901 at 9,6; the side keys stick out ~2) */
+  content: ""; position: absolute; left: 9px; top: 6px; width: 430px; height: 901px; border-radius: 82px; box-shadow: var(--shadow-xl);
 }
-.device .screen { position: absolute; left: 21px; top: 18px; width: 402px; height: 874px; border-radius: 56px; overflow: hidden; background: var(--grey-900); }
-.device .screen > iframe { display: block; width: 402px; height: 874px; border: 0; }
+.device .screen { position: absolute; left: 22px; top: 19px; width: 404px; height: 876px; border-radius: 52px; overflow: hidden; background: var(--grey-900); }
+.device .screen > iframe { display: block; width: 404px; height: 876px; border: 0; }
 .device .screen > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; } /* never stretch: cover + crop */
 .device .screen > img.align-center { object-position: 50% 50%; }
 .device .screen > img.align-bottom { object-position: 50% 100%; }
-.device .frame { position: absolute; left: 0; top: 0; width: 444px; height: 910px; pointer-events: none; }
+.device .frame { position: absolute; left: 0; top: 0; width: 448px; height: 914px; pointer-events: none; }
 
 /* Floating callout: a crop of a real screen (real-screen.js fills it), scaled by --s. One per layout. */
 .float-crop { position: absolute; transform: scale(var(--s, 1)); transform-origin: 0 0; box-shadow: var(--shadow-lg); background: var(--base-white); }

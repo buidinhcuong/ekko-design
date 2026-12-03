@@ -98,6 +98,6 @@ The Figma file "[Ekko UI] - User Interface" › page **"Appstore"** holds the li
 1242 × 2688, `ios2_*` 1290 × 2796, `ios 5_5` 1242 × 2208 and `android*` 1242 × 2208, 4 screenshots each.
 It still uses **Brand Guideline v1**: Lime `#CDF836`, a Jade-like `#CCE7E3`, Space Grotesk + Nunito Sans,
 and photographed iPhone 13 Pro / Galaxy S20 frames. Migrate it to v2 when the next listing update ships:
-v2 colors and tokens, Bricolage Grotesque + Newsreader 60pt italic, the official logo SVG, the generic
-frame from this skill, and a 9:16 Android set (1242 × 2208 is 16:9-ish and fine for Play, but 1080 × 1920 is
+v2 colors and tokens, Bricolage Grotesque + Newsreader 60pt italic, the official logo SVG, the Ekko
+frames from this skill, and a 9:16 Android set (1242 × 2208 is 16:9-ish and fine for Play, but 1080 × 1920 is
 the simpler target). Keep the caption storyline and order above as the starting point.

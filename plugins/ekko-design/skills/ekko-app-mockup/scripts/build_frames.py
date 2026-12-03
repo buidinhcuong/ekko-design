@@ -1,117 +1,65 @@
 #!/usr/bin/env python3
-"""Generate the generic Ekko phone frames.
+"""Build assets/frames/frames.js from the Ekko phone frames.
 
-Writes, next to this skill:
-  assets/frames/phone-<finish>.svg        punch-hole camera
-  assets/frames/phone-<finish>-pill.svg   pill camera
-  assets/frames/frames.js                 the same SVGs + geometry for the browser composer
-                                          (inline strings, so canvas export works from file://)
+The frames are the 4 images Ekko supplied (assets/frames/phone-<finish>.png and .webp, 980 x 2000 px, transparent
+outside the body and inside the screen). This script measures them and writes frames.js: the geometry plus each
+frame as a WebP data URI, so the browser composer can draw them on a canvas even from file:// (no "tainted" canvas).
 
-The frame is drawn from scratch: a brand-neutral modern phone (rounded body, thin black
-bezel, punch-hole or pill camera, volume + power keys on the right). It is not a copy of
-any real device. All colors are Ekko DS primitives (see ekko-design-system references/tokens.md).
+Geometry, in frame units (1 unit = 1 app point; the screen hole holds a 402 x 874 screen):
+  canvas  448 x 914   (980 x 2000 px image, k = 448 / 980 = 0.4571 units per px)
+  body    x=9  y=6  w=430 h=901 r=82     the phone outline (side keys stick out ~2 units), for the shadow
+  hole    x=22.9 y=20.1 w=402.3 h=874.1  transparent screen opening, corner radius ~64
+  screen  x=22 y=19 w=404 h=876 r=52      where the screenshot goes: 1 unit of bleed under the bezel, and r=52
+                                          (not 64) so the squircle hole corners are fully covered
 
-Geometry (SVG user units = app points, 1 unit = 1pt of a 402x874 screen):
-  canvas  444 x 910   (body 438 wide + 3 on each side for the keys)
-  body    x=3  y=0  w=438 h=910 r=74
-  screen  x=21 y=18 w=402 h=874 r=56   <- transparent hole, put the screen here
-  clip    x=19 y=16 w=406 h=878 r=58   <- clip for the screenshot (sits under the bezel)
-
-Run: python3 scripts/build_frames.py
+Run: python3 scripts/build_frames.py   (after replacing a phone-<finish>.png/.webp)
 """
+import base64
 import json
 import pathlib
 
+from PIL import Image
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "frames"
-
-W, H = 444, 910
-BODY = dict(x=3, y=0, w=438, h=910, r=74)
-SCREEN = dict(x=21, y=18, w=402, h=874, r=56)
-CLIP = dict(x=19, y=16, w=406, h=878, r=58)
-GLASS = dict(x=8, y=5, w=428, h=900, r=69)  # black glass bezel, inside the metal rim
-CAM_Y = 47  # camera centre (screen y = 29)
-
-# DS primitives only. base = rim colour, hi = specular edge, shade = edge shadow, key = side keys
-FINISHES = {
-    "midnight":    dict(name="Midnight",    base="#00034F", hi="#253593", shade="#131B4D", key="#192465"),
-    "black":       dict(name="Black",       base="#1B1C1D", hi="#4F4F4F", shade="#141414", key="#232323"),
-    "silver":      dict(name="Silver",      base="#ECECEC", hi="#FFFFFF", shade="#A5A5A5", key="#DBDBDB"),
-    "payday-blue": dict(name="Payday Blue", base="#3E58F1", hi="#90A3F4", shade="#253593", key="#3247C2"),
-}
-BEZEL = "#141414"   # grey-900
-EDGE = "#232323"    # grey-800
-LENS = "#131B4D"    # payday-blue-900
+FINISHES = {"black": "Đen", "burgundy": "Đỏ mận", "blue": "Xanh", "silver": "Bạc"}
+W, H = 448, 914
+BODY = dict(x=9, y=6, w=430, h=901, r=82)
+SCREEN = dict(x=22, y=19, w=404, h=876, r=52)
 
 
-def rr(x, y, w, h, r):
-    """Rounded-rect path (clockwise)."""
-    return (f"M{x + r} {y}H{x + w - r}A{r} {r} 0 0 1 {x + w} {y + r}V{y + h - r}"
-            f"A{r} {r} 0 0 1 {x + w - r} {y + h}H{x + r}A{r} {r} 0 0 1 {x} {y + h - r}"
-            f"V{y + r}A{r} {r} 0 0 1 {x + r} {y}Z")
-
-
-def g(d):
-    return rr(d["x"], d["y"], d["w"], d["h"], d["r"])
-
-
-def svg(finish, camera):
-    f = FINISHES[finish]
-    s = SCREEN
-    hole = g(s)
-    if camera == "pill":
-        cam = (f'<rect x="{W / 2 - 60:g}" y="{CAM_Y - 18}" width="120" height="36" rx="18" fill="{BEZEL}"/>'
-               f'<circle cx="{W / 2 + 40:g}" cy="{CAM_Y}" r="6" fill="{LENS}"/>'
-               f'<circle cx="{W / 2 + 38.5:g}" cy="{CAM_Y - 1.5}" r="1.5" fill="#FFFFFF" fill-opacity=".35"/>')
-    else:
-        cam = (f'<circle cx="{W / 2:g}" cy="{CAM_Y}" r="9" fill="{BEZEL}"/>'
-               f'<circle cx="{W / 2:g}" cy="{CAM_Y}" r="4.5" fill="{LENS}"/>'
-               f'<circle cx="{W / 2 - 1.5:g}" cy="{CAM_Y - 1.5}" r="1.5" fill="#FFFFFF" fill-opacity=".35"/>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" data-screen-x="{s['x']}" data-screen-y="{s['y']}" data-screen-w="{s['w']}" data-screen-h="{s['h']}" data-screen-r="{s['r']}" data-finish="{finish}" data-camera="{camera}">
-<!-- Ekko generic phone frame · finish: {f['name']} · camera: {camera}
-     Canvas {W}x{H}. Transparent screen: x={s['x']} y={s['y']} w={s['w']} h={s['h']} r={s['r']} (402x874 app points).
-     Clip screenshots to x={CLIP['x']} y={CLIP['y']} w={CLIP['w']} h={CLIP['h']} r={CLIP['r']} and draw this frame on top.
-     Generated by scripts/build_frames.py. Edit the script, not this file. -->
-<defs>
-<linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="{f['shade']}"/><stop offset=".012" stop-color="{f['hi']}"/><stop offset=".05" stop-color="{f['base']}"/>
-<stop offset=".95" stop-color="{f['base']}"/><stop offset=".988" stop-color="{f['hi']}"/><stop offset="1" stop-color="{f['shade']}"/>
-</linearGradient>
-<linearGradient id="key" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="{f['key']}"/><stop offset=".5" stop-color="{f['hi']}"/><stop offset="1" stop-color="{f['key']}"/>
-</linearGradient>
-</defs>
-<rect x="{W - 7}" y="226" width="7" height="100" rx="2.5" fill="url(#key)"/>
-<rect x="{W - 7}" y="350" width="7" height="64" rx="2.5" fill="url(#key)"/>
-<path fill-rule="evenodd" fill="url(#rim)" d="{g(BODY)}{hole}"/>
-<path fill="none" stroke="{f['hi']}" stroke-opacity=".55" stroke-width="1.5" d="{rr(BODY['x'] + .75, .75, BODY['w'] - 1.5, H - 1.5, BODY['r'] - .75)}"/>
-<path fill="none" stroke="{f['shade']}" stroke-opacity=".7" d="{rr(GLASS['x'] - .5, GLASS['y'] - .5, GLASS['w'] + 1, GLASS['h'] + 1, GLASS['r'] + .5)}"/>
-<path fill-rule="evenodd" fill="{BEZEL}" d="{g(GLASS)}{hole}"/>
-<path fill="none" stroke="{EDGE}" d="{rr(s['x'] - .5, s['y'] - .5, s['w'] + 1, s['h'] + 1, s['r'] + .5)}"/>
-{cam}
-</svg>
-"""
+def measure(png: pathlib.Path):
+    """Return the transparent screen hole in frame units, to check the image matches the geometry above."""
+    im = Image.open(png).convert("RGBA")
+    a = im.getchannel("A").load()
+    w, h = im.size
+    cx, cy, col = w // 2, h // 2, w // 2 - 250
+    l = next(x for x in range(cx, -1, -1) if a[x, cy] > 128) + 1
+    r = next(x for x in range(cx, w) if a[x, cy] > 128) - 1
+    t = next(y for y in range(cy, -1, -1) if a[col, y] > 128) + 1
+    b = next(y for y in range(cy, h) if a[col, y] > 128) - 1
+    k = W / w
+    return (w, h), dict(x=round(l * k, 1), y=round(t * k, 1), w=round((r - l + 1) * k, 1), h=round((b - t + 1) * k, 1))
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    js = {}
+    data, holes = {}, {}
     for finish in FINISHES:
-        for camera in ("punch", "pill"):
-            text = svg(finish, camera)
-            name = f"phone-{finish}" + ("-pill" if camera == "pill" else "")
-            (OUT / f"{name}.svg").write_text(text)
-            js[f"{finish}/{camera}"] = text
-    data = {
-        "width": W, "height": H, "body": BODY, "screen": SCREEN, "clip": CLIP,
-        "finishes": {k: v["name"] for k, v in FINISHES.items()},
-        "svg": js,
-    }
+        png, webp = OUT / f"phone-{finish}.png", OUT / f"phone-{finish}.webp"
+        size, hole = measure(png)
+        assert size == (980, 2000), f"{png.name}: expected 980x2000, got {size}"
+        holes[finish] = hole
+        data[finish] = "data:image/webp;base64," + base64.b64encode(webp.read_bytes()).decode()
+    if len({json.dumps(h, sort_keys=True) for h in holes.values()}) != 1:
+        raise SystemExit(f"The frames don't share one screen hole: {holes}")
+    phone = {"width": W, "height": H, "body": BODY, "screen": SCREEN, "clip": SCREEN,
+             "hole": next(iter(holes.values())), "finishes": FINISHES, "img": data}
     (OUT / "frames.js").write_text(
-        "/* Generated by scripts/build_frames.py. Ekko generic phone frames for the browser composer.\n"
-        "   Inline SVG strings so canvas export also works when the page is opened from file://. */\n"
-        "window.EKKO_PHONE = " + json.dumps(data, ensure_ascii=False) + ";\n")
-    print(f"wrote {len(js)} SVGs + frames.js to {OUT}")
+        "/* Generated by scripts/build_frames.py. Ekko phone frames for the browser composer:\n"
+        "   geometry in frame units (448 x 914, screen 404 x 876 at 22,19) + each frame as a WebP data URI,\n"
+        "   so canvas export also works when the page is opened from file://. */\n"
+        "window.EKKO_PHONE = " + json.dumps(phone, ensure_ascii=False) + ";\n")
+    print(f"frames.js: {len(data)} frames, hole {phone['hole']}")
 
 
 if __name__ == "__main__":

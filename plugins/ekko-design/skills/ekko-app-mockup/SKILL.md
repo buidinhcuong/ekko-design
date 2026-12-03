@@ -1,12 +1,12 @@
 ---
 name: ekko-app-mockup
-description: Present Ekko app screens inside phone frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 175 real screens exported from the Ekko app design (Ekko Screens.fig) with an index; mockups may only show these real screens (never invented or edited UI, only the salary-advance fee and net amount may change). Covers placing and cropping screens (never stretched, status bar kept), composition recipes (single, duo, trio, tilted, a floating crop of a real screen, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export (browser composer or headless-Chrome script). Ships a generic phone frame (SVG), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
+description: Present Ekko app screens inside phone frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 175 real screens exported from the Ekko app design (Ekko Screens.fig) with an index; mockups may only show these real screens (never invented or edited UI, only the salary-advance fee and net amount may change). Covers placing screens (never stretched, status bar kept), composition recipes (single, duo, trio, tilted, a floating crop of a real screen, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export. Ships 4 Ekko phone frames (black, burgundy, blue, silver), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
 ---
 
 # Ekko App Mockup
 
 Ekko's app screens are the product's best ad: they show a worker getting paid today. This skill puts those
-screens into a clean, generic phone frame and composes them for decks, social, the web and the stores.
+screens into the Ekko phone frames and composes them for decks, social, the web and the stores.
 The screens themselves are **the real app**: 175 screens exported from the design file *Ekko Screens.fig*, in
 `assets/screens/`, listed in `references/real-screens.md`.
 **Read `ekko-design-system` first** (at least its `SKILL.md` and `references/brand-and-slides.md`): every color,
@@ -38,10 +38,9 @@ store rules. It never adds new colors.
    UI stays exactly as exported. To show a fee, use the **ỨNG LƯƠNG Có phí** screens (`ung-luong-co-phi/…`, no
    promotion badge); the Có khuyến mãi screens (`ung-luong/…`) are for a fully waived fee.
    **Never use a screen that shows "Khoản phải trả"** (removed from the skill; see "Không dùng" in `real-screens.md`).
-1. **Use the generic Ekko frame only** (`assets/frames/`). It's drawn from scratch with no maker logo,
-   so it is safe for public, paid and store use, and it doesn't date the artwork. Don't paste Apple or
-   Samsung marketing device images or mockup-site frames: their licences rarely allow it and they
-   go out of date every product cycle.
+1. **Use the Ekko phone frames only** (`assets/frames/phone-<finish>.png|.webp`): the 4 frames Ekko chose, in
+   `black`, `burgundy`, `blue` and `silver`, with a Dynamic Island. Don't swap in other device images or
+   mockup-site frames, and don't recolour, redraw or crop the frames.
 2. **Never stretch a screen.** Scale uniformly to cover the 402 × 874 screen and crop. Tall captures keep
    the top (status bar + header) unless the story is lower down. Distortion is what makes mockups look fake.
 3. **Pick clean screens.** The real screens already use dummy data (Nguyễn Văn Anh, 0987654321). Skip screens
@@ -65,7 +64,7 @@ store rules. It never adds new colors.
 **A. Composer (no code).** Open `assets/templates/mockup-composer.html` in Chrome (double-click works;
 it's offline-capable except Google Fonts). Drop or paste up to 3 screenshots (screenshot 1 = front phone),
 then choose layout (Một/Hai/Ba máy), size (phone only, slide, 1080², 1080×1350, story/Play 1080×1920,
-App Store 1290×2796, Play feature 1024×500), background, frame finish, camera, headline (`*chữ*` = italic),
+App Store 1290×2796, Play feature 1024×500), background, frame finish (Đen, Đỏ mận, Xanh, Bạc), headline (`*chữ*` = italic),
 logo, K-Wave, toast, and 1×/2×. **Tải PNG** downloads, **Copy PNG** puts it on the clipboard. Tall screenshots
 get a Đầu/Giữa/Cuối crop control.
 
@@ -83,10 +82,10 @@ It reads the size from `<meta name="ekko:size" content="WxH">`. `--transparent` 
 **The phone in HTML** (`mockup.css`):
 
 ```html
-<div class="device" style="--s:.9; left:960px; top:150px">          <!-- 444×910 × --s -->
+<div class="device" style="--s:.9; left:960px; top:150px">          <!-- 448×914 × --s -->
   <div class="phone"><div class="body" style="--ry:-12deg; --rx:6deg">   <!-- tilt optional -->
     <div class="screen" data-real="home/home-49--1-102625"></div>     <!-- a real screen, see references/real-screens.md -->
-    <img class="frame" src="../frames/phone-midnight.svg" alt="">
+    <img class="frame" src="../frames/phone-black.webp" alt="">     <!-- black | burgundy | blue | silver -->
   </div></div>
 </div>
 ```
@@ -94,13 +93,14 @@ It reads the size from `<meta name="ekko:size" content="WxH">`. `--transparent` 
 Load `../screens/screens.js` and `../screens/real-screen.js` on the page; they fill every `.screen[data-real]` and
 `.float-crop[data-real]` (and apply `data-money`). A screenshot from the user goes in as `<img>` instead.
 
-**C. Figma / Slides / Keynote.** Place `assets/frames/phone-<finish>.svg` on top of a real screen (`assets/screens/…webp`). Put the
-screenshot at x 21, y 18 (frame units), 402 × 874, corner radius 56, then scale the group. Use the DS
-`shadow-xl` effect on the group.
+**C. Figma / Slides / Keynote / Canva.** Place `assets/frames/phone-<finish>.png` (980 × 2000 px) on top of a real
+screen (`assets/screens/…webp`). With the frame at 448 × 914, put the screen at x 22, y 19, 404 × 876, corner
+radius 52, then scale the group. Use the DS `shadow-xl` effect on the group.
 
-**Frame geometry** (SVG units = app pt): canvas **444 × 910** · screen hole **x 21, y 18, 402 × 874, r 56** ·
-clip for screenshots x 19, y 16, 406 × 878, r 58 · body r 74. Finishes: `midnight`, `black`, `silver`,
-`payday-blue`; cameras: punch-hole (default) or `-pill`. Regenerate with `python3 scripts/build_frames.py`.
+**Frame geometry** (frame units = app pt): canvas **448 × 914** (image 980 × 2000 px) · screen box **x 22, y 19,
+404 × 876, r 52** (the transparent hole is x 22.9, y 20.1, 402.3 × 874.1 with squircle corners; the box bleeds
+1 unit under the bezel and r 52 covers the corners) · body x 9, y 6, 430 × 901, r 82 (for the shadow).
+Finishes: `black`, `burgundy`, `blue`, `silver`. After replacing a frame image, run `python3 scripts/build_frames.py`.
 
 **Shipping a template:** templates link the sibling skill's files
 (`../../../ekko-design-system/assets/tokens/ekko-tokens.css`, logos, K-Wave). When you hand files to someone,
@@ -110,7 +110,7 @@ and fix the paths. Each template says so in a comment.
 
 ## Step 4: Check before you deliver
 
-- [ ] Frame is the generic Ekko frame; one finish for the whole layout/series
+- [ ] Frame is an Ekko frame from `assets/frames/`; one finish for the whole layout/series
 - [ ] Screens are cover-fitted, not stretched; status bar present; corners clipped cleanly by the frame
 - [ ] Every screen is a real one from `assets/screens/` (or the user's screenshot); no drawn or added UI
 - [ ] Only the fee and the amounts that follow from it changed (`data-money`); the numbers add up
@@ -138,8 +138,8 @@ assets/
   screens/screens.js              GENERATED data for real-screen.js
   screens/real-screen.js          fills .screen / .float-crop with real screens; data-money changes the fee
   screens/composer-defaults.js    GENERATED 2 real screens (data URIs) shown in the composer
-  frames/phone-<finish>[-pill].svg  generic phone frames (midnight, black, silver, payday-blue)
-  frames/frames.js                same frames + geometry for the composer (inline, so canvas export works offline)
+  frames/phone-<finish>.png|.webp  Ekko phone frames, 980×2000 px, transparent screen (black, burgundy, blue, silver)
+  frames/frames.js                same frames (WebP data URIs) + geometry for the composer, so canvas export works offline
   templates/mockup-composer.html  drag-and-drop composer → PNG (canvas)
   templates/slide-product-screens.html  1920×1080 product slide (archetype 7)
   templates/social-post.html      1080×1350 social post, tilted phone
@@ -148,6 +148,6 @@ assets/
   previews/*.jpg                  what the templates and frames look like
 scripts/
   render.py                       HTML → PNG/JPG at exact size and 2× via headless Chrome (stdlib only)
-  build_frames.py                 regenerates the frame SVGs and frames.js
+  build_frames.py                 checks the frame images and rebuilds frames.js
   import_screens.py               imports a new Figma export of Ekko Screens.fig (WebP, measure money fields, index)
 ```

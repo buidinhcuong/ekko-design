@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ekko Mockup Composer</title>
 <!--
-  Ekko mockup composer: drop / pick / paste app screenshots, put them in the generic Ekko phone frame,
+  Ekko mockup composer: drop / pick / paste app screenshots, put them in an Ekko phone frame (4 finishes),
   pick a layout, canvas size, background and headline, then export a PNG (1× or 2×) in the browser.
   Works offline (file:// is fine) except Google Fonts: Bricolage Grotesque needs a connection the first time.
 
-  Depends on: ../frames/frames.js (frame SVGs + geometry, inline so canvas export is never "tainted")
+  Depends on: ../frames/frames.js (frame images as data URIs + geometry, so canvas export is never "tainted")
               ../screens/composer-defaults.js (2 real Ekko screens shown before you drop your own, as data URIs)
               ekko-tokens.css (UI + every canvas color is read from the DS CSS variables)
   Shipping: copy ekko-tokens.css + fonts/ (side by side) and frames.js next to this file and fix the 2 paths.
@@ -179,13 +179,10 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
       <div class="opt">
         <span class="lbl" id="l-frame">Khung máy</span>
         <div class="grid-seg" role="group" aria-labelledby="l-frame" data-opt="finish">
-          <button type="button" data-v="midnight"><i class="sw" style="background:var(--ekko-midnight)"></i>Midnight</button>
-          <button type="button" data-v="black"><i class="sw" style="background:var(--base-black)"></i>Đen</button>
-          <button type="button" data-v="silver"><i class="sw" style="background:var(--grey-200)"></i>Bạc</button>
-          <button type="button" data-v="payday-blue"><i class="sw" style="background:var(--payday-blue-500)"></i>Payday Blue</button>
-        </div>
-        <div class="seg sm" role="group" aria-label="Camera" data-opt="camera">
-          <button type="button" data-v="punch">Camera chấm</button><button type="button" data-v="pill">Camera viên</button>
+          <button type="button" data-v="black"><i class="sw" style="background:#3F3C40"></i>Đen</button>
+          <button type="button" data-v="burgundy"><i class="sw" style="background:#6E4B52"></i>Đỏ mận</button>
+          <button type="button" data-v="blue"><i class="sw" style="background:#C5CFE0"></i>Xanh</button>
+          <button type="button" data-v="silver"><i class="sw" style="background:#C9C9C9"></i>Bạc</button>
         </div>
       </div>
 
@@ -256,12 +253,13 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
   // Thick K-Wave ribbon (ekko-design-system/assets/k-wave/k-wave-loop-jade.svg), viewBox 888×467
   const WAVE = { w: 888, h: 467, width: 150.215, d: 'M-107 284.546C-25.4838 201.874 59.479 121.845 159.675 85.4933C197.049 71.9257 264.738 58.9273 264.765 134.348C264.793 195.356 225.765 234.847 189.563 262.882C127.747 310.781 44.7142 352.035 20.5888 451.525C13.5718 480.477 15.3088 514.754 29.9909 538.071C59.8098 585.456 110.763 562.801 145.145 539.576C207.636 497.35 261.953 437.333 312.92 373.938C345.772 333.07 417.541 215.845 468.08 287.887C499.843 333.18 466.757 400.412 444.534 439.609C421.815 479.67 399.468 519.436 378.596 560.947C369.718 578.608 361.06 602.806 370.958 619.476C377.341 630.217 388.908 632.401 399.178 631.74C426.598 629.978 452.309 614.207 476.862 597.831C515.628 571.999 553.553 544.001 591.12 515.232C622.359 491.309 655.28 469.59 683.72 439.866C736.134 385.082 776.554 306.118 784.564 216.671C786.37 196.476 786.439 175.216 779.973 156.783C771.219 131.814 751.34 115.952 730.895 111.802C703.255 106.203 674.621 119.936 653.101 143.711C631.582 167.468 616.624 200.423 606.519 235.122C587.398 300.776 585.261 377.555 609.634 440.05C624.551 478.293 650.248 509.375 680.356 525.238C712.96 542.404 738.864 535.262 769.689 517.123C828.596 482.46 875.22 413.007 888 327.929' };
 
-  const defaults = { layout: 'single', size: 'portrait', bg: 'jade', finish: 'midnight', camera: 'punch', scale: '1',
+  const defaults = { layout: 'single', size: 'portrait', bg: 'jade', finish: 'black', scale: '1',
     headline: 'Nhận lương\n*linh hoạt*', subline: 'Vì bạn xứng đáng hưởng thụ thành quả lao động của mình!',
     logo: true, wave: true };
   const opts = { ...defaults };
-  try { Object.assign(opts, JSON.parse(localStorage.getItem('ekko-mockup-composer-v1') || '{}')); } catch {}
-  const save = () => { try { localStorage.setItem('ekko-mockup-composer-v1', JSON.stringify(opts)); } catch {} };
+  try { Object.assign(opts, JSON.parse(localStorage.getItem('ekko-mockup-composer-v2') || '{}')); } catch {}
+  if (!P.img[opts.finish]) opts.finish = defaults.finish;
+  const save = () => { try { localStorage.setItem('ekko-mockup-composer-v2', JSON.stringify(opts)); } catch {} };
 
   const shots = []; // { img, name, align, url }
   const out = $('#out');
@@ -270,7 +268,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
   const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
   const svgURL = (s) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
   const frameCache = {}, logoCache = {};
-  const frameImg = (finish, camera) => frameCache[finish + camera] ||= loadImg(svgURL(P.svg[finish + '/' + camera]));
+  const frameImg = (finish) => frameCache[finish] ||= loadImg(P.img[finish] || P.img.black);
   const logoImg = (color) => logoCache[color] ||= loadImg(svgURL(LOGO_SVG.split(LOGO_FILL).join(color)));
   const fontsReady = (async () => {
     const vi = 'Nhận lương linh hoạt Ứng đ ĐÃ';
@@ -286,7 +284,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
 
   // ---------- geometry ----------
   const FW = P.width, FH = P.height, SCR = P.screen, CLIP = P.clip, BODY = P.body;
-  // Phone positions in frame units (1 = native 444×910 frame). Draw order = array order (back → front).
+  // Phone positions in frame units (1 = native 448×914 frame). Draw order = array order (back → front).
   function groupFor(layout) {
     if (layout === 'duo') return { w: FW + 275, h: FH + 64, phones: [{ slot: 1, x: 0, y: 0, s: 1 }, { slot: 0, x: 275, y: 64, s: 1 }] };
     if (layout === 'trio') return { w: 984, h: FH, phones: [
@@ -308,7 +306,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
   async function drawPhone(ctx, img, align, x, y, k, frame) {
     // 1. DS shadow-xl under the body (k = px per frame unit, so the shadow scales with the phone)
     withShadow(ctx, '--shadow-xl', k, () => { ctx.beginPath(); ctx.roundRect(x + BODY.x * k, y, BODY.w * k, BODY.h * k, BODY.r * k); ctx.fillStyle = tok('--grey-900', '#141414'); ctx.fill(); });
-    // 2. Screenshot: cover-fit into the 402×874 screen (never stretched), clipped to the rounded screen
+    // 2. Screenshot: cover-fit into the 404×876 screen box (never stretched), clipped to the rounded screen
     ctx.save();
     ctx.beginPath(); ctx.roundRect(x + CLIP.x * k, y + CLIP.y * k, CLIP.w * k, CLIP.h * k, CLIP.r * k); ctx.clip();
     ctx.fillStyle = tok('--grey-900', '#141414'); ctx.fillRect(x + CLIP.x * k, y + CLIP.y * k, CLIP.w * k, CLIP.h * k);
@@ -318,7 +316,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, x + SCR.x * k + (sw - dw) / 2, y + SCR.y * k + dy, dw, dh);
     ctx.restore();
-    // 3. Frame on top (camera sits over the screenshot)
+    // 3. Frame on top (the Dynamic Island sits over the screenshot)
     ctx.drawImage(frame, x, y, FW * k, FH * k);
   }
 
@@ -361,7 +359,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
     const imgs = [0, 1, 2].map(i => shots[i] ? shots[i] : { img: smp[i === 2 ? 0 : i], align: 'top' });
     const theme = BG[opts.bg], size = SIZES[opts.size], group = groupFor(opts.layout);
     const fg = c(theme.fg), accent = c(theme.accent);
-    const frame = await frameImg(opts.finish, opts.camera);
+    const frame = await frameImg(opts.finish);
 
     let W, H, gk, gx, gy, text = null;
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d');

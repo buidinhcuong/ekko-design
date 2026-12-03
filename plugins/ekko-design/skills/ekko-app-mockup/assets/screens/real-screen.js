@@ -21,7 +21,7 @@
   const BASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
   const DATA = window.EKKO_SCREENS || {};
   const FONT = '"Bricolage Grotesque", system-ui, sans-serif';
-  const HOLE = { w: 402, h: 874 };
+  const HOLE = { w: 404, h: 876 };   // fallback when the node has no size yet
 
   function info(name) {
     const d = DATA[name];
@@ -78,11 +78,12 @@
 
   function screen(node) {
     const name = node.dataset.real, d = info(name), [w, h] = d.pt;
-    const s = Math.max(HOLE.w / w, HOLE.h / h);
+    const box = { w: node.offsetWidth || HOLE.w, h: node.offsetHeight || HOLE.h };  // the .screen box (404×876 in mockup.css)
+    const s = Math.max(box.w / w, box.h / h);
     const align = node.dataset.align || 'top';
-    const top = align === 'top' ? 0 : align === 'bottom' ? HOLE.h - h * s : (HOLE.h - h * s) / 2;
+    const top = align === 'top' ? 0 : align === 'bottom' ? box.h - h * s : (box.h - h * s) / 2;
     node.textContent = '';
-    const layer = el('div', { position: 'absolute', left: ((HOLE.w - w * s) / 2) + 'px', top: top + 'px', width: w + 'px', height: h + 'px',
+    const layer = el('div', { position: 'absolute', left: ((box.w - w * s) / 2) + 'px', top: top + 'px', width: w + 'px', height: h + 'px',
       transform: `scale(${s})`, transformOrigin: '0 0' }, node);
     const img = el('img', { position: 'absolute', inset: '0', width: w + 'px', height: h + 'px', display: 'block' }, layer);
     img.src = url(name); img.alt = node.getAttribute('aria-label') || '';

@@ -12,7 +12,7 @@
   Render the series:
     for n in 1 2 3; do python3 ../../scripts/render.py app-store-screenshot.html --fragment $n -o store-$n.png; done
   Other sizes: pass --size, e.g. --size 1320x2868 (6.9"), 1242x2688 (6.5"), 1080x1920 (Google Play).
-  Shipping: copy ekko-tokens.css + fonts/ (side by side), the logo SVG, ../frames/*.svg, mockup.css and
+  Shipping: copy ekko-tokens.css + fonts/ (side by side), the logo SVG, ../frames/phone-<finish>.webp, mockup.css and
   ../screens/ (WebP + screens.js + real-screen.js) next to your file, then fix the paths below.
   Screens are the real app (references/real-screens.md). Never draw or invent UI.
 -->
@@ -54,7 +54,7 @@
   <div class="device" style="--s:2.225; left:151px; top:1230px">
     <div class="phone"><div class="body">
       <div class="screen" id="screen" aria-label="Màn hình ứng dụng Ekko"></div>
-      <img class="frame" src="../frames/phone-black.svg" alt="">
+      <img class="frame" src="../frames/phone-black.webp" alt="">
     </div></div>
   </div>
 </main>

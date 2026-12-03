@@ -5,53 +5,53 @@ Token values come from `ekko-design-system` (read its `brand-and-slides.md` for 
 
 ## The frame
 
-`assets/frames/` holds a **generic, brand-neutral phone** drawn from scratch: rounded body, thin metal
-rim, black glass bezel, punch-hole (`phone-<finish>.svg`) or pill camera (`phone-<finish>-pill.svg`),
-volume + power keys on the right. It copies no real device and carries no maker logo, so it can ship
-in public decks and store listings. Never swap in Apple/Samsung marketing device images: their
-licence does not cover our use, and they date the artwork every product cycle.
+`assets/frames/` holds the **4 Ekko phone frames**: a modern phone with a Dynamic Island, thin black bezel and
+side keys, as transparent images (`phone-<finish>.png` for Figma, Keynote, Slides and Canva; `phone-<finish>.webp`
+for HTML). The screen area is transparent, so the app screen goes **under** the frame. Use only these frames: don't
+swap in other device images, and don't recolour, redraw or crop them.
 
 | Finish | Rim | Use on |
 |---|---|---|
-| `midnight` | Midnight `#00034F` | Jade, white, grey, Payday Blue (default) |
-| `black` | Base/Black `#1B1C1D` | Any background, especially Payday Blue and Midnight |
-| `silver` | Grey 200 `#ECECEC` | Midnight, Black, Payday Blue (adds a light edge on dark) |
-| `payday-blue` | Payday Blue `#3E58F1` | White, grey, Jade. Never on a Payday Blue background |
+| `black` | Black titanium | Any background (default) |
+| `burgundy` | Deep burgundy | White, grey, Jade. Warm accent; avoid on Payday Blue |
+| `blue` | Light blue titanium | Midnight, Payday Blue, Black (adds a light edge on dark) |
+| `silver` | Silver | Midnight, Black, Payday Blue, Jade |
 
 Use one finish per layout (all phones in a duo/trio match), and keep it the same across a series.
 
 ### Geometry (memorise these numbers)
 
-One SVG unit = one app point. The screen is **402 × 874 pt**, the logical size of the Figma app frames
-("[Ekko UI] - User Interface", iPhone 17).
+One frame unit = one app point. The image is 980 × 2000 px; drawn at **448 × 914** units, its screen hole holds the
+**402 × 874 pt** app screen (the logical size of the Figma app frames, iPhone 17).
 
 | Box | x | y | w | h | radius |
 |---|---|---|---|---|---|
-| SVG canvas | 0 | 0 | **444** | **910** | – |
-| Body (rim) | 3 | 0 | 438 | 910 | 74 |
-| **Screen (transparent hole)** | **21** | **18** | **402** | **874** | **56** |
-| Screenshot clip (sits under the bezel) | 19 | 16 | 406 | 878 | 58 |
-| Camera centre | 222 | 47 | punch r 9 · pill 120 × 36 | | |
+| Frame canvas | 0 | 0 | **448** | **914** | – |
+| Body (for the shadow) | 9 | 6 | 430 | 901 | 82 |
+| Transparent hole (measured) | 22.9 | 20.1 | 402.3 | 874.1 | ~64, squircle |
+| **Screen box (put the screenshot here)** | **22** | **19** | **404** | **876** | **52** |
+| Dynamic Island | 181–266 | 33–65 | | | |
 
-The same numbers are in each SVG (`data-screen-*` attributes and a comment) and in `frames.js`
-(`window.EKKO_PHONE`). To change the frame, edit `scripts/build_frames.py` and run it. Don't edit
-the SVGs by hand.
+The screen box bleeds 1 unit under the bezel on every side, and its radius is 52 (not 64) because the hole's
+corners are a squircle: a 64 circle leaves slivers of background at the corners. The same numbers are in `frames.js`
+(`window.EKKO_PHONE`) and `mockup.css`. After replacing a frame image, run `scripts/build_frames.py`: it checks
+that all 4 frames share the hole and rebuilds `frames.js`.
 
-**Scale:** a phone at scale `s` is `444s × 910s` px and its screen shows the app at `s` px per pt.
+**Scale:** a phone at scale `s` is `448s × 914s` px and its screen shows the app at about `s` px per pt.
 Typical values: slide 0.9 (≈ 820 px tall), social 1080 wide 1.2–1.35, App Store 1290 wide 2.2.
 
 ### Stacking order
 
 1. DS `shadow-xl` under the body (scaled with the phone, so it keeps the same look at any size).
 2. The screen content, clipped to the rounded screen (`clip` box), filled `grey-900` first.
-3. The frame SVG on top. The camera sits over the status bar, like on a real phone.
+3. The frame image on top. The Dynamic Island sits over the status bar, like on a real phone.
 
 In HTML use `assets/templates/mockup.css` (`.device > .phone > .body > .screen + img.frame`). In canvas,
 the composer's `drawPhone()` does the same three steps.
 
 ## Layout recipes
 
-All positions below are for the native frame (444 × 910) and are multiplied by the phone scale.
+All positions below are for the native frame (448 × 914) and are multiplied by the phone scale.
 
 | Recipe | Setup | When |
 |---|---|---|

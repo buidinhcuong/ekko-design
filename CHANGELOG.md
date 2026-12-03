@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0 (2026-12-03)
+
+- **New phone frames.** `ekko-app-mockup` uses the 4 frames Ekko supplied: `black`, `burgundy`, `blue` and `silver`
+  (Dynamic Island, transparent screen; `assets/frames/phone-<finish>.png` and `.webp`, 980 × 2000 px). They replace
+  the drawn SVG frames (midnight, black, silver, payday-blue; punch-hole / pill camera).
+- New geometry: frame 448 × 914 units, screen box x 22, y 19, 404 × 876, radius 52 (covers the squircle corners of
+  the hole). `mockup.css`, `real-screen.js` (fits the screen to its box), the composer (4 finishes, no camera option)
+  and the slide, social and App Store templates use it. `build_frames.py` now checks the images and rebuilds `frames.js`.
+- Previews re-rendered. `ekko-slide` keeps its own frames for now.
+
 ## 1.7.2 (2026-12-03)
 
 - **Canva offer in every agent.** `ekko-slide` Step 5 now leads into Step 6, and Step 6 says the PPTX offer applies in
