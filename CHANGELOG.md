@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.3 (2026-12-04)
+
+- **Home with a fee waiting** added to `ekko-app-mockup` (flow ỨNG LƯƠNG Có phí, now 178 screens):
+  `ung-luong-co-phi/home-cho-thanh-toan-phi`, the home screen whose *Giao dịch chưa hoàn thành* list shows one advance
+  waiting for its fee (*Chờ thanh toán phí giao dịch* + *Thanh toán*) and one with the fee paid. From a full-page
+  screenshot (390×1500 pt, flag `low-res`, upscaled from 520 px): in a phone frame you see the top of the page, and the
+  tab bar sits at the end of the image, not pinned to the bottom.
+
 ## 1.9.2 (2026-12-04)
 
 - **2 new real screens in `ekko-app-mockup`** (flow ỨNG LƯƠNG Có phí, now 177 screens): *Chờ thanh toán phí giao

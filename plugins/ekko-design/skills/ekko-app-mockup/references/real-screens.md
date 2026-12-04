@@ -118,6 +118,7 @@ never present it as a working payment code.
 | `ung-luong-co-phi/login-9--2-302324` | Xác nhận mật khẩu (đã nhập) | Login - 9 (`2:302324`) | 390×844 |  |
 | `ung-luong-co-phi/cho-thanh-toan-phi--qr` | Chờ thanh toán phí giao dịch: mã QR + 3 bước thanh toán qua app ngân hàng | Chờ thanh toán phí (ảnh chat) (`chat-2026-12-04-a`) | 390×1003 | low-res, qr-mẫu |
 | `ung-luong-co-phi/da-thanh-toan-phi--qr` | Đã thanh toán phí giao dịch, chờ Ekko chuyển tiền ứng lương (1.000.000đ, phí 10.000đ) | Đã thanh toán phí (ảnh chat) (`chat-2026-12-04-b`) | 390×856 | low-res, money |
+| `ung-luong-co-phi/home-cho-thanh-toan-phi` | Trang chủ có giao dịch chưa hoàn thành: một khoản chờ thanh toán phí (nút Thanh toán), một khoản đã thanh toán phí | Home, chờ thanh toán phí (ảnh chat) (`chat-2026-12-04-c`) | 390×1500 | low-res |
 
 ## Show Promotions card
 
