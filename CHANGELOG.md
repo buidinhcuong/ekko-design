@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.4 (2026-12-04)
+
+- **Home with a fee waiting, device view.** New `ung-luong-co-phi/home-cho-thanh-toan-phi--844` (390×844 pt): the
+  top 844 pt of the full-page screenshot with its own tab bar and + button pinned to the bottom, as the phone shows
+  it. Built only from that screenshot's pixels (the chart's axis label that showed through the tab bar's edge in the
+  full-page capture is cleaned). New flag `ghép-tab`. Use this one in phone frames; the full page stays for scrolls
+  and long crops. 179 screens.
+
 ## 1.9.3 (2026-12-04)
 
 - **Home with a fee waiting** added to `ekko-app-mockup` (flow ỨNG LƯƠNG Có phí, now 178 screens):

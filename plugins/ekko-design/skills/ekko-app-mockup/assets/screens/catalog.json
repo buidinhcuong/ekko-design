@@ -1419,7 +1419,7 @@
    "id": "chat-2026-12-04-c",
    "flow": "ỨNG LƯƠNG Có phí",
    "figma_name": "Home, chờ thanh toán phí (ảnh chat)",
-   "title": "Trang chủ có giao dịch chưa hoàn thành: một khoản chờ thanh toán phí (nút Thanh toán), một khoản đã thanh toán phí",
+   "title": "Trang chủ có giao dịch chưa hoàn thành (cả trang dài): một khoản chờ thanh toán phí (nút Thanh toán), một khoản đã thanh toán phí",
    "source": "Ảnh màn hình gửi qua chat 2026-12-04 (không phải bản xuất 3x từ Figma: phóng từ 520 px lên 1170 px)",
    "flags": [
     "low-res"
@@ -1431,6 +1431,26 @@
    "pt": [
     390,
     1500
+   ]
+  },
+  {
+   "file": "ung-luong-co-phi/home-cho-thanh-toan-phi--844",
+   "id": "chat-2026-12-04-c",
+   "flow": "ỨNG LƯƠNG Có phí",
+   "figma_name": "Home, chờ thanh toán phí (ảnh chat)",
+   "title": "Trang chủ chờ thanh toán phí, khung máy 390×844 với thanh tab ghim ở đáy (dùng bản này trong khung điện thoại)",
+   "source": "Ghép từ ung-luong-co-phi/home-cho-thanh-toan-phi: 844 pt đầu trang + thanh tab và nút + lấy từ cuối chính ảnh đó",
+   "flags": [
+    "low-res",
+    "ghép-tab"
+   ],
+   "px": [
+    1170,
+    2532
+   ],
+   "pt": [
+    390,
+    844
    ]
   },
   {

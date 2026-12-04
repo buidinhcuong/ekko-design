@@ -8,7 +8,8 @@ Flags: **lorem** = placeholder text in the design, don't use in public work · *
 only with the user's OK · **money** = fee and net amount can be changed (see `screen-content.md` › Changing the fee) ·
 **low-res** = from a screenshot, not a 3x Figma export (upscaled to 1170 px; fine in a phone up to ~600 px tall on
 screen, re-export from Figma for close-ups or store screenshots) · **qr-mẫu** = the QR is the design's sample code:
-never present it as a working payment code.
+never present it as a working payment code · **ghép-tab** = a 390×844 device view built from the full-page
+screenshot of the same screen: its top 844 pt plus its own tab bar and + button pinned to the bottom (no new UI).
 
 
 ## ON BOARDING
@@ -118,7 +119,8 @@ never present it as a working payment code.
 | `ung-luong-co-phi/login-9--2-302324` | Xác nhận mật khẩu (đã nhập) | Login - 9 (`2:302324`) | 390×844 |  |
 | `ung-luong-co-phi/cho-thanh-toan-phi--qr` | Chờ thanh toán phí giao dịch: mã QR + 3 bước thanh toán qua app ngân hàng | Chờ thanh toán phí (ảnh chat) (`chat-2026-12-04-a`) | 390×1003 | low-res, qr-mẫu |
 | `ung-luong-co-phi/da-thanh-toan-phi--qr` | Đã thanh toán phí giao dịch, chờ Ekko chuyển tiền ứng lương (1.000.000đ, phí 10.000đ) | Đã thanh toán phí (ảnh chat) (`chat-2026-12-04-b`) | 390×856 | low-res, money |
-| `ung-luong-co-phi/home-cho-thanh-toan-phi` | Trang chủ có giao dịch chưa hoàn thành: một khoản chờ thanh toán phí (nút Thanh toán), một khoản đã thanh toán phí | Home, chờ thanh toán phí (ảnh chat) (`chat-2026-12-04-c`) | 390×1500 | low-res |
+| `ung-luong-co-phi/home-cho-thanh-toan-phi` | Trang chủ có giao dịch chưa hoàn thành (cả trang dài): một khoản chờ thanh toán phí (nút Thanh toán), một khoản đã thanh toán phí | Home, chờ thanh toán phí (ảnh chat) (`chat-2026-12-04-c`) | 390×1500 | low-res |
+| `ung-luong-co-phi/home-cho-thanh-toan-phi--844` | Trang chủ chờ thanh toán phí, khung máy 390×844 với thanh tab ghim ở đáy (dùng bản này trong khung điện thoại) | Home, chờ thanh toán phí (ảnh chat) (`chat-2026-12-04-c`) | 390×844 | low-res, ghép-tab |
 
 ## Show Promotions card
 

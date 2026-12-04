@@ -117,7 +117,8 @@ def write_index(cat):
              "only with the user's OK · **money** = fee and net amount can be changed (see `screen-content.md` › Changing the fee) ·",
              "**low-res** = from a screenshot, not a 3x Figma export (upscaled to 1170 px; fine in a phone up to ~600 px tall on",
              "screen, re-export from Figma for close-ups or store screenshots) · **qr-mẫu** = the QR is the design's sample code:",
-             "never present it as a working payment code.", ""]
+             "never present it as a working payment code · **ghép-tab** = a 390×844 device view built from the full-page",
+             "screenshot of the same screen: its top 844 pt plus its own tab bar and + button pinned to the bottom (no new UI).", ""]
     flow = None
     for s in cat["screens"]:
         if s["flow"] != flow:

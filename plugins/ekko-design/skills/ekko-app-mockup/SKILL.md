@@ -1,14 +1,15 @@
 ---
 name: ekko-app-mockup
-description: Present Ekko app screens inside phone frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 178 real screens exported from the Ekko app design (Ekko Screens.fig) with an index; mockups may only show these real screens (never invented or edited UI, only the salary-advance fee and net amount may change). Covers placing screens (never stretched, status bar kept), composition recipes (single, duo, trio, tilted, a floating crop of a real screen, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export. Ships 4 Ekko phone frames (black, burgundy, blue, silver), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
+description: Present Ekko app screens inside phone frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 179 real screens exported from the Ekko app design (Ekko Screens.fig) with an index; mockups may only show these real screens (never invented or edited UI, only the salary-advance fee and net amount may change). Covers placing screens (never stretched, status bar kept), composition recipes (single, duo, trio, tilted, a floating crop of a real screen, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export. Ships 4 Ekko phone frames (black, burgundy, blue, silver), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
 ---
 
 # Ekko App Mockup
 
 Ekko's app screens are the product's best ad: they show a worker getting paid today. This skill puts those
 screens into the Ekko phone frames and composes them for decks, social, the web and the stores.
-The screens themselves are **the real app**: 178 screens, 175 exported from the design file *Ekko Screens.fig* and
-3 from screenshots the team sent (fee payment by QR and the home with a fee waiting, flag `low-res`), in
+The screens themselves are **the real app**: 179 screens, 175 exported from the design file *Ekko Screens.fig* and
+4 from screenshots the team sent (fee payment by QR and the home with a fee waiting, flag `low-res`; the home
+also as a 390×844 device view with its tab bar pinned, flag `ghép-tab`), in
 `assets/screens/`, listed in `references/real-screens.md`.
 **Read `ekko-design-system` first** (at least its `SKILL.md` and `references/brand-and-slides.md`): every color,
 font, radius, shadow, logo and K-Wave here comes from it. This skill adds the frame, the layouts and the
@@ -131,10 +132,10 @@ SKILL.md                          ← you are here
 references/
   compositions.md                 frame geometry, finishes, layout recipes, background/logo/K-Wave table, sizes
   store-screenshots.md            App Store + Google Play sizes (Dec 2026), series & caption rules, v1 → v2 note
-  real-screens.md                 GENERATED index of the 178 real screens (flow, what it shows, flags, money)
+  real-screens.md                 GENERATED index of the 179 real screens (flow, what it shows, flags, money)
   screen-content.md               real-UI rule, choosing/cropping screens, changing the fee
 assets/
-  screens/<flow>/<name>--<id>.webp  178 real app screens, 3x lossless WebP (Ekko Screens.fig; 3 from screenshots, flag low-res)
+  screens/<flow>/<name>--<id>.webp  179 real app screens, 3x lossless WebP (Ekko Screens.fig; 4 from screenshots, flag low-res)
   screens/catalog.json            source list: Figma node id, flow, title, flags, money fields
   screens/screens.js              GENERATED data for real-screen.js
   screens/real-screen.js          fills .screen / .float-crop with real screens; data-money changes the fee
