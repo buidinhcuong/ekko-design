@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="artboard" content="1080x1080">
+<title>Ekko Wave Icon</title>
+<!--
+  Ekko social post · 1080×1080
+  Layout R9 "Wave becomes an icon" (references/reference-layouts.md): one K-Wave line enters from the edge and turns into
+  a big line icon (here wallet-01 from the DS sprite, 380 px). Line and icon share one colour and one stroke: the sprite
+  draws at 1.5/24, so at 380 px the icon stroke is ≈ 24 px and the wave is set to 24. Three Lime rays add a spark.
+  Pick an icon that IS the message (wallet = bills, money-send = salary advance, chart = payslip). White canvas,
+  Payday Blue line, Midnight headline with a Payday Blue italic phrase. Shipping: copy tokens + fonts, the logo SVGs (and photo) you use next to the file and fix the paths.
+  Export:  python3 ../../scripts/render.py wave-icon-1080x1080.html post.png
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<style>
+  :root { --w: 1080px; --h: 1080px; --m: 64px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-300); font-family: var(--font-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { display: flex; gap: 40px; flex: none; transform-origin: center center; }
+  .artboard { position: relative; width: var(--w); height: var(--h); overflow: hidden; flex: none; }
+  html.render body { display: block; background: transparent; }
+  html.render .stage { display: block; transform: none !important; }
+  html.render .artboard:not(.on) { display: none; }
+  @media print { @page { size: 1080px 1080px; margin: 0; } html, body { height: auto; overflow: visible; background: none; display: block; }
+    .stage { display: block; transform: none !important; } .artboard { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  .guide { position: absolute; inset: var(--m); outline: 2px dashed var(--lime-500); pointer-events: none; z-index: 99; display: none; }
+  html.guides .guide { display: block; }
+
+  .em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--accent); }
+  .logo-white { filter: brightness(0) invert(1); } /* the only allowed recolour */
+  .ico { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- This layout ---- */
+  .wave { position: absolute; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .photo { position: absolute; overflow: hidden; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .bg { background: var(--base-white); color: var(--ekko-midnight); --accent: var(--payday-blue-500); }
+  .symbol { position: absolute; left: var(--m); top: var(--m); width: 64px; }
+  .big-ico { position: absolute; left: 440px; top: 190px; width: 380px; height: 380px; color: var(--payday-blue-500); }
+  .rays { position: absolute; left: 440px; top: 190px; width: 380px; height: 380px; overflow: visible; stroke: var(--lime-500); stroke-width: 22; stroke-linecap: round; }
+  .copy { position: absolute; left: var(--m); bottom: var(--m); width: 760px; }
+  .copy h1 { font-size: 96px; line-height: 112px; font-weight: 500; }
+  .wordmark { position: absolute; right: var(--m); bottom: calc(var(--m) + 16px); width: 200px; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="artboard bg" data-artboard>
+    <img class="symbol" src="../../../ekko-design-system/assets/logos/ekko-symbol-payday-blue.svg" alt="Ekko">
+    <!-- The wave enters from the left edge and ends where the icon begins: same colour, same stroke (24 px) -->
+    <svg class="wave" style="left:-80px; top:318px; width:560px; height:152px" viewBox="0 0 701 190.1" aria-hidden="true"><!-- k-wave-14-meander --><path d="M0 70 C16.8 48.1 46.8 37.3 73.7 43.3 C94.8 48.1 112.6 61.9 127.8 77.2 C144.6 94.1 161 116.2 156.6 141.4 C151.3 172 118.9 191.2 89.7 179 C72.2 171.7 60.7 154.1 55.8 136.4 C47.8 107.7 51.5 72.5 65.3 46.2 C72.4 32.7 84.2 22.1 97.4 14.5 C132.9 -5.9 179.3 -4.3 214.8 16.2 C247.4 34.9 266.8 67.5 276.7 102.9 C282.2 122.7 285.1 146 296.5 163.3 C326.2 208 390.7 190.7 418.9 155.2 C447.6 119.1 453.3 70.1 485.9 36.5 C505.5 16.4 535.6 7.3 562.5 16.9 C590.7 26.9 609.8 55.8 608.2 85.7 C607.5 98.7 603.3 111.1 601.6 123.9 C600.1 134.4 600.6 145.7 606 154.8 C624.7 186.4 677.3 179 701 158.8" stroke="var(--payday-blue-500)" stroke-width="30.0"/></svg>
+    <svg class="big-ico" viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-wallet-01"/></svg>
+    <svg class="rays" viewBox="0 0 380 380" aria-hidden="true"><line x1="330" y1="40" x2="370" y2="0"/><line x1="350" y1="110" x2="410" y2="100"/><line x1="260" y1="10" x2="270" y2="-40"/></svg>
+    <div class="copy"><h1>Trả hoá đơn<br><span class="em">gọn trong app</span></h1></div>
+    <img class="wordmark" src="../../../ekko-design-system/assets/logos/ekko-primary-payday-blue.svg" alt="ekko">
+    <div class="guide"></div>
+  </section>
+</main>
+
+<script>
+  // ?render=1&slide=N (used by scripts/render.py): one artboard at 1:1. Otherwise scale to fit the window. ?guides shows the margin.
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var boards = [].slice.call(document.querySelectorAll('[data-artboard]'));
+    if (q.has('guides')) root.classList.add('guides');
+    if (q.has('print')) return;
+    if (q.has('render')) {
+      var n = Math.min(boards.length, Math.max(1, parseInt(q.get('slide') || '1', 10)));
+      root.classList.add('render');
+      boards.forEach(function (b, i) { b.classList.toggle('on', i === n - 1); });
+      return;
+    }
+    var stage = document.querySelector('.stage');
+    function fit() { var s = Math.min((innerWidth - 48) / stage.offsetWidth, (innerHeight - 48) / stage.offsetHeight, 1); stage.style.transform = 'scale(' + s + ')'; }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="artboard" content="1080x1350">
+<title>Ekko Statement Ribbon</title>
+<!--
+  Ekko social post · 1080×1350
+  Layout R11 "Statement on a tone-on-tone ribbon" (references/reference-layouts.md): a manifesto line set huge (128/144,
+  up to 5 short lines) over ONE wide K-Wave ribbon in the background's own tint (payday-blue-400 on Payday Blue, or
+  jade-300 on Jade, ribbon weight 150–180). The ribbon is the only K-Wave allowed behind text, and only tone-on-tone.
+  Symbol bottom-left, URL bottom-right, nothing else. Write the line in the Ekko voice: honest, calm, no promises.
+  Shipping: copy tokens + fonts, the logo SVGs (and photo) you use next to the file and fix the paths.
+  Export:  python3 ../../scripts/render.py statement-ribbon-1080x1350.html post.png
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<style>
+  :root { --w: 1080px; --h: 1350px; --m: 64px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-300); font-family: var(--font-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { display: flex; gap: 40px; flex: none; transform-origin: center center; }
+  .artboard { position: relative; width: var(--w); height: var(--h); overflow: hidden; flex: none; }
+  html.render body { display: block; background: transparent; }
+  html.render .stage { display: block; transform: none !important; }
+  html.render .artboard:not(.on) { display: none; }
+  @media print { @page { size: 1080px 1350px; margin: 0; } html, body { height: auto; overflow: visible; background: none; display: block; }
+    .stage { display: block; transform: none !important; } .artboard { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  .guide { position: absolute; inset: var(--m); outline: 2px dashed var(--lime-500); pointer-events: none; z-index: 99; display: none; }
+  html.guides .guide { display: block; }
+
+  .em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--accent); }
+  .logo-white { filter: brightness(0) invert(1); } /* the only allowed recolour */
+  .ico { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- This layout ---- */
+  .wave { position: absolute; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .photo { position: absolute; overflow: hidden; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .bg { background: var(--payday-blue-500); color: var(--base-white); --accent: var(--lime-500); }
+  .copy { position: absolute; left: var(--m); right: var(--m); top: 120px; z-index: 2; }
+  .copy h1 { font-size: 128px; line-height: 144px; font-weight: 500; letter-spacing: -0.01em; }
+  .foot { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); display: flex; justify-content: space-between; align-items: center; z-index: 2; font-size: 30px; line-height: 38px; font-weight: 300; }
+  .foot img { width: 64px; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="artboard bg" data-artboard>
+    <!-- Tone-on-tone ribbon: the only K-Wave that may pass behind text (payday-blue-400 on Payday Blue) -->
+    <svg class="wave" style="left:330px; top:360px; width:900px; height:716px" viewBox="0 0 525.9 418.2" aria-hidden="true"><!-- k-wave-06-s-turn --><path d="M0 137.1 C67.5 171.2 123 95.3 149.5 43.6 C156.3 30.3 164.9 17.3 177.6 9.4 C202.5 -6.2 246.9 -4.1 256.3 28.4 C263.7 53.9 250.4 86 233.6 105.1 C179.1 167.2 102.2 243.5 138.6 335.6 C166.7 407 282 430.3 349.1 412.4 C381 403.8 402.1 379.4 402.8 346 C403.6 305.5 376.4 271.2 362 235.1 C345.8 194.7 338.9 156 349.1 108.5 C383 -3.5 491.3 48.4 525.9 94.4" stroke="var(--payday-blue-400)" stroke-width="99.3"/></svg>
+    <div class="copy"><h1>Không hứa<br>giàu nhanh.<br>Chỉ giúp bạn<br><span class="em">chủ động</span><br>hơn với lương.</h1></div>
+    <div class="foot"><img class="logo-white" src="../../../ekko-design-system/assets/logos/ekko-symbol-payday-blue.svg" alt="Ekko"><span>ekko.vn</span></div>
+    <div class="guide"></div>
+  </section>
+</main>
+
+<script>
+  // ?render=1&slide=N (used by scripts/render.py): one artboard at 1:1. Otherwise scale to fit the window. ?guides shows the margin.
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var boards = [].slice.call(document.querySelectorAll('[data-artboard]'));
+    if (q.has('guides')) root.classList.add('guides');
+    if (q.has('print')) return;
+    if (q.has('render')) {
+      var n = Math.min(boards.length, Math.max(1, parseInt(q.get('slide') || '1', 10)));
+      root.classList.add('render');
+      boards.forEach(function (b, i) { b.classList.toggle('on', i === n - 1); });
+      return;
+    }
+    var stage = document.querySelector('.stage');
+    function fit() { var s = Math.min((innerWidth - 48) / stage.offsetWidth, (innerHeight - 48) / stage.offsetHeight, 1); stage.style.transform = 'scale(' + s + ')'; }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>

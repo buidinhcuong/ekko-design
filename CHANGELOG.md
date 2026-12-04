@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.9.0 (2026-12-04)
+
+- **Reference layouts for social posts.** `ekko-social-post` gets 5 new templates rebuilt from the design team's
+  reference board (Figma *[Ekko] - Graphic Design*, section "Referance"): app launch + download band (1080×1350),
+  bento feature grid (1080×1080), statement + hero object (1080×1350), editorial product hero
+  (1200×627) and holiday mosaic (1080×1080). Previews in `assets/previews/`.
+- New `references/reference-layouts.md`: what each reference does well, the Ekko build (grid, sizes, colours), and what
+  never to take (their colours, ALL-CAPS Vietnamese, red/gold holiday floods, credit/loan copy, drawn store badges).
+  The reference images are other brands' work and stay in Figma, not in this public repo.
+- Templates with phones use `ekko-app-mockup` (Ekko frames, real screens only). Hashtag pills gain an outline and an
+  icon-only variant; the wordmark may sit top-right in the statement layout.
+- **8 more layouts (R8–R15): people, the K-Wave, icons and type.** From four brand case studies the team shared (not
+  stored in the repo): photo hero, wave → icon, ribbon window (photo inside a K-Wave mask, story), statement on a
+  tone-on-tone ribbon, brand sign-off tile (Jade / Midnight), photo poster + QR, headline with inline brand shapes,
+  and a split story. No K-Wave is drawn over photos of people. Photos are Ekko's own; waves are inlined from the
+  K-Wave library, so the templates render without JS. `reference-layouts.md` gets a Set 2 section and new never-take rules.
+
 ## 1.8.0 (2026-12-03)
 
 - **New phone frames.** `ekko-app-mockup` uses the 4 frames Ekko supplied: `black`, `burgundy`, `blue` and `silver`

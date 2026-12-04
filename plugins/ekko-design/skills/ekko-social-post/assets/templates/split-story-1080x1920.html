@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="artboard" content="1080x1920">
+<title>Ekko Split Story</title>
+<!--
+  Ekko story · 1080×1920
+  Layout R15 "Split story" (references/reference-layouts.md): the top 45% is a flat brand colour with the wordmark
+  and a centred 2-line headline; the bottom is a photo of real people, cut by a straight seam. No K-Wave.
+  Wordmark and headline start at y 250 (story safe zone); the photo may run into the bottom 340 (UI zone), text may not.
+  Photo: Ekko's own (event booth). Shipping: copy tokens + fonts, the logo SVGs (and photo) you use next to the file and fix the paths.
+  Export:  python3 ../../scripts/render.py split-story-1080x1920.html story.png
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<style>
+  :root { --w: 1080px; --h: 1920px; --m: 64px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-300); font-family: var(--font-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { display: flex; gap: 40px; flex: none; transform-origin: center center; }
+  .artboard { position: relative; width: var(--w); height: var(--h); overflow: hidden; flex: none; }
+  html.render body { display: block; background: transparent; }
+  html.render .stage { display: block; transform: none !important; }
+  html.render .artboard:not(.on) { display: none; }
+  @media print { @page { size: 1080px 1920px; margin: 0; } html, body { height: auto; overflow: visible; background: none; display: block; }
+    .stage { display: block; transform: none !important; } .artboard { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  .guide { position: absolute; inset: var(--m); outline: 2px dashed var(--lime-500); pointer-events: none; z-index: 99; display: none; }
+  html.guides .guide { display: block; }
+
+  .em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--accent); }
+  .logo-white { filter: brightness(0) invert(1); } /* the only allowed recolour */
+  .ico { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- This layout ---- */
+  .photo { position: absolute; overflow: hidden; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .bg { background: var(--ekko-midnight); color: var(--base-white); --accent: var(--lime-500); }
+  .photo { left: 0; right: 0; top: 860px; bottom: 0; }
+  .photo img { object-position: 50% 30%; }
+  .top { position: absolute; left: var(--m); right: var(--m); top: 250px; text-align: center; }
+  .top img { width: 200px; }
+  .top h1 { margin-top: 64px; font-size: 104px; line-height: 120px; font-weight: 500; }
+  .safe { position: absolute; left: 0; right: 0; top: 250px; height: 1330px; outline: 2px dashed var(--lime-500); display: none; z-index: 9; }
+  html.guides .safe { display: block; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="artboard bg" data-artboard>
+    <div class="photo"><img src="../../../ekko-slide/assets/examples/financial-health-deck/assets/photos/booth-bags.jpg" alt="Hai công nhân nhận quà tại gian hàng Ekko"></div>
+    <div class="top">
+      <img src="../../../ekko-design-system/assets/logos/ekko-primary-lime.svg" alt="ekko">
+      <h1>Cùng nhau<br><span class="em">đi tiếp</span></h1>
+    </div>
+    <div class="safe"></div>
+    <div class="guide"></div>
+  </section>
+</main>
+
+<script>
+  // ?render=1&slide=N (used by scripts/render.py): one artboard at 1:1. Otherwise scale to fit the window. ?guides shows the margin.
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var boards = [].slice.call(document.querySelectorAll('[data-artboard]'));
+    if (q.has('guides')) root.classList.add('guides');
+    if (q.has('print')) return;
+    if (q.has('render')) {
+      var n = Math.min(boards.length, Math.max(1, parseInt(q.get('slide') || '1', 10)));
+      root.classList.add('render');
+      boards.forEach(function (b, i) { b.classList.toggle('on', i === n - 1); });
+      return;
+    }
+    var stage = document.querySelector('.stage');
+    function fit() { var s = Math.min((innerWidth - 48) / stage.offsetWidth, (innerHeight - 48) / stage.offsetHeight, 1); stage.style.transform = 'scale(' + s + ')'; }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>

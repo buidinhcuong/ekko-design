@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="artboard" content="1080x1920">
+<title>Ekko Ribbon Window</title>
+<!--
+  Ekko story · 1080×1920 (Facebook / Instagram story, TikTok photo)
+  Layout R10 "Ribbon window" (references/reference-layouts.md): the K-Wave drawn as a very thick ribbon (210 px) is used
+  as a MASK, so a photo of real people shows only through the wave. Wordmark and a 2-line headline on Payday Blue above;
+  nothing to read below the window. Everything people must read stays in y 250 → 1580 (?guides shows it).
+  To change the shape: swap the path (any line in ekko-design-system/assets/k-wave/lines/k-wave-lines.json) and its
+  translate/scale; keep the stroke ≥ 200 so faces read through it. To change the photo: the <image> href and box.
+  Photo: Ekko's own (onboarding at a client factory). Shipping: copy tokens + fonts, the logo SVGs (and photo) you use next to the file and fix the paths.
+  Export:  python3 ../../scripts/render.py ribbon-window-1080x1920.html story.png
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<style>
+  :root { --w: 1080px; --h: 1920px; --m: 64px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-300); font-family: var(--font-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { display: flex; gap: 40px; flex: none; transform-origin: center center; }
+  .artboard { position: relative; width: var(--w); height: var(--h); overflow: hidden; flex: none; }
+  html.render body { display: block; background: transparent; }
+  html.render .stage { display: block; transform: none !important; }
+  html.render .artboard:not(.on) { display: none; }
+  @media print { @page { size: 1080px 1920px; margin: 0; } html, body { height: auto; overflow: visible; background: none; display: block; }
+    .stage { display: block; transform: none !important; } .artboard { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  .guide { position: absolute; inset: var(--m); outline: 2px dashed var(--lime-500); pointer-events: none; z-index: 99; display: none; }
+  html.guides .guide { display: block; }
+
+  .em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--accent); }
+  .logo-white { filter: brightness(0) invert(1); } /* the only allowed recolour */
+  .ico { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- This layout ---- */
+  .wave { position: absolute; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .photo { position: absolute; overflow: hidden; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .bg { background: var(--payday-blue-500); color: var(--base-white); --accent: var(--lime-500); }
+  .top { position: absolute; left: var(--m); right: var(--m); top: 250px; }
+  .top img { width: 200px; }
+  .top h1 { margin-top: 48px; font-size: 104px; line-height: 120px; font-weight: 500; }
+  .window { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .safe { position: absolute; left: 0; right: 0; top: 250px; height: 1330px; outline: 2px dashed var(--lime-500); display: none; }
+  html.guides .safe { display: block; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="artboard bg" data-artboard>
+    <div class="top">
+      <img class="logo-white" src="../../../ekko-design-system/assets/logos/ekko-primary-payday-blue.svg" alt="ekko">
+      <h1>Lương theo<br><span class="em">nhịp sống</span></h1>
+    </div>
+    <!-- The K-Wave as a window: a thick ribbon (k-wave-04-coil, stroke 240 px) masks the photo -->
+    <svg class="window" viewBox="0 0 1080 1920" aria-label="Công nhân dùng app Ekko, nhìn qua dải K-Wave">
+      <defs><mask id="ribbon" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+        <path d="M39.2 0 C19.6 8.6 -9.8 29.1 3.2 54.7 C12.7 73.6 44.6 78.9 63.3 82.9 C90.2 88.7 117.5 89.8 144.8 87.3 C157.2 86.1 210 81.7 204.2 59.4 C202.7 53.6 195.9 51.2 190.1 49.9 C154.2 42.3 115.7 47.6 83.2 64.5 C61.1 76 40.9 92.4 26 112.4 C10.2 133.5 -8.2 170.7 16.4 192.3 C24.8 199.6 35.7 203.4 46.5 206 C91.1 216.7 135.2 219.7 180.9 213.3 C202.9 210.2 228.1 206.5 247.4 194.8 C254 190.7 260.4 184 259 176.5 C258 171 253.1 167.2 248.1 164.7 C239.9 160.5 230.8 158.6 221.6 157.5 C196.4 154.3 170.2 156.6 146.7 166.5 C99.6 186.3 67 241.2 86.7 291.5 C96.6 317 126.5 332 151.6 338.6 C224 357.8 307.8 342.7 373 307.9" transform="translate(90 800) scale(2.4129)" fill="none" stroke="#fff" stroke-width="99.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </mask></defs>
+      <image href="../../../ekko-slide/assets/examples/financial-health-deck/assets/photos/onsite-onboarding.jpg" x="0" y="660" width="1080" height="1100" preserveAspectRatio="xMidYMid slice" mask="url(#ribbon)"/>
+    </svg>
+    <div class="safe"></div>
+    <div class="guide"></div>
+  </section>
+</main>
+
+<script>
+  // ?render=1&slide=N (used by scripts/render.py): one artboard at 1:1. Otherwise scale to fit the window. ?guides shows the margin.
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var boards = [].slice.call(document.querySelectorAll('[data-artboard]'));
+    if (q.has('guides')) root.classList.add('guides');
+    if (q.has('print')) return;
+    if (q.has('render')) {
+      var n = Math.min(boards.length, Math.max(1, parseInt(q.get('slide') || '1', 10)));
+      root.classList.add('render');
+      boards.forEach(function (b, i) { b.classList.toggle('on', i === n - 1); });
+      return;
+    }
+    var stage = document.querySelector('.stage');
+    function fit() { var s = Math.min((innerWidth - 48) / stage.offsetWidth, (innerHeight - 48) / stage.offsetHeight, 1); stage.style.transform = 'scale(' + s + ')'; }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>

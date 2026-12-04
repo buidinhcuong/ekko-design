@@ -1,6 +1,6 @@
 ---
 name: ekko-social-post
-description: Design social media posts for Ekko (worker-facing B2C and employer-facing B2B) as exact-size images, with captions. Covers Facebook, Instagram, LinkedIn, TikTok, Zalo OA and YouTube formats and safe zones, layout rules, the K-Wave (including one wave running through a carousel), post archetypes (announcement, tips carousel, testimonial, KPI, partner co-brand, event, hiring, Tết/holiday, tutorial), Vietnamese and English captions in the Ekko voice, and a headless-Chrome script that exports HTML templates to PNG/PDF. Use it whenever someone asks for an Ekko post, story, carousel, banner, cover image, thumbnail or caption, including Vietnamese requests such as "bài đăng", "post Facebook", "story", "banner", "ảnh bìa", "carousel", "Zalo", "TikTok", "LinkedIn" or "social". Always use it together with ekko-design-system, which holds the tokens, logos, fonts and K-Wave assets.
+description: Design social media posts for Ekko (worker-facing B2C and employer-facing B2B) as exact-size images, with captions. Covers Facebook, Instagram, LinkedIn, TikTok, Zalo OA and YouTube formats and safe zones, layout rules, the K-Wave (one wave can run through a carousel), post archetypes (announcement, tips carousel, testimonial, KPI, partner, event, hiring, Tết/holiday, tutorial) plus 13 layouts rebuilt from the team's references (app launch, bento, editorial hero, photo hero, ribbon window, split story…), Vietnamese and English captions in the Ekko voice, and a headless-Chrome script that exports HTML templates to PNG/PDF. Use it whenever someone asks for an Ekko post, story, carousel, banner, cover image, thumbnail or caption, including Vietnamese requests such as "bài đăng", "post Facebook", "story", "banner", "ảnh bìa", "carousel", "Zalo", "TikTok", "LinkedIn" or "social". Always use it together with ekko-design-system, which holds the tokens, logos, fonts and K-Wave assets.
 ---
 
 # Ekko Social Post
@@ -16,7 +16,10 @@ token names (`--payday-blue-500`, `--ekko-midnight`, `--lime-500`, `--jade-200`,
 Before designing, know (ask if it's not obvious):
 1. **Audience:** workers (B2C, warm, "bạn") or employers/HR (B2B, outcomes, data)? This changes tone, platform and proof.
 2. **Platform and placement:** feed, story, Reels/TikTok cover, link card, carousel, banner? This sets the canvas and safe zones.
-3. **Archetype:** announcement, tips carousel, testimonial, KPI, partner, event, hiring, holiday, tutorial, brand moment.
+3. **Archetype:** announcement, tips carousel, testimonial, KPI, partner, event, hiring, holiday, tutorial, brand moment,
+   or one of the reference layouts: app launch, bento grid, statement + object, editorial hero,
+   holiday mosaic (R1–R5); photo hero, wave → icon, ribbon window, statement ribbon, sign-off tile, photo
+   poster + QR, inline shapes, split story (R8–R15).
 4. **One message** and **one action**. If there are two messages, make two posts or a carousel.
 5. **Facts to verify:** numbers, quotes, partner names, dates, fees. Placeholders are marked and never ship.
 
@@ -27,6 +30,7 @@ Before designing, know (ask if it's not obvious):
 | Canvas size, safe zones, crops, caption cut-offs, export options | `formats.md` |
 | Type sizes, margins, backgrounds, logo placement, K-Wave, line text, pills, CTA, archetype recipes, Tết | `layouts-and-archetypes.md` |
 | Caption structure, voice, worker vs employer, words to avoid, hashtags, emoji, VI/EN examples | `copywriting.md` |
+| A layout from the design team's reference board (other brands' posts in Figma), rebuilt for Ekko | `reference-layouts.md` |
 
 ## Step 3: Follow the rules
 
@@ -73,7 +77,10 @@ Before designing, know (ask if it's not obvious):
 ## Step 4: Build and export
 
 1. Copy the closest template from `assets/templates/` (it links tokens, fonts, logos and K-Wave from the sibling
-   `ekko-design-system` skill so it renders inside this repo).
+   `ekko-design-system` skill so it renders inside this repo). Templates with phones also link `ekko-app-mockup`
+   (frames, real screens): show only real app screens there, never drawn UI.
+   **Reference images from other brands are for structure only:** take the grid, hierarchy and rhythm, never their
+   colours, illustrations, copy or ALL-CAPS headlines (`reference-layouts.md` lists what to take and what not).
 2. Edit copy and layout. Keep sizes on the social scale in `layouts-and-archetypes.md` and colours as token variables.
 3. Render: `python3 scripts/render.py <file.html> <out.png>`. It serves the folder on a throwaway localhost server,
    opens headless Chrome at the exact artboard size, waits for fonts and writes the PNG. Multi-slide files produce
@@ -111,6 +118,9 @@ references/
   formats.md                               platform sizes, safe zones, crops, caption cut-offs, export
   layouts-and-archetypes.md                social type scale, margins, colour pairs, logo, K-Wave (continuous
                                            wave, line text), hashtag pills, CTA, 10 archetype recipes, Tết
+  reference-layouts.md                     R1–R7: layouts from the Figma reference board (Graphic Design file,
+                                           section "Referance"); R8–R15: people, the K-Wave, icons and type
+                                           (brand case studies); what to take, what never to take, Ekko build
   copywriting.md                           voice, EWA wording (never "vay"), worker vs employer, captions,
                                            hashtags, emoji, VI/EN examples
 assets/templates/                          exact-size HTML, scale-to-fit in a browser, 1:1 when rendered
@@ -119,10 +129,25 @@ assets/templates/                          exact-size HTML, scale-to-fit in a br
   story-1080x1920.html                     webinar story · Midnight · safe zones (?guides)
   linkedin-1200x627.html                   B2B KPI · partner lockup · Jade ribbon panel
   square-line-text-1080x1080.html          brand moment · text on a wave path (<textPath>)
+  app-launch-1080x1350.html                R1 app launch · 2 real screens · download band + QR
+  bento-1080x1080.html                     R2 bento feature grid · hero tile + 3 tiles + one number
+  statement-object-1080x1350.html          R3 statement + one hero object on a Jade pedestal
+  editorial-hero-1200x627.html             R4 editorial hero · oversized phone cropped by the edges
+  holiday-mosaic-1080x1080.html            R5 holiday mosaic · 4×3 brand-colour tiles + greeting band
+  photo-hero-1080x1350.html                R8 photo hero · real people, headline on a bottom gradient
+  wave-icon-1080x1080.html                 R9 K-Wave line that ends as a big line icon
+  ribbon-window-1080x1920.html             R10 story · photo seen through a thick K-Wave mask
+  statement-ribbon-1080x1350.html          R11 big honest statement on a tone-on-tone ribbon
+  sign-off-1080x1080.html                  R12 brand sign-off tile · Jade and Midnight colourways
+  photo-poster-qr-1080x1350.html           R13 photo poster · headline · QR
+  inline-shapes-1080x1350.html             R14 headline with brand shapes set between the words
+  split-story-1080x1920.html               R15 story · Midnight top with headline, photo bottom
 assets/previews/*.jpg                      small previews of the templates as rendered
 scripts/
   render.py                                HTML → exact-size PNG / PDF via headless Chrome (no dependencies)
 ```
 
 Assets used from `ekko-design-system/assets/`: `tokens/ekko-tokens.css`, `fonts/newsreader-60pt/`,
-`logos/*.svg`, `k-wave/*.svg`, `icons/_sprite.svg`.
+`logos/*.svg`, `k-wave/*.svg`, `k-wave/lines/kwave.js`, `icons/_sprite.svg`. From `ekko-app-mockup/assets/`:
+`templates/mockup.css`, `frames/phone-black.webp`, `screens/` (R1, R2, R3, R4). Photos (R8, R10, R13, R15)
+are Ekko's own, from `ekko-slide/assets/examples/financial-health-deck/assets/photos/`.

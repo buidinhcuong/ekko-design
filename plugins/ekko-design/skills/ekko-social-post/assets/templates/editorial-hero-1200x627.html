@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="artboard" content="1200x627">
+<title>Ekko Editorial Hero</title>
+<!--
+  Ekko link image · 1200×627 (LinkedIn link / Facebook link share; adapt to 1280×720 for YouTube / Zalo cover)
+  Layout R4 "Editorial product hero" (references/reference-layouts.md): quiet grey-100 canvas, wordmark top-left, a 2-line
+  headline with one italic phrase, one short paragraph, a text link, and ONE oversized real app screen in an Ekko phone,
+  tilted 15° (the maximum) and cropped by the right and bottom edges so it reads as "too big for the frame".
+  Shipping: copy tokens + fonts, logos, icons/_sprite.svg, mockup.css, frame and screens; fix the paths.
+  Export:  python3 ../../scripts/render.py editorial-hero-1200x627.html link.png
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<link rel="stylesheet" href="../../../ekko-app-mockup/assets/templates/mockup.css">
+<script src="../../../ekko-app-mockup/assets/screens/screens.js"></script>
+<script src="../../../ekko-app-mockup/assets/screens/real-screen.js"></script>
+<style>
+  :root { --w: 1200px; --h: 627px; --m: 64px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-300); font-family: var(--font-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { display: flex; gap: 40px; flex: none; transform-origin: center center; }
+  .artboard { position: relative; width: var(--w); height: var(--h); overflow: hidden; flex: none; }
+  html.render body { display: block; background: transparent; }
+  html.render .stage { display: block; transform: none !important; }
+  html.render .artboard:not(.on) { display: none; }
+  @media print { @page { size: 1200px 627px; margin: 0; } html, body { height: auto; overflow: visible; background: none; display: block; }
+    .stage { display: block; transform: none !important; } .artboard { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  .guide { position: absolute; inset: var(--m); outline: 2px dashed var(--lime-500); pointer-events: none; z-index: 99; display: none; }
+  html.guides .guide { display: block; }
+
+  .em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--accent); }
+  .logo-white { filter: brightness(0) invert(1); } /* the only allowed recolour */
+  .ico { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- This layout ---- */
+  .bg { background: var(--grey-100); color: var(--ekko-midnight); --accent: var(--payday-blue-500); }
+  .wordmark { position: absolute; left: var(--m); top: var(--m); height: 48px; }
+  .copy { position: absolute; left: var(--m); top: 170px; width: 560px; z-index: 2; }
+  .copy h1 { font-size: 72px; line-height: 84px; font-weight: 500; }
+  .copy p { margin-top: 24px; width: 470px; font-size: 30px; line-height: 40px; font-weight: 300; color: var(--grey-700); }
+  .link { position: absolute; left: var(--m); bottom: var(--m); display: inline-flex; align-items: center; gap: 12px; font-size: 30px; line-height: 38px; font-weight: 500; color: var(--payday-blue-500); }
+  .link svg { width: 32px; height: 32px; }
+  .device { z-index: 1; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="artboard bg" data-artboard>
+    <img class="wordmark" src="../../../ekko-design-system/assets/logos/ekko-primary-payday-blue.svg" alt="ekko">
+    <div class="copy">
+      <h1>Phiếu lương<br><span class="em">trong túi bạn</span></h1>
+      <p>Lương, ngày công và khấu trừ mỗi kỳ, xem ngay trên app.</p>
+    </div>
+    <span class="link">Tìm hiểu thêm <svg class="" viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-arrow-right-02"/></svg></span>
+    <div class="device " style="--s:1.02; left:700px; top:40px">
+      <div class="phone"><div class="body" style="--rz:-15deg">
+        <div class="screen" data-real="phieu-luong/history--1-217037" aria-label="Màn hình chi tiết phiếu lương"></div>
+        <img class="frame" src="../../../ekko-app-mockup/assets/frames/phone-black.webp" alt="">
+      </div></div>
+    </div>
+    <div class="guide"></div>
+  </section>
+</main>
+
+<script>
+  // ?render=1&slide=N (used by scripts/render.py): one artboard at 1:1. Otherwise scale to fit the window. ?guides shows the margin.
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var boards = [].slice.call(document.querySelectorAll('[data-artboard]'));
+    if (q.has('guides')) root.classList.add('guides');
+    if (q.has('print')) return;
+    if (q.has('render')) {
+      var n = Math.min(boards.length, Math.max(1, parseInt(q.get('slide') || '1', 10)));
+      root.classList.add('render');
+      boards.forEach(function (b, i) { b.classList.toggle('on', i === n - 1); });
+      return;
+    }
+    var stage = document.querySelector('.stage');
+    function fit() { var s = Math.min((innerWidth - 48) / stage.offsetWidth, (innerHeight - 48) / stage.offsetHeight, 1); stage.style.transform = 'scale(' + s + ')'; }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>

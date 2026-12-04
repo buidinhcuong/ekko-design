@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="artboard" content="1080x1350">
+<title>Ekko Photo Poster</title>
+<!--
+  Ekko social post / poster · 1080×1350 (also prints as a 4:5 poster; scale with --scale)
+  Layout R13 "Photo poster + QR" (references/reference-layouts.md): a full-bleed photo of real people, a Midnight
+  gradient top and bottom for legibility, the white wordmark + URL in the top band, a headline in the lower third, and
+  the action at the bottom: "Tải app Ekko" on the left, one QR on the right. No K-Wave over the photo.
+  The QR is a PLACEHOLDER (≥ 200 px, white quiet zone 24). Photo: Ekko's own (workshop group). Shipping: copy tokens + fonts, the logo SVGs (and photo) you use next to the file and fix the paths.
+  Export:  python3 ../../scripts/render.py photo-poster-qr-1080x1350.html poster.png
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<style>
+  :root { --w: 1080px; --h: 1350px; --m: 64px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-300); font-family: var(--font-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { display: flex; gap: 40px; flex: none; transform-origin: center center; }
+  .artboard { position: relative; width: var(--w); height: var(--h); overflow: hidden; flex: none; }
+  html.render body { display: block; background: transparent; }
+  html.render .stage { display: block; transform: none !important; }
+  html.render .artboard:not(.on) { display: none; }
+  @media print { @page { size: 1080px 1350px; margin: 0; } html, body { height: auto; overflow: visible; background: none; display: block; }
+    .stage { display: block; transform: none !important; } .artboard { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  .guide { position: absolute; inset: var(--m); outline: 2px dashed var(--lime-500); pointer-events: none; z-index: 99; display: none; }
+  html.guides .guide { display: block; }
+
+  .em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--accent); }
+  .logo-white { filter: brightness(0) invert(1); } /* the only allowed recolour */
+  .ico { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- This layout ---- */
+  .photo { position: absolute; overflow: hidden; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .bg { background: var(--ekko-midnight); color: var(--base-white); --accent: var(--lime-500); }
+  .photo { left: 0; top: 0; width: 1080px; height: 1350px; }
+  .photo img { object-position: 62% 50%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,3,79,.55) 0%, rgba(0,3,79,0) 26%, rgba(0,3,79,0) 40%, rgba(0,3,79,.9) 78%); }
+  .wordmark { position: absolute; left: var(--m); top: var(--m); width: 200px; z-index: 3; }
+  .handle { position: absolute; right: var(--m); top: calc(var(--m) + 12px); font-size: 30px; line-height: 38px; z-index: 3; }
+  .copy { position: absolute; left: var(--m); top: 700px; width: 640px; z-index: 3; }
+  .copy h1 { font-size: 80px; line-height: 92px; font-weight: 500; }
+  .foot { position: absolute; left: var(--m); bottom: var(--m); z-index: 3; font-size: 30px; line-height: 40px; font-weight: 300; }
+  .foot b { font-weight: 500; }
+  .qr { position: absolute; right: var(--m); bottom: var(--m); width: 232px; height: 232px; border-radius: var(--radius-24); background: var(--base-white); padding: 24px; z-index: 3; }
+  .qr div { width: 100%; height: 100%; border: 3px dashed var(--grey-400); border-radius: 8px; display: grid; place-items: center; color: var(--grey-500); font-size: 28px; font-weight: 500; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="artboard bg" data-artboard>
+    <div class="photo"><img src="../../../ekko-slide/assets/examples/financial-health-deck/assets/photos/workshop-group.jpg" alt="Nhóm công nhân sau buổi workshop cùng Ekko"></div>
+    <div class="shade"></div>
+    <img class="wordmark logo-white" src="../../../ekko-design-system/assets/logos/ekko-primary-payday-blue.svg" alt="ekko">
+    <span class="handle">ekko.vn</span>
+    <div class="copy"><h1>Một cộng đồng<br>cùng <span class="em">chủ động</span><br>với tiền lương</h1></div>
+    <div class="foot"><b>Tải app Ekko</b><br>Quét mã để bắt đầu</div>
+    <div class="qr"><div>QR</div></div><!-- PLACEHOLDER: the real QR, test-scanned -->
+    <div class="guide"></div>
+  </section>
+</main>
+
+<script>
+  // ?render=1&slide=N (used by scripts/render.py): one artboard at 1:1. Otherwise scale to fit the window. ?guides shows the margin.
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var boards = [].slice.call(document.querySelectorAll('[data-artboard]'));
+    if (q.has('guides')) root.classList.add('guides');
+    if (q.has('print')) return;
+    if (q.has('render')) {
+      var n = Math.min(boards.length, Math.max(1, parseInt(q.get('slide') || '1', 10)));
+      root.classList.add('render');
+      boards.forEach(function (b, i) { b.classList.toggle('on', i === n - 1); });
+      return;
+    }
+    var stage = document.querySelector('.stage');
+    function fit() { var s = Math.min((innerWidth - 48) / stage.offsetWidth, (innerHeight - 48) / stage.offsetHeight, 1); stage.style.transform = 'scale(' + s + ')'; }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>

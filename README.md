@@ -39,7 +39,10 @@ Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
   chữ là text box sửa được, khung màu là shape, ảnh/điện thoại/K-Wave là hình riêng thay được
   (`scripts/export-pptx/`, hướng dẫn trong `references/canva-export.md`).
 - **`ekko-social-post`**: kích thước & vùng an toàn từng nền tảng, công thức 10 dạng post, K-Wave chạy liền qua carousel,
-  hashtag pill, line text, copy & hashtag theo giọng Ekko. 5 template HTML + `scripts/render.py` xuất PNG/PDF đúng kích thước.
+  hashtag pill, line text, copy & hashtag theo giọng Ekko. 18 template HTML + `scripts/render.py` xuất PNG/PDF đúng kích thước,
+  trong đó 13 layout dựng lại từ ảnh tham khảo của team design: ra mắt app, bento, câu tuyên bố + vật thể,
+  hero ngang, poster lễ dạng mosaic, ảnh người + tiêu đề, sóng thành icon, ảnh trong ô cửa sóng, câu tuyên bố trên
+  dải sóng, tile chốt thương hiệu, poster ảnh + QR, chữ kèm hình khối, story chia đôi; kèm hướng dẫn lấy gì và không lấy gì từ ảnh tham khảo.
 - **`ekko-app-mockup`**: 4 khung điện thoại Ekko (Đen, Đỏ mận, Xanh, Bạc; có Dynamic Island), **175 màn hình thật**
   xuất từ file thiết kế *Ekko Screens.fig* kèm danh mục tra cứu. Mockup **chỉ dùng UI thật**: không vẽ, không thêm, không sửa UI;
   chỉ được đổi phí ứng lương (tổng thực nhận tính lại theo); không dùng màn hình có "Khoản phải trả". Có công cụ

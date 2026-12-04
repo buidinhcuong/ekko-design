@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="artboard" content="1080x1080">
+<title>Ekko Bento Post</title>
+<!--
+  Ekko social post · 1080×1080 (Facebook / Instagram / LinkedIn / Zalo feed)
+  Layout R2 "Bento feature grid" (references/reference-layouts.md): one hero tile (headline + a real app screen + CTA),
+  three feature tiles (icon badge + 2-line title) and one wide tile with a single number. Tiles r40, gap 24, margin 64.
+  Colours: White canvas, Payday Blue dominant, Lime as the one accent tile; Midnight and payday-blue-50 are its tints.
+
+  Every claim in a tile is a real feature of the app (check with Product). The number tile carries ONE number that is true
+  and sourced; "4 tiện ích" counts ứng lương, thanh toán, phiếu lương, chấm công. Swap the phone screen from
+  ekko-app-mockup/references/real-screens.md. No K-Wave here: the tiles already carry the rhythm.
+  Shipping: copy tokens + fonts, logos, icons/_sprite.svg, mockup.css,
+  the phone frame and screens next to the file and fix the paths.
+  Export:  python3 ../../scripts/render.py bento-1080x1080.html post.png
+-->
+<link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
+<link rel="stylesheet" href="../../../ekko-app-mockup/assets/templates/mockup.css">
+<script src="../../../ekko-app-mockup/assets/screens/screens.js"></script>
+<script src="../../../ekko-app-mockup/assets/screens/real-screen.js"></script>
+<style>
+  :root { --w: 1080px; --h: 1080px; --m: 64px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--grey-300); font-family: var(--font-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { display: flex; gap: 40px; flex: none; transform-origin: center center; }
+  .artboard { position: relative; width: var(--w); height: var(--h); overflow: hidden; flex: none; }
+  html.render body { display: block; background: transparent; }
+  html.render .stage { display: block; transform: none !important; }
+  html.render .artboard:not(.on) { display: none; }
+  @media print { @page { size: 1080px 1080px; margin: 0; } html, body { height: auto; overflow: visible; background: none; display: block; }
+    .stage { display: block; transform: none !important; } .artboard { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  .guide { position: absolute; inset: var(--m); outline: 2px dashed var(--lime-500); pointer-events: none; z-index: 99; display: none; }
+  html.guides .guide { display: block; }
+
+  .em { font-family: var(--font-secondary); font-style: italic; font-variation-settings: var(--font-secondary-settings); font-weight: 400; color: var(--accent); }
+  .logo-white { filter: brightness(0) invert(1); } /* the only allowed recolour */
+  .ico { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- This layout ---- */
+  .bg { background: var(--base-white); color: var(--base-black); }
+  .grid { position: absolute; inset: var(--m); display: grid; grid-template-columns: 618px 310px; grid-template-rows: 301px 302px 301px; gap: 24px; }
+  .tile { position: relative; overflow: hidden; border-radius: 40px; padding: 40px; }
+  .t-hero { grid-column: 1; grid-row: 1 / span 2; background: var(--payday-blue-500); color: var(--base-white); --accent: var(--lime-500); padding: 48px; }
+  .t-wide { grid-column: 1; grid-row: 3; background: var(--payday-blue-50); color: var(--ekko-midnight); --accent: var(--payday-blue-500); display: flex; align-items: center; gap: 32px; }
+  .t-soft { background: var(--payday-blue-50); color: var(--ekko-midnight); }
+  .t-mid  { background: var(--ekko-midnight); color: var(--base-white); }
+  .t-lime { background: var(--lime-500); color: var(--ekko-midnight); }
+  .t-hero .symbol { width: 56px; height: 56px; }
+  .t-hero h1 { margin-top: 40px; font-size: 72px; line-height: 84px; font-weight: 500; }
+  .cta { position: absolute; left: 48px; bottom: 48px; height: 80px; padding: 0 36px; border-radius: var(--radius-24); background: var(--base-white); color: var(--payday-blue-500);
+         font-size: 30px; line-height: 38px; font-weight: 500; display: inline-flex; align-items: center; gap: 14px; z-index: 2; }
+  .cta svg { width: 32px; height: 32px; }
+  .t-hero .device { z-index: 1; }
+  /* small tiles: icon badge top, title bottom */
+  .badge { width: 88px; height: 88px; border-radius: var(--radius-full); display: grid; place-items: center; }
+  .badge svg { width: 48px; height: 48px; }
+  .t-soft .badge { background: var(--payday-blue-500); color: var(--base-white); }
+  .t-mid .badge  { background: var(--lime-500); color: var(--ekko-midnight); }
+  .t-lime .badge { background: var(--ekko-midnight); color: var(--lime-500); }
+  .tile h3 { position: absolute; left: 40px; right: 32px; bottom: 36px; font-size: 40px; line-height: 48px; font-weight: 500; }
+  .big { font-size: 220px; line-height: 200px; font-weight: 300; color: var(--payday-blue-500); letter-spacing: -0.02em; flex: none; }
+  .t-wide p { font-size: 56px; line-height: 66px; font-weight: 500; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="artboard bg" data-artboard>
+    <div class="grid">
+      <div class="tile t-hero">
+        <img class="symbol logo-white" src="../../../ekko-design-system/assets/logos/ekko-symbol-payday-blue.svg" alt="Ekko">
+        <h1>Lương đã làm,<br><span class="em">rút khi cần</span></h1>
+        <div class="device " style="--s:0.66; left:352px; top:318px">
+      <div class="phone"><div class="body" style="--rz:-8deg">
+        <div class="screen" data-real="ung-luong-co-phi/ung-luong--2-302287" aria-label="Màn hình chọn số tiền ứng lương"></div>
+        <img class="frame" src="../../../ekko-app-mockup/assets/frames/phone-black.webp" alt="">
+      </div></div>
+    </div>
+        <span class="cta">Tải app Ekko <svg class="" viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-arrow-right-02"/></svg></span>
+      </div>
+      <div class="tile t-soft"><span class="badge"><svg class="" viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-wallet-01"/></svg></span><h3>Trả hoá đơn<br>trên app</h3></div>
+      <div class="tile t-mid"><span class="badge"><svg class="" viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-chart-line-data-01"/></svg></span><h3>Phiếu lương<br>rõ ràng</h3></div>
+      <div class="tile t-lime"><span class="badge"><svg class="" viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-tick-02"/></svg></span><h3>Bảng<br>chấm công</h3></div>
+      <div class="tile t-wide">
+        <span class="big">4</span>
+        <p>tiện ích trong<br><span class="em">một app</span></p>
+      </div>
+    </div>
+    <div class="guide"></div>
+  </section>
+</main>
+
+<script>
+  // ?render=1&slide=N (used by scripts/render.py): one artboard at 1:1. Otherwise scale to fit the window. ?guides shows the margin.
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var boards = [].slice.call(document.querySelectorAll('[data-artboard]'));
+    if (q.has('guides')) root.classList.add('guides');
+    if (q.has('print')) return;
+    if (q.has('render')) {
+      var n = Math.min(boards.length, Math.max(1, parseInt(q.get('slide') || '1', 10)));
+      root.classList.add('render');
+      boards.forEach(function (b, i) { b.classList.toggle('on', i === n - 1); });
+      return;
+    }
+    var stage = document.querySelector('.stage');
+    function fit() { var s = Math.min((innerWidth - 48) / stage.offsetWidth, (innerHeight - 48) / stage.offsetHeight, 1); stage.style.transform = 'scale(' + s + ')'; }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>

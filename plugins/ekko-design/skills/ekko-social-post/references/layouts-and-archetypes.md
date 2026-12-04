@@ -83,6 +83,8 @@ grid doesn't turn into one colour block. Keep a series (one carousel, one campai
   1080 canvas, so 160 is the floor for the wordmark and 56 for the symbol.
 - Clear space: at least ⅓ of the logo height on every side, including from the K-Wave and the canvas edge
   (the 64 margin gives that).
+- Exception: in a statement layout whose bottom half is one big object (`statement-object-1080x1350.html`, R3), the
+  wordmark may sit top-right, aligned with the headline's first line.
 - One wordmark per artboard. Don't place the symbol and wordmark side by side yourself: that's the secondary logo,
   so use `ekko-secondary-*.svg`.
 - Use the SVG files from `ekko-design-system/assets/logos/`. Never retype "ekko", add shadows or rotate.
@@ -152,6 +154,12 @@ From the guideline ("Hashtag Elements"): measured on a 1920 page: **height 72, r
 .pill { height:80px; padding:0 40px; border-radius:var(--radius-24); display:inline-flex; align-items:center; gap:12px;
         font:400 28px/36px var(--font-primary); background:var(--lime-500); color:var(--ekko-midnight); }
 ```
+Two more variants (from the reference board, `reference-layouts.md` R6), same height and radius:
+- **Outline pill:** transparent fill, 3px border in the text colour (Midnight on White/Jade, White on Payday Blue/Midnight).
+  Use it for the *less important* label when two pills sit side by side.
+- **Icon-only circle:** 80×80, `radius-full`, icon 40, same three fills. Only next to labelled pills, never alone (an
+  icon without a word doesn't say anything on a feed).
+
 Icons in the guideline: OnDemandPay `money-receive-circle`, EarnedWageAccess `money-04`, SalaryAdvance
 `pay-by-check`, WorkSmartEarnSmart `tick-01`, EmpowerEmployees `power-service`, BetterWorkLife `leaf-01`,
 PayFlexibly `payment-02`, CashFlowFreedom `motion-02`, SaveBetter `save-money-dollar`, FinancialApp `app-store`,
@@ -181,7 +189,10 @@ Only 15 common icons ship as SVG in `ekko-design-system/assets/icons/`; get othe
 
 ## 9. Archetype recipes
 
-Each recipe = format · background · structure · copy pattern · watch-outs.
+Each recipe = format · background · structure · copy pattern · watch-outs. Thirteen more layouts taken from the design
+team's references are in **`reference-layouts.md`**, each with a template: R1–R5 (app launch + download band, bento
+grid, statement + object, editorial hero, holiday mosaic) and R8–R15 (photo heroes, the K-Wave as icon, window and
+ribbon, inline shapes, split story).
 
 **1. Announcement / feature** (`square-1080x1080.html`)
 1:1 or 4:5 · Payday Blue · symbol + Lime label pill ("Tính năng mới") top; headline 96 with emphasis; one lead line;

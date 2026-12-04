@@ -13,10 +13,10 @@ All sizes are in pixels at 1× (the canvas you design on). The render script exp
 | Facebook feed, square | 1080×1080 | 1:1 | 64 margin | `square-1080x1080.html` |
 | Facebook / Instagram feed, portrait (**default choice**) | 1080×1350 | 4:5 | 64 margin; on Instagram also see "grid crop" | `carousel-1080x1350.html` (one slide) |
 | Instagram portrait 3:4 | 1080×1440 | 3:4 | 64 margin | adapt the 1350 template |
-| FB / IG Stories | 1080×1920 | 9:16 | y 250 → 1580 (top 250, bottom 340 are UI) | `story-1080x1920.html` |
+| FB / IG Stories | 1080×1920 | 9:16 | y 250 → 1580 (top 250, bottom 340 are UI) | `story-1080x1920.html`, `ribbon-window-1080x1920.html`, `split-story-1080x1920.html` |
 | FB / IG Reels cover | 1080×1920 | 9:16 | central 1080×1440 band, and y 250 → 1250 for the title | story template |
 | TikTok video cover / photo post | 1080×1920 | 9:16 | x 64 → 940, y 160 → 1440 (approx.) | story template |
-| LinkedIn link image / FB link share | 1200×627 (FB: 1200×630) | 1.91:1 | 64 margin | `linkedin-1200x627.html` |
+| LinkedIn link image / FB link share | 1200×627 (FB: 1200×630) | 1.91:1 | 64 margin | `linkedin-1200x627.html`, `editorial-hero-1200x627.html` |
 | LinkedIn single image | 1080×1080 or 1080×1350 | 1:1 / 4:5 | 64 margin | square / carousel |
 | LinkedIn document (PDF carousel) | 1080×1350 pages | 4:5 | 64 margin | carousel → `--pdf` |
 | LinkedIn profile banner | 1584×396 | 4:1 | right ⅔ only (photo covers bottom-left) | build from LinkedIn template |
