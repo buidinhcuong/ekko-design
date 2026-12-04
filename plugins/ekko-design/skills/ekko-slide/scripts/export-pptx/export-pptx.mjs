@@ -12,7 +12,7 @@
  * static fonts installed.
  *
  * Canva: a text box can hold only one font family. Lines that mix Bricolage with the Newsreader italic are split into
- * one text box per font, placed where the browser drew them. --mixed-fonts keeps them together (PowerPoint/Keynote).
+ * one text box per font, placed where the browser drew them, with every box on the line's baseline. --mixed-fonts keeps them together (PowerPoint/Keynote).
  *
  * Usage:
  *   cd ekko-slide/scripts/export-pptx && npm install        (once)
@@ -110,6 +110,18 @@ function extract(slideIndex, opts = {}) {
     || (cs.maskImage && cs.maskImage !== 'none') || (cs.webkitMaskImage && cs.webkitMaskImage !== 'none');
 
   function mark(el, mode) { const id = 'g' + (gid++); el.setAttribute('data-exp-id', id); return { id, mode }; }
+
+  // Vertical metrics of the font an element is drawn in (px at its size): the ascent and descent that make up its
+  // line box. Canva and PowerPoint use the same font metrics, so a box of ascent + descent puts the baseline at top + ascent.
+  const mctx = document.createElement('canvas').getContext('2d');
+  function vmet(el) {
+    const cs = getComputedStyle(el);
+    const fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} "${fam}"`;
+    if (!document.fonts.check(font)) return null;
+    mctx.font = font; const m = mctx.measureText('Hg');
+    return m.fontBoundingBoxAscent > 0 ? { a: m.fontBoundingBoxAscent, d: m.fontBoundingBoxDescent } : null;
+  }
 
   function pushShape(el, cs) {
     const r = rel(el.getBoundingClientRect());
@@ -329,11 +341,22 @@ function extract(slideIndex, opts = {}) {
           if (p.lastLine > p.line) {           // merged single-font lines: top-aligned block with the block's line height
             items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: tp - S.top, w: rr - l, h: bt - tp },
               runs: runsP, align: 'left', lh, fit: pfit, single: true, piece: true });
-          } else {                              // pieces sharing a line: same top and height, text centred vertically
-            // keep the piece's own height (its font's line box); centre it on the line's centre
-            const lb = lineBox.get(p.line); const cy = (lb.t + lb.b) / 2; const ph = bt - tp;
-            items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: cy - ph / 2 - S.top, w: rr - l, h: ph },
-              runs: runsP, align: 'left', lh: ph, fit: pfit, single: true, piece: true, mid: true, room: p.room });
+          } else {                              // pieces sharing a line: one box per font, all on the line's baseline
+            // Each box is exactly its font's line box (ascent + descent, at the size written to the PPTX), placed so
+            // the baseline sits where the browser drew it. Centring every box on the line's centre is NOT enough:
+            // Bricolage (ascent .93 / descent .27) and Newsreader (.74 / .26) have their centres at different heights
+            // above the baseline, so the italic word floated ~0.09em high in Canva.
+            const vm = vmet(p.toks[0].el);
+            if (vm) {
+              const base = p.toks.reduce((s, t) => s + t.q.top, 0) / p.toks.length + vm.a;   // browser baseline
+              const a = vm.a * pfit, d = vm.d * pfit;
+              items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: base - a - S.top, w: rr - l, h: a + d },
+                runs: runsP, align: 'left', lh: a + d, fit: pfit, single: true, piece: true, mid: true, room: p.room, base: base - S.top });
+            } else {                            // metrics unavailable: centre on the piece's own line box
+              const ph = bt - tp, cy = (tp + bt) / 2;
+              items.push({ type: 'text', z: zPath(container), r: { x: l - S.left, y: cy - ph / 2 - S.top, w: rr - l, h: ph },
+                runs: runsP, align: 'left', lh: ph, fit: pfit, single: true, piece: true, mid: true, room: p.room });
+            }
           }
         }
         return;

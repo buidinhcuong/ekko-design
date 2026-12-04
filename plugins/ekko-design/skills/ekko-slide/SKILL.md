@@ -124,8 +124,8 @@ node export-pptx.mjs ../path/to/deck/index.html -o ../Deck-Canva.pptx
 - **Fonts:** Canva must have Bricolage Grotesque and Newsreader. If they are missing, upload them to the Brand Kit first.
 - **One font per text box (Canva rule):** Canva can't mix two font families in one text box. The export splits any
   line that mixes Bricolage and the Newsreader italic into one box per font, placed exactly where it was. Each box
-  keeps its natural height, and the boxes of one line are **aligned on their vertical centres** (never stretched to
-  one height, never top- or bottom-aligned).
+  is its font's line box, and the boxes of one line **share the line's baseline** (never stretched to one height,
+  never top-, middle- or bottom-aligned to each other).
   - Font sizes are scaled to Canva's metrics: the default Bricolage cut is about 11% wider, and Canva drops negative
     letter-spacing.
   - Single-line boxes are 15% wider than their text, so Canva never clips the last letter. Tell the user that the italic word is its own box in Canva. Never turn this split off for a Canva hand-off.

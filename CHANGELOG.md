@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.1 (2026-12-04)
+
+- **Canva export: mixed-font lines share one baseline.** When a heading mixes Bricolage and the Newsreader italic,
+  the two text boxes are now placed on the line's baseline (box top = baseline − the font's ascent, height = ascent +
+  descent) instead of on a shared centre. Bricolage and Newsreader have their centres at different heights above the
+  baseline, so the italic word used to float about 0.09 em high (≈ 15 px on a 160 px headline). Checked on the
+  Financial Health deck: every same-line pair is within 0.8 px. Canva's Align middle no longer applies to these pairs.
+
 ## 1.9.0 (2026-12-04)
 
 - **Reference layouts for social posts.** `ekko-social-post` gets 5 new templates rebuilt from the design team's

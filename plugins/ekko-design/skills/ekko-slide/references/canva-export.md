@@ -46,11 +46,13 @@ What the export does about it:
 
 - When a block mixes families, it is **split into one text box per font per line**. Each box is placed exactly
   where the browser drew it, so "Make every day" and "*count.*" become two boxes that sit side by side.
-- **Pieces on one line are centred on each other.** Each box keeps its own natural height (its font's line box:
-  Newsreader is shorter than Bricolage), and the boxes are placed so their **vertical centres line up** on the
-  line's centre, with the text centred inside (`anchor="ctr"`).
-  - Never stretch the boxes to the same height.
-  - Never align them by the top or the bottom edge, or the italic word drops below the line.
+- **Pieces on one line share one baseline.** Each box is exactly its font's line box (ascent + descent at the
+  size written to the PPTX: Bricolage .93 + .27 em, Newsreader .74 + .26 em), with the text centred inside
+  (`anchor="ctr"`). The box top is the line's baseline minus that font's ascent, so the letters of both fonts sit on
+  the same line, as in the browser.
+  - Never stretch the boxes to the same height, and never align them by the top or bottom edge.
+  - Never centre them on each other either: the two fonts' centres sit at different heights above the baseline
+    (0.33 em for Bricolage, 0.24 em for Newsreader), so the italic word floats about 0.09 em high.
 - **Widths must match what Canva draws.** Canva and PowerPoint use the static default cut of Bricolage (optical size
   12), about 11% wider than the display cut the browser uses at headline sizes. Canva also drops negative
   letter-spacing. The export measures each block with `opsz 12` and no negative tracking, then scales the font size
@@ -63,9 +65,10 @@ What the export does about it:
 - `--mixed-fonts` turns the split off, for PowerPoint or Keynote only.
 
 **What to tell the user:** when editing in Canva, an italic emphasis word is its own text box. If they lengthen the
-text before it, they need to nudge the italic box along. Moving a box sideways keeps it on its line, because the
-boxes share a centre.
-Selecting both boxes and choosing **Align middle** in Canva restores the alignment after edits.
+text before it, they need to nudge the italic box along. Moving a box sideways (Shift + arrow keys) keeps it on the
+baseline. Don't use Canva's **Align middle**, **Align top** or **Align bottom** on the two boxes: each
+one moves the italic word off the baseline. If the alignment is lost, move the italic box with the arrow keys until
+its letters sit on the same line as the text before it.
 
 **When writing slides that will go to Canva:**
 

@@ -239,8 +239,9 @@ AI vẫn đề xuất rồi hướng dẫn mở deck sang một trong các công
 vào Canva chọn **Tạo thiết kế → Nhập tệp** (hoặc kéo file vào trang chủ Canva). Chữ sửa được, ảnh thay được.
 Nếu Canva báo thiếu font, thêm Bricolage Grotesque và Newsreader vào Brand Kit rồi nhập lại.
 Canva không cho 2 font trong cùng một text box, nên chữ nghiêng Newsreader (vd. *count.*) được tách thành text box
-riêng, đặt đúng vị trí. Mỗi box giữ chiều cao riêng, các box cùng dòng căn thẳng tâm với nhau nên không bị lệch dòng.
-Khi sửa câu đứng trước, nhớ kéo text box chữ nghiêng theo (chọn cả hai → Align middle nếu cần).
+riêng, đặt đúng vị trí. Mỗi box giữ chiều cao riêng của font, các box cùng dòng nằm chung một baseline (chân chữ thẳng hàng).
+Khi sửa câu đứng trước, nhớ kéo text box chữ nghiêng theo chiều ngang; đừng dùng Align top/middle/bottom của Canva
+cho hai box vì sẽ làm lệch baseline.
 
 | Yêu cầu nói về… | Skill được chọn |
 |---|---|
