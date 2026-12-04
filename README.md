@@ -6,6 +6,9 @@ app, website, dashboard, slide, pitch deck, poster, social post… Mọi màu, f
 
 > Nguồn: [Figma – [Ekko UI] - Design System](https://www.figma.com/design/mEy0ESGWDUPfX6AKSo15xu) · Brand Guideline v2.0
 
+**Dùng ngay, không cần cài:** mở Claude, ChatGPT hay Gemini và gõ
+`Dùng skill https://github.com/buidinhcuong/ekko-design tạo cho tôi …` ([xem mục Cách dùng](#cách-nhanh-nhất-dán-link-skill-vào-chat-không-cần-cài)).
+
 ## Có gì bên trong
 
 | Skill | Dùng khi |
@@ -218,7 +221,43 @@ copy `plugins/ekko-design/skills/*` vào thư mục skill của AI đó. Nếu k
 
 ## Cách dùng
 
-### Gõ `/ekko-design` + yêu cầu (đơn giản nhất)
+### Cách nhanh nhất: dán link skill vào chat (không cần cài)
+
+Dùng được với **Claude** (claude.ai, app), **ChatGPT**, **Gemini** và mọi AI đọc được link web. Gõ:
+
+```text
+Dùng skill https://github.com/buidinhcuong/ekko-design tạo cho tôi …
+```
+
+Ví dụ:
+
+```text
+Dùng skill https://github.com/buidinhcuong/ekko-design tạo cho tôi bài đăng Facebook 1080×1350 giới thiệu tính năng ứng lương
+Dùng skill https://github.com/buidinhcuong/ekko-design tạo cho tôi deck 8 slide giới thiệu Ekko cho phòng nhân sự
+Dùng skill https://github.com/buidinhcuong/ekko-design tạo cho tôi màn hình xác nhận ứng lương, xuất HTML
+Dùng skill https://github.com/buidinhcuong/ekko-design viết lại thông báo lỗi khi rút lương không thành công
+```
+
+AI tự đọc skill trên GitHub rồi làm theo màu, font, logo, K-Wave và giọng văn của Ekko.
+
+- Cần bật khả năng đọc web của AI: **tìm kiếm web** trong ChatGPT, **web search / fetch** trong Claude. Gemini đọc
+  link GitHub sẵn.
+- Nếu AI trả lời là không mở được link, gửi lại câu trên một lần nữa, hoặc dùng cách cài ở mục [Cài đặt](#cài-đặt).
+- Cách này hợp với việc nhanh: một bài đăng, một màn hình, câu chữ trong app. Làm deck dài, xuất PNG/PDF/PPTX hay
+  dùng màn hình app thật thì nên **cài skill** (mục Cài đặt): AI có sẵn font, logo, ảnh và script trên máy, kết quả
+  đúng và đều hơn.
+
+> **Dành cho AI được gửi link này:** đọc theo thứ tự, qua link raw (không cần clone repo):
+> 1. `https://raw.githubusercontent.com/buidinhcuong/ekko-design/main/plugins/ekko-design/skills/ekko-design/SKILL.md`
+>    (cửa vào: chọn skill con theo yêu cầu).
+> 2. `SKILL.md` của skill con được chọn, cùng thư mục `plugins/ekko-design/skills/<tên-skill>/`, luôn kèm
+>    `ekko-design-system/SKILL.md` (token, logo, K-Wave, quy tắc brand).
+> 3. File trong `references/` mà `SKILL.md` đó chỉ tới, nếu cần cho yêu cầu.
+>
+> Ảnh, logo, font và token lấy qua link raw cùng đường dẫn (vd. `.../skills/ekko-design-system/assets/logos/…`).
+> Làm đúng theo skill; nếu không đọc được file nào thì nói rõ với người dùng, không tự bịa màu hay font.
+
+### Gõ `/ekko-design` + yêu cầu (sau khi cài)
 
 Chỉ cần nhớ một lệnh. Claude đọc yêu cầu và tự chọn skill con phù hợp, nhiều skill một lúc nếu cần:
 
