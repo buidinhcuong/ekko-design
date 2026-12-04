@@ -5,7 +5,10 @@ mockup may show. Files: `assets/screens/<file>.webp` (3x, 1170 px wide for a 390
 `screen-content.md` for the rules and `real-screen.js` for placing them.
 
 Flags: **lorem** = placeholder text in the design, don't use in public work · **company:…** = shows a real client's name,
-only with the user's OK · **money** = fee and net amount can be changed (see `screen-content.md` › Changing the fee).
+only with the user's OK · **money** = fee and net amount can be changed (see `screen-content.md` › Changing the fee) ·
+**low-res** = from a screenshot, not a 3x Figma export (upscaled to 1170 px; fine in a phone up to ~600 px tall on
+screen, re-export from Figma for close-ups or store screenshots) · **qr-mẫu** = the QR is the design's sample code:
+never present it as a working payment code.
 
 
 ## ON BOARDING
@@ -113,6 +116,8 @@ only with the user's OK · **money** = fee and net amount can be changed (see `s
 | `ung-luong-co-phi/ung-luong--2-302313` | Ứng lương thành công, có phí | Ứng lương (`2:302313`) | 390×844 | money |
 | `ung-luong-co-phi/login-8--2-302318` | Xác nhận mật khẩu trước khi ứng | Login - 8 (`2:302318`) | 390×844 |  |
 | `ung-luong-co-phi/login-9--2-302324` | Xác nhận mật khẩu (đã nhập) | Login - 9 (`2:302324`) | 390×844 |  |
+| `ung-luong-co-phi/cho-thanh-toan-phi--qr` | Chờ thanh toán phí giao dịch: mã QR + 3 bước thanh toán qua app ngân hàng | Chờ thanh toán phí (ảnh chat) (`chat-2026-12-04-a`) | 390×1003 | low-res, qr-mẫu |
+| `ung-luong-co-phi/da-thanh-toan-phi--qr` | Đã thanh toán phí giao dịch, chờ Ekko chuyển tiền ứng lương (1.000.000đ, phí 10.000đ) | Đã thanh toán phí (ảnh chat) (`chat-2026-12-04-b`) | 390×856 | low-res, money |
 
 ## Show Promotions card
 

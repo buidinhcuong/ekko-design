@@ -114,7 +114,10 @@ def write_index(cat):
              "mockup may show. Files: `assets/screens/<file>.webp` (3x, 1170 px wide for a 390-pt frame). Read",
              "`screen-content.md` for the rules and `real-screen.js` for placing them.", "",
              "Flags: **lorem** = placeholder text in the design, don't use in public work · **company:…** = shows a real client's name,",
-             "only with the user's OK · **money** = fee and net amount can be changed (see `screen-content.md` › Changing the fee).", ""]
+             "only with the user's OK · **money** = fee and net amount can be changed (see `screen-content.md` › Changing the fee) ·",
+             "**low-res** = from a screenshot, not a 3x Figma export (upscaled to 1170 px; fine in a phone up to ~600 px tall on",
+             "screen, re-export from Figma for close-ups or store screenshots) · **qr-mẫu** = the QR is the design's sample code:",
+             "never present it as a working payment code.", ""]
     flow = None
     for s in cat["screens"]:
         if s["flow"] != flow:

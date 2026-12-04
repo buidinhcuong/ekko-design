@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.2 (2026-12-04)
+
+- **2 new real screens in `ekko-app-mockup`** (flow ỨNG LƯƠNG Có phí, now 177 screens): *Chờ thanh toán phí giao
+  dịch* (QR + 3 steps to pay the fee in a banking app, 390×1003 pt) and *Đã thanh toán phí giao dịch* (390×856 pt,
+  amount / fee / net editable with `data-money`). They come from screenshots the team sent, not a 3x Figma export, so
+  they carry the new flag `low-res` (upscaled to 1170 px; re-export from Figma for close-ups). The QR one is flagged
+  `qr-mẫu`: its code is the design's sample, never a working payment code.
+
 ## 1.9.1 (2026-12-04)
 
 - **Canva export: mixed-font lines share one baseline.** When a heading mixes Bricolage and the Newsreader italic,

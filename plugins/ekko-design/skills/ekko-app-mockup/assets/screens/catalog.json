@@ -1320,6 +1320,101 @@
    ]
   },
   {
+   "file": "ung-luong-co-phi/cho-thanh-toan-phi--qr",
+   "id": "chat-2026-12-04-a",
+   "flow": "ỨNG LƯƠNG Có phí",
+   "figma_name": "Chờ thanh toán phí (ảnh chat)",
+   "title": "Chờ thanh toán phí giao dịch: mã QR + 3 bước thanh toán qua app ngân hàng",
+   "source": "Ảnh màn hình gửi qua chat 2026-12-04 (không phải bản xuất 3x từ Figma: phóng từ 778/911 px lên 1170 px)",
+   "flags": [
+    "low-res",
+    "qr-mẫu"
+   ],
+   "px": [
+    1170,
+    3008
+   ],
+   "pt": [
+    390,
+    1003
+   ]
+  },
+  {
+   "file": "ung-luong-co-phi/da-thanh-toan-phi--qr",
+   "id": "chat-2026-12-04-b",
+   "flow": "ỨNG LƯƠNG Có phí",
+   "figma_name": "Đã thanh toán phí (ảnh chat)",
+   "title": "Đã thanh toán phí giao dịch, chờ Ekko chuyển tiền ứng lương (1.000.000đ, phí 10.000đ)",
+   "source": "Ảnh màn hình gửi qua chat 2026-12-04 (không phải bản xuất 3x từ Figma: phóng từ 778/911 px lên 1170 px)",
+   "flags": [
+    "low-res"
+   ],
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 282,
+     "y": 463,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      282.3,
+      468.0,
+      72.0,
+      10.7
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "10.000đ",
+     "x": 302,
+     "y": 499,
+     "w": 52,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#000000",
+     "bg": "#FFFFFF",
+     "ink": [
+      302.0,
+      504.0,
+      51.7,
+      10.7
+     ]
+    },
+    {
+     "key": "net",
+     "text": "1.000.000đ",
+     "x": 232,
+     "y": 551,
+     "w": 122,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      231.7,
+      558.3,
+      122.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1170,
+    2569
+   ],
+   "pt": [
+    390,
+    856
+   ]
+  },
+  {
    "file": "show-promotions-card/ung-luong--1-103611",
    "id": "1:103611",
    "flow": "Show Promotions card",
