@@ -55,8 +55,11 @@ Show flows in the order a user goes through them (left → right, back → front
   `../screens/real-screen.js` loaded. The screen is **cover-fitted, never stretched**: the design frames are 390 × 844 pt
   (a few are 402 × 874), the phone screen box is 404 × 876, so a 390-pt screen is scaled up about 3.8% and loses under 1 pt on each side.
 - Tall frames (scrolling screens such as `home/home-01--1-102391`, 390 × 1499) keep the **top** by default;
-  `data-align="center|bottom"` shows another part. The status bar stays visible at the top.
-- In Figma, Slides or Keynote, place the WebP under the frame PNG (frame at 448 × 914) at x 22, y 19, 404 × 876 (cover), radius 52.
+  `data-align="center|bottom"` shows another part. The status bar (Status Bar/Pro, `assets/frames/status-bar-pro.svg`)
+  stays pinned at the top in every case: `real-screen.js` puts it over the screen's own bar (47 pt on 390-pt frames,
+  59 on 402-pt ones; `bar` in `screens.js`), with white glyphs on dark screens (`dark`).
+- In Figma, Slides or Keynote, place the WebP under the frame PNG (frame at 448 × 914) at x 22, y 19, 404 × 876 (cover), radius 52,
+  then add the status bar on top (SKILL.md, route C).
 - The composer (`mockup-composer.html`) starts with two real screens; drop the WebPs from `assets/screens/` into it.
 
 ## Changing the fee (the only allowed edit)

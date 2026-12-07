@@ -4,6 +4,14 @@
    1. A whole screen inside the phone frame (mockup.css):
         <div class="screen" data-real="ung-luong/ung-luong--1-103581"></div>
       Optional: data-align="top|center|bottom" for tall screens (default top).
+      Every phone screen gets the iOS status bar from the Ekko UI Figma file (Status Bar/Pro: 9:41, Dynamic Island,
+      ../frames/status-bar-pro.svg) pinned at the top, also when a tall screen shows its middle or bottom. The
+      screen's own, older status bar is hidden under it (screens.js "bar"), on the app's own colour; dark screens
+      get white glyphs (screens.js "dark", or data-statusbar="dark|light"). data-statusbar="off" only for a crop
+      that isn't a phone.
+
+   1b. A screenshot the user gave you, with the same status bar:
+        <div class="screen" data-shot="my-screenshot.png"></div>
 
    2. Change the salary-advance amounts (the ONLY allowed edit, see references/screen-content.md):
         <div class="screen" data-real="ung-luong/ung-luong--1-103581"
@@ -76,18 +84,66 @@
     }
   }
 
-  function screen(node) {
-    const name = node.dataset.real, d = info(name), [w, h] = d.pt;
+  const SB = { w: 402, h: 59 };       // Status Bar/Pro in the Figma file (node 1545:3271)
+
+  // Height in pt of a screenshot's own status bar, from its width: 44 on 375-pt iPhones, 47 on 390-pt ones (the
+  // Ekko Screens.fig frames), 59 on newer iPhones (393–440 pt, already the Pro bar)
+  const ownBar = pt => pt <= 376 ? 44 : pt <= 391 ? 47 : SB.h;
+
+  function place(node, src, w, h, bar, mode, money) {
     const box = { w: node.offsetWidth || HOLE.w, h: node.offsetHeight || HOLE.h };  // the .screen box (404×876 in mockup.css)
-    const s = Math.max(box.w / w, box.h / h);
+    if (mode === 'off') bar = 0;
+    const band = mode === 'off' ? 0 : SB.h * box.w / SB.w;                  // the Pro status bar, in box px
+    // cover-fit what is under the screen's own status bar into what is under the band (never stretched)
+    const s = Math.max(box.w / w, (box.h - band) / (h - bar));
+    const free = (box.h - band) - (h - bar) * s, top0 = band - bar * s;     // top0: own bar hidden under the band
     const align = node.dataset.align || 'top';
-    const top = align === 'top' ? 0 : align === 'bottom' ? box.h - h * s : (box.h - h * s) / 2;
+    const top = align === 'top' ? top0 : align === 'bottom' ? top0 + free : top0 + free / 2;
+    const left = (box.w - w * s) / 2;
     node.textContent = '';
-    const layer = el('div', { position: 'absolute', left: ((box.w - w * s) / 2) + 'px', top: top + 'px', width: w + 'px', height: h + 'px',
+    const layer = el('div', { position: 'absolute', left: left + 'px', top: top + 'px', width: w + 'px', height: h + 'px',
       transform: `scale(${s})`, transformOrigin: '0 0' }, node);
     const img = el('img', { position: 'absolute', inset: '0', width: w + 'px', height: h + 'px', display: 'block' }, layer);
-    img.src = url(name); img.alt = node.getAttribute('aria-label') || '';
-    if (node.dataset.money) applyMoney(layer, d, JSON.parse(node.dataset.money));
+    img.src = src; img.alt = node.getAttribute('aria-label') || '';
+    money && money(layer);
+    if (!band) return layer;
+    // behind the status bar: the app's own colour right under its own status bar (the screen's top, also when the
+    // screen is scrolled: like an opaque header), one pixel row stretched to the band's height
+    const row = bar + 0.2;
+    const cv = el('canvas', { position: 'absolute', left: '0', top: '0', width: box.w + 'px', height: band + 'px', display: 'block' }, node);
+    cv.width = Math.round(box.w * 3); cv.height = 1;
+    const sb = el('img', { position: 'absolute', left: '0', top: '0', width: box.w + 'px', height: band + 'px', display: 'block' }, node);
+    sb.alt = '';
+    const glyphs = m => { sb.src = `${BASE}../frames/status-bar-pro${m === 'dark' ? '-dark' : ''}.svg`; };
+    const paint = () => {
+      const k = img.naturalWidth / w, g = cv.getContext('2d');
+      g.drawImage(img, 0, Math.floor(row * k), img.naturalWidth, 1, left * 3, 0, w * s * 3, 1);
+      if (mode === 'auto') {               // a user's screenshot: white glyphs if its top is dark (needs http://, else light)
+        let lum = 255; try { const d = g.getImageData(0, 0, cv.width, 1).data; lum = 0;
+          for (let i = 0; i < d.length; i += 4) lum += (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114) / cv.width; } catch {}
+        glyphs(lum < 80 ? 'dark' : 'light');
+      }
+    };
+    if (mode !== 'auto') glyphs(mode);
+    img.complete && img.naturalWidth ? paint() : img.addEventListener('load', paint);
+    return layer;
+  }
+
+  function screen(node) {
+    const name = node.dataset.real, d = info(name), [w, h] = d.pt;
+    const mode = node.dataset.statusbar || (d.dark ? 'dark' : 'light');
+    const money = node.dataset.money && (layer => applyMoney(layer, d, JSON.parse(node.dataset.money)));
+    place(node, url(name), w, h, d.bar ?? ownBar(w), mode, money);
+  }
+
+  // A screenshot the user gave (data-shot="path/to/shot.png"): same placement and status bar as a real screen
+  function shot(node) {
+    const probe = new Image();
+    probe.onload = () => {
+      const px = Math.max(1, Math.round(probe.naturalWidth / 400)), w = probe.naturalWidth / px, h = probe.naturalHeight / px;
+      place(node, node.dataset.shot, w, h, ownBar(w), node.dataset.statusbar || 'auto');
+    };
+    probe.src = node.dataset.shot;
   }
 
   function crop(node) {
@@ -103,6 +159,7 @@
 
   function run(root = document) {
     root.querySelectorAll('.screen[data-real]').forEach(screen);
+    root.querySelectorAll('.screen[data-shot]').forEach(shot);
     root.querySelectorAll('.float-crop[data-real]').forEach(crop);
   }
   window.EkkoRealScreens = { run, url, info,

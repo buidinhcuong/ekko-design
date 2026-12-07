@@ -44,7 +44,10 @@ Typical values: slide 0.9 (≈ 820 px tall), social 1080 wide 1.2–1.35, App St
 
 1. DS `shadow-xl` under the body (scaled with the phone, so it keeps the same look at any size).
 2. The screen content, clipped to the rounded screen (`clip` box), filled `grey-900` first.
-3. The frame image on top. The Dynamic Island sits over the status bar, like on a real phone.
+3. The status bar: *Status Bar/Pro* from the Ekko UI Figma file (`assets/frames/status-bar-pro.svg`, 402 × 59 pt,
+   drawn at x 22, y 19, 404 × 59.3), on a strip of the screen's own top colour. It covers the screen's older status
+   bar and stays at the top even when a tall screen is scrolled. Always there on every phone.
+4. The frame image on top. Its Dynamic Island sits over the status bar's island, like on a real phone.
 
 In HTML use `assets/templates/mockup.css` (`.device > .phone > .body > .screen + img.frame`). In canvas,
 the composer's `drawPhone()` does the same three steps.

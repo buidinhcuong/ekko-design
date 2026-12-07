@@ -54,7 +54,9 @@ Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
   dải sóng, tile chốt thương hiệu, poster ảnh + QR, chữ kèm hình khối, story chia đôi; kèm hướng dẫn lấy gì và không lấy gì từ ảnh tham khảo.
 - **`ekko-app-mockup`**: 4 khung điện thoại Ekko (Đen, Đỏ mận, Xanh, Bạc; có Dynamic Island), **179 màn hình thật**
   (175 xuất từ file thiết kế *Ekko Screens.fig*, 4 màn hình thanh toán phí lấy từ ảnh chụp) kèm danh mục tra cứu. Mockup **chỉ dùng UI thật**: không vẽ, không thêm, không sửa UI;
-  chỉ được đổi phí ứng lương (tổng thực nhận tính lại theo); không dùng màn hình có "Khoản phải trả". Có công cụ
+  chỉ được đổi phí ứng lương (tổng thực nhận tính lại theo); không dùng màn hình có "Khoản phải trả". Mọi điện thoại
+  luôn có **thanh status bar** ở đầu màn hình (Status Bar/Pro trong Figma Ekko UI: 9:41, Dynamic Island), kể cả khi
+  màn hình dài được cuộn xuống. Có công cụ
   **mockup composer** (kéo thả màn hình → xuất PNG), template slide/social/App Store (brand v2).
 - **`ekko-motion`**: thang chuyển động đề xuất (thời lượng, easing CSS + GSAP), hoạt ảnh UI, cảnh video (intro, "Bước 1/4", outro
   "Có Ekko là Ok!"), vùng an toàn Reels/TikTok, âm thanh (-14 LUFS, nhạc có bản quyền), mẫu kịch bản voice, demo GSAP 1920×1080.

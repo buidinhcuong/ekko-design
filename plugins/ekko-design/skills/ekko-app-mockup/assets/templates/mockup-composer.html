@@ -303,18 +303,44 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
     }
   }
 
+  // Status bar: Figma "Status Bar/Pro" (402×59 pt: 9:41, Dynamic Island), from frames.js
+  const SBAR = P.statusBar, sbCache = {};
+  const statusBarImg = (mode) => sbCache[mode] ||= loadImg(SBAR[mode]);
+  // Height in px of a screenshot's own status bar: 47 pt on 390-pt iPhone screens (the Ekko Screens.fig frames),
+  // 44 pt on 375-pt ones, 59 pt on newer iPhones (393–440 pt)
+  function ownBar(img) {
+    const iw = img.naturalWidth, px = Math.max(1, Math.round(iw / 400)), pt = iw / px;
+    return (pt <= 376 ? 44 : pt <= 391 ? 47 : 59) * px;
+  }
+  const lumCache = new WeakMap();
+  function rowLum(img, row) {
+    if (lumCache.has(img)) return lumCache.get(img);
+    const c = document.createElement('canvas'); c.width = 64; c.height = 1;
+    const g = c.getContext('2d'); g.drawImage(img, 0, row, img.naturalWidth, 1, 0, 0, 64, 1);
+    let v = 255; try { const d = g.getImageData(0, 0, 64, 1).data; v = 0; for (let i = 0; i < d.length; i += 4) v += (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114) / 64; } catch {}
+    lumCache.set(img, v); return v;
+  }
+
   async function drawPhone(ctx, img, align, x, y, k, frame) {
     // 1. DS shadow-xl under the body (k = px per frame unit, so the shadow scales with the phone)
     withShadow(ctx, '--shadow-xl', k, () => { ctx.beginPath(); ctx.roundRect(x + BODY.x * k, y, BODY.w * k, BODY.h * k, BODY.r * k); ctx.fillStyle = tok('--grey-900', '#141414'); ctx.fill(); });
-    // 2. Screenshot: cover-fit into the 404×876 screen box (never stretched), clipped to the rounded screen
+    // 2. Screenshot: cover-fit into the 404×876 screen box (never stretched), clipped to the rounded screen.
+    //    The status bar (Figma Status Bar/Pro, 402×59) is always on top; the screenshot's own bar is hidden under it.
     ctx.save();
     ctx.beginPath(); ctx.roundRect(x + CLIP.x * k, y + CLIP.y * k, CLIP.w * k, CLIP.h * k, CLIP.r * k); ctx.clip();
     ctx.fillStyle = tok('--grey-900', '#141414'); ctx.fillRect(x + CLIP.x * k, y + CLIP.y * k, CLIP.w * k, CLIP.h * k);
     const iw = img.naturalWidth, ih = img.naturalHeight, sw = SCR.w * k, sh = SCR.h * k;
-    const s = Math.max(sw / iw, sh / ih), dw = iw * s, dh = ih * s, free = sh - dh;
-    const dy = align === 'bottom' ? free : align === 'center' ? free / 2 : 0;
+    const bar = ownBar(img), band = SBAR.h * SCR.w / SBAR.w * k;
+    const s = Math.max(sw / iw, (sh - band) / (ih - bar)), dw = iw * s, dh = ih * s;
+    const free = (sh - band) - (ih - bar) * s, top0 = band - bar * s;
+    const dy = align === 'bottom' ? top0 + free : align === 'center' ? top0 + free / 2 : top0;
+    const sx = x + SCR.x * k + (sw - dw) / 2, sy = y + SCR.y * k;
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(img, x + SCR.x * k + (sw - dw) / 2, y + SCR.y * k + dy, dw, dh);
+    ctx.drawImage(img, sx, sy + dy, dw, dh);
+    // behind the status bar: the app's colour right under its own bar, one pixel row stretched to the band
+    const row = Math.min(ih - 1, Math.floor(bar + iw / 1200));
+    ctx.drawImage(img, 0, row, iw, 1, sx, sy, dw, band);
+    ctx.drawImage(await statusBarImg(rowLum(img, row) < 80 ? 'dark' : 'light'), x + SCR.x * k, sy, sw, band);
     ctx.restore();
     // 3. Frame on top (the Dynamic Island sits over the screenshot)
     ctx.drawImage(frame, x, y, FW * k, FH * k);

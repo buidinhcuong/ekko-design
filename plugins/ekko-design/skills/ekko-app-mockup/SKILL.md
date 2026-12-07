@@ -1,6 +1,6 @@
 ---
 name: ekko-app-mockup
-description: Present Ekko app screens inside phone frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 179 real screens exported from the Ekko app design (Ekko Screens.fig) with an index; mockups may only show these real screens (never invented or edited UI, only the salary-advance fee and net amount may change). Covers placing screens (never stretched, status bar kept), composition recipes (single, duo, trio, tilted, a floating crop of a real screen, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export. Ships 4 Ekko phone frames (black, burgundy, blue, silver), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
+description: Present Ekko app screens inside phone frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 179 real screens exported from the Ekko app design (Ekko Screens.fig) with an index; mockups may only show these real screens (never invented or edited UI, only the salary-advance fee and net amount may change). Covers placing screens (never stretched, the iOS status bar on top of every phone), composition recipes (single, duo, trio, tilted, a floating crop of a real screen, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export. Ships 4 Ekko phone frames (black, burgundy, blue, silver), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
 ---
 
 # Ekko App Mockup
@@ -48,7 +48,13 @@ store rules. It never adds new colors.
 3. **Pick clean screens.** The real screens already use dummy data (Nguyễn Văn Anh, 0987654321). Skip screens
    flagged `lorem` (placeholder text) and, for public work, `company:…` (a real client's name) unless the user
    says otherwise. Screenshots from real accounts must not be used publicly: ask for a design export instead.
-4. **Keep the status bar** (clean 9:41, full battery). A screen without one reads as a wireframe.
+4. **Every phone has the status bar on top**, the one from the Ekko UI Figma file: *Status Bar/Pro* (node
+   `1545:3271`, 402 × 59 pt: 9:41, Dynamic Island, signal, Wi-Fi, battery), stored as
+   `assets/frames/status-bar-pro.svg` (black glyphs) and `status-bar-pro-dark.svg` (white glyphs, for dark screens).
+   It stays pinned at the top even when a tall screen shows its middle or bottom. `real-screen.js` and the composer
+   add it for you: the screen's own, older status bar (47 pt on the 390-pt frames) is hidden under it, on the app's
+   own top colour. Never ship a phone without it, and never draw or swap in another status bar. A screen without
+   one reads as a wireframe.
 5. **Background decides the colors** (headline, italic accent, logo, K-Wave), per the brand rules:
    Jade → Midnight text, Payday Blue accent · Midnight / Payday Blue → White text, Lime accent, Lime logo ·
    White / `bg-secondary` → Base/Black text, Payday Blue accent and logo. No White on Jade, no Lime on white.
@@ -93,11 +99,19 @@ It reads the size from `<meta name="ekko:size" content="WxH">`. `--transparent` 
 ```
 
 Load `../screens/screens.js` and `../screens/real-screen.js` on the page; they fill every `.screen[data-real]` and
-`.float-crop[data-real]` (and apply `data-money`). A screenshot from the user goes in as `<img>` instead.
+`.float-crop[data-real]` (and apply `data-money`), and put the status bar on every screen. A screenshot from the
+user goes in as `<div class="screen" data-shot="shot.png"></div>`, which gets the same status bar.
+(`data-statusbar="dark|light"` forces the glyph colour.)
 
 **C. Figma / Slides / Keynote / Canva.** Place `assets/frames/phone-<finish>.png` (980 × 2000 px) on top of a real
-screen (`assets/screens/…webp`). With the frame at 448 × 914, put the screen at x 22, y 19, 404 × 876, corner
-radius 52, then scale the group. Use the DS `shadow-xl` effect on the group.
+screen (`assets/screens/…webp`). With the frame at 448 × 914, the screen box is x 22, y 19, 404 × 876, corner
+radius 52. Bottom to top:
+1. the screen, 404 units wide, moved down so its own status bar sits under the new one (390-pt screens: y 29.6;
+   402-pt screens: y 19), clipped to the screen box;
+2. a rectangle x 22, y 19, 404 × 59.3 in the screen's top colour;
+3. the status bar `assets/frames/status-bar-pro.svg` (or `-dark.svg` on a dark screen) at x 22, y 19, 404 × 59.3.
+   In Figma you can use the *Status Bar/Pro* instance from the Ekko UI library instead;
+4. the frame. Then scale the group, and use the DS `shadow-xl` effect on it.
 
 **Frame geometry** (frame units = app pt): canvas **448 × 914** (image 980 × 2000 px) · screen box **x 22, y 19,
 404 × 876, r 52** (the transparent hole is x 22.9, y 20.1, 402.3 × 874.1 with squircle corners; the box bleeds
@@ -113,7 +127,8 @@ and fix the paths. Each template says so in a comment.
 ## Step 4: Check before you deliver
 
 - [ ] Frame is an Ekko frame from `assets/frames/`; one finish for the whole layout/series
-- [ ] Screens are cover-fitted, not stretched; status bar present; corners clipped cleanly by the frame
+- [ ] Screens are cover-fitted, not stretched; corners clipped cleanly by the frame
+- [ ] Every phone shows the Status Bar/Pro (9:41, Dynamic Island) on top, with no second bar peeking out under it
 - [ ] Every screen is a real one from `assets/screens/` (or the user's screenshot); no drawn or added UI
 - [ ] Only the fee and the amounts that follow from it changed (`data-money`); the numbers add up
 - [ ] No `lorem` screens; no `company:…` screens in public work without the user's OK
@@ -141,7 +156,8 @@ assets/
   screens/real-screen.js          fills .screen / .float-crop with real screens; data-money changes the fee
   screens/composer-defaults.js    GENERATED 2 real screens (data URIs) shown in the composer
   frames/phone-<finish>.png|.webp  Ekko phone frames, 980×2000 px, transparent screen (black, burgundy, blue, silver)
-  frames/frames.js                same frames (WebP data URIs) + geometry for the composer, so canvas export works offline
+  frames/frames.js                same frames (WebP data URIs) + geometry + status bar for the composer, so canvas export works offline
+  frames/status-bar-pro[-dark].svg  iOS status bar from the Ekko UI Figma (Status Bar/Pro, 402×59): on top of every phone
   templates/mockup-composer.html  drag-and-drop composer → PNG (canvas)
   templates/slide-product-screens.html  1920×1080 product slide (archetype 7)
   templates/social-post.html      1080×1350 social post, tilted phone

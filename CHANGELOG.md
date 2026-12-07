@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.12.0 (2026-12-07)
+
+- **Status bar on every phone mockup.** The top of every phone now shows the iOS status bar from the Ekko UI Figma
+  file, *Status Bar/Pro* (node 1545:3271, 402 × 59 pt: 9:41, Dynamic Island, signal, Wi-Fi, battery), new in
+  `ekko-app-mockup/assets/frames/status-bar-pro.svg` and `status-bar-pro-dark.svg` (white glyphs for dark screens).
+- `real-screen.js` and the composer put it on every screen: the screen's own, older status bar (47 pt on the 390-pt
+  frames) is hidden under it on the app's own top colour, the rest is cover-fitted below it (never stretched), and it
+  stays pinned at the top when a tall screen shows its middle or bottom. New `data-shot="…png"` gives a user's
+  screenshot the same bar; `data-statusbar="dark|light|off"` overrides.
+- `screens.js` / `catalog.json` carry `bar` (own status bar height) and `dark` per screen; `import_screens.py` and
+  `build_frames.py` (status bar in `frames.js`) compute them. SKILL.md rule 4, route C (Figma/Slides/Keynote/Canva
+  stacking), checklist, `compositions.md`, `screen-content.md` and the template previews updated.
+
 ## 1.11.0 (2026-12-07)
 
 - **Claude Slides is the default deck in Claude.** When `ekko-slide` runs in Claude (Claude Code, the desktop app,

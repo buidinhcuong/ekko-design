@@ -15,7 +15,9 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47,
+   "dark": true
   },
   {
    "file": "on-boarding/on-boarding-3--1-34060",
@@ -30,7 +32,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "on-boarding/on-boarding-2--1-35278",
@@ -45,7 +48,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "on-boarding/on-boarding-1--1-39397",
@@ -60,7 +64,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "register/register-05--1-43915",
@@ -75,7 +80,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "register/register-06--1-43923",
@@ -90,7 +96,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "register/register-07--1-43931",
@@ -105,7 +112,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "register/register-17--1-43943",
@@ -120,7 +128,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "register/register-32--1-43953",
@@ -135,7 +144,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "register/register-08--1-43963",
@@ -150,7 +160,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "register/register-43--1-43975",
@@ -165,7 +176,8 @@
    "pt": [
     390,
     931
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "register/register-90--1-48102",
@@ -180,7 +192,8 @@
    "pt": [
     390,
     995
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "register/register-56--1-52230",
@@ -195,7 +208,8 @@
    "pt": [
     390,
     931
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "auto-detect-otp/auto-detect-otp--1-101986",
@@ -210,7 +224,8 @@
    "pt": [
     402,
     874
-   ]
+   ],
+   "bar": 59
   },
   {
    "file": "auto-detect-otp/auto-detect-otp--1-102013",
@@ -225,7 +240,8 @@
    "pt": [
     402,
     874
-   ]
+   ],
+   "bar": 59
   },
   {
    "file": "auto-detect-otp/auto-detect-otp--1-102051",
@@ -240,7 +256,8 @@
    "pt": [
     402,
     874
-   ]
+   ],
+   "bar": 59
   },
   {
    "file": "auto-detect-otp/auto-detect-otp--1-102058",
@@ -255,7 +272,8 @@
    "pt": [
     402,
     874
-   ]
+   ],
+   "bar": 59
   },
   {
    "file": "new-otp-ui/auto-detect-otp--1-102088",
@@ -270,7 +288,8 @@
    "pt": [
     402,
     874
-   ]
+   ],
+   "bar": 59
   },
   {
    "file": "new-otp-ui/auto-detect-otp--1-102118",
@@ -285,7 +304,8 @@
    "pt": [
     402,
     874
-   ]
+   ],
+   "bar": 59
   },
   {
    "file": "new-otp-ui/auto-detect-otp--1-102148",
@@ -300,7 +320,8 @@
    "pt": [
     402,
     874
-   ]
+   ],
+   "bar": 59
   },
   {
    "file": "new-otp-ui/auto-detect-otp--1-102178",
@@ -315,7 +336,8 @@
    "pt": [
     402,
     874
-   ]
+   ],
+   "bar": 59
   },
   {
    "file": "new-otp-ui/auto-detect-otp--1-102189",
@@ -330,7 +352,8 @@
    "pt": [
     402,
     874
-   ]
+   ],
+   "bar": 59
   },
   {
    "file": "khac/register-101--1-102221",
@@ -348,7 +371,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "login/login-01--1-102239",
@@ -363,7 +387,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "login/login-02--1-102248",
@@ -378,7 +403,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "login/login-7--1-102259",
@@ -393,7 +419,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quen-mat-khau/login-3--1-102315",
@@ -408,7 +435,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quen-mat-khau/login-4--1-102324",
@@ -423,7 +451,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quen-mat-khau/register-27--1-102340",
@@ -438,7 +467,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quen-mat-khau/register-28--1-102348",
@@ -453,7 +483,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quen-mat-khau/register-29--1-102356",
@@ -468,7 +499,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quen-mat-khau/register-30--1-102368",
@@ -483,7 +515,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quen-mat-khau/register-31--1-102378",
@@ -498,7 +531,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "home/home-01--1-102391",
@@ -513,7 +547,8 @@
    "pt": [
     390,
     1499
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "home/home-22--1-102427",
@@ -528,7 +563,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "home/home-24--1-102475",
@@ -543,7 +579,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "home/home-27--1-102523",
@@ -558,7 +595,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "home/home-43--1-102571",
@@ -573,7 +611,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "home/home-49--1-102625",
@@ -588,7 +627,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "home/home-50--1-102667",
@@ -603,7 +643,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "home/home-23--1-102709",
@@ -618,7 +659,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "home/home-26--1-102757",
@@ -633,7 +675,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "home/home-25--1-102805",
@@ -648,7 +691,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong/ung-luong--1-103538",
@@ -701,7 +745,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong/ung-luong--1-103547",
@@ -772,7 +817,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong/ung-luong--1-103556",
@@ -843,7 +889,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong/ung-luong--1-103581",
@@ -932,7 +979,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong/ung-luong--1-103593",
@@ -1003,7 +1051,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong/login-5--1-103598",
@@ -1018,7 +1067,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong/login-6--1-103604",
@@ -1033,7 +1083,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong-co-phi/ung-luong--2-302273",
@@ -1087,7 +1138,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong-co-phi/ung-luong--2-302287",
@@ -1141,7 +1193,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong-co-phi/ung-luong--2-302302",
@@ -1213,7 +1266,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong-co-phi/ung-luong--2-302313",
@@ -1285,7 +1339,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong-co-phi/login-8--2-302318",
@@ -1301,7 +1356,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong-co-phi/login-9--2-302324",
@@ -1317,7 +1373,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong-co-phi/cho-thanh-toan-phi--qr",
@@ -1337,7 +1394,8 @@
    "pt": [
     390,
     1003
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong-co-phi/da-thanh-toan-phi--qr",
@@ -1412,7 +1470,8 @@
    "pt": [
     390,
     856
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong-co-phi/home-cho-thanh-toan-phi",
@@ -1431,7 +1490,8 @@
    "pt": [
     390,
     1500
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "ung-luong-co-phi/home-cho-thanh-toan-phi--844",
@@ -1451,7 +1511,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "show-promotions-card/ung-luong--1-103611",
@@ -1522,7 +1583,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "show-promotions-card/ung-luong--1-103620",
@@ -1575,7 +1637,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "khac/ung-luong--1-103950",
@@ -1664,7 +1727,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "lich-su/history--1-104868",
@@ -1679,7 +1743,8 @@
    "pt": [
     390,
     1031
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "lich-su/history--1-104879",
@@ -1750,7 +1815,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "lich-su/history--1-104889",
@@ -1765,7 +1831,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "lich-su/history--1-104894",
@@ -1780,7 +1847,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "lich-su/history--1-104899",
@@ -1795,7 +1863,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "lich-su/history--1-104904",
@@ -1810,7 +1879,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "empty-screen/home-48--1-104920",
@@ -1825,7 +1895,8 @@
    "pt": [
     390,
     1499
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "empty-screen/history--1-104983",
@@ -1840,7 +1911,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "empty-screen/history--1-105004",
@@ -1855,7 +1927,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bang-cham-cong/bang-cham-cong--1-105202",
@@ -1870,7 +1943,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bang-cham-cong/bang-cham-cong--1-105236",
@@ -1885,7 +1959,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "mascot-support/register-91--1-154933",
@@ -1900,7 +1975,8 @@
    "pt": [
     390,
     949
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "mascot-support/register-92--1-159067",
@@ -1915,7 +1991,8 @@
    "pt": [
     390,
     949
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "mascot-support/register-96--1-163201",
@@ -1930,7 +2007,8 @@
    "pt": [
     390,
     894
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "mascot-support/register-97--1-167331",
@@ -1945,7 +2023,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "mascot-support/register-98--1-171460",
@@ -1960,7 +2039,8 @@
    "pt": [
     390,
     894
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "mascot-support/register-99--1-175590",
@@ -1975,7 +2055,8 @@
    "pt": [
     390,
     894
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "mascot-support/register-100--1-179719",
@@ -1990,7 +2071,8 @@
    "pt": [
     390,
     1130
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thong-bao/history--1-183851",
@@ -2005,7 +2087,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thong-bao/history--1-183857",
@@ -2020,7 +2103,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thong-bao/history--1-183863",
@@ -2035,7 +2119,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thong-bao/history--1-183871",
@@ -2050,7 +2135,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thong-bao/history--1-183878",
@@ -2065,7 +2151,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thong-bao/history--1-183883",
@@ -2080,7 +2167,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thong-bao/history--1-183894",
@@ -2095,7 +2183,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "khac/history--1-183904",
@@ -2110,7 +2199,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quan-ly-thong-bao/quan-ly-thong-bao--1-183923",
@@ -2125,7 +2215,8 @@
    "pt": [
     390,
     1172
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quan-ly-thong-bao/quan-ly-thong-bao--1-183949",
@@ -2140,7 +2231,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quan-ly-thong-bao/quan-ly-thong-bao--1-183977",
@@ -2155,7 +2247,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quan-ly-thong-bao/home-39--1-183982",
@@ -2170,7 +2263,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quan-ly-thong-bao/profile--1-184037",
@@ -2185,7 +2279,8 @@
    "pt": [
     390,
     1070
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "quan-ly-thong-bao/ung-luong--1-184104",
@@ -2203,7 +2298,8 @@
    ],
    "flags": [
     "dialog-over"
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "profile/profile-white-user--1-184117",
@@ -2218,7 +2314,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "profile/profile-ho-so-nhan-vien--1-184144",
@@ -2236,7 +2333,8 @@
    "pt": [
     390,
     982
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "profile/profile-log-out--1-184182",
@@ -2254,7 +2352,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "profile/profile--1-184221",
@@ -2269,7 +2368,8 @@
    "pt": [
     390,
     1070
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "profile/profile-thay-doi-ngon-ngu--1-184288",
@@ -2284,7 +2384,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "profile/profile-doi-mat-khau-mk-cu--1-184370",
@@ -2299,7 +2400,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "profile/profile-doi-mat-khau-mk-moi--1-184378",
@@ -2314,7 +2416,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "profile/profile-doi-mat-khau-mk-moi-confirm--1-184388",
@@ -2329,7 +2432,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "khac/profile-ho-so-nhan-vien--1-184400",
@@ -2347,7 +2451,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "chinh-sach-va-dieu-khoan/history--1-184439",
@@ -2362,7 +2467,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "chinh-sach-va-dieu-khoan/history--1-184448",
@@ -2377,7 +2483,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "chinh-sach-va-dieu-khoan/history--1-184459",
@@ -2395,7 +2502,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "chinh-sach-va-dieu-khoan/history--1-184467",
@@ -2413,7 +2521,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "chinh-sach-va-dieu-khoan/history--1-184474",
@@ -2431,7 +2540,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "chinh-sach-va-dieu-khoan/register-21--1-184481",
@@ -2446,7 +2556,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "chinh-sach-va-dieu-khoan/register-22--1-184499",
@@ -2461,7 +2572,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "cau-hoi-thuong-gap/history--1-184522",
@@ -2476,7 +2588,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "cau-hoi-thuong-gap/history--1-184534",
@@ -2491,7 +2604,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "dang-ky-ung-luong/history--1-211857",
@@ -2506,7 +2620,8 @@
    "pt": [
     390,
     998
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "dang-ky-ung-luong/home-29--1-211874",
@@ -2521,7 +2636,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "dang-ky-ung-luong/home-30--1-211922",
@@ -2536,7 +2652,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "dang-ky-ung-luong/home-31--1-211972",
@@ -2551,7 +2668,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "gioi-thieu-ban-be/history--1-212024",
@@ -2566,7 +2684,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "gioi-thieu-ban-be/history--1-216167",
@@ -2581,7 +2700,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "gioi-thieu-ban-be/home--1-216173",
@@ -2596,7 +2716,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "gioi-thieu-ban-be/home--1-216223",
@@ -2611,7 +2732,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "gioi-thieu-ban-be/home--1-216276",
@@ -2626,7 +2748,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "gioi-thieu-ban-be/home-51--1-216328",
@@ -2641,7 +2764,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "phieu-luong/history--1-217019",
@@ -2656,7 +2780,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "phieu-luong/history--1-217028",
@@ -2671,7 +2796,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "phieu-luong/history--1-217037",
@@ -2686,7 +2812,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "phieu-luong/history--1-217046",
@@ -2701,7 +2828,8 @@
    "pt": [
     390,
     1286
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "phieu-luong/history--1-217055",
@@ -2716,7 +2844,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "phieu-luong/history--1-217077",
@@ -2731,7 +2860,8 @@
    "pt": [
     390,
     916
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "phieu-luong/history--1-217105",
@@ -2746,7 +2876,8 @@
    "pt": [
     390,
     1286
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "khac/history--1-217159",
@@ -2761,7 +2892,8 @@
    "pt": [
     390,
     1321
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thay-doi-avatar/profile-ho-so-nhan-vien--1-217193",
@@ -2779,7 +2911,8 @@
    "pt": [
     390,
     899
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thay-doi-avatar/profile-ho-so-nhan-vien--1-217230",
@@ -2797,7 +2930,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217276",
@@ -2815,7 +2949,8 @@
    "pt": [
     390,
     889
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217313",
@@ -2830,7 +2965,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217319",
@@ -2845,7 +2981,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217326",
@@ -2860,7 +2997,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217331",
@@ -2875,7 +3013,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217337",
@@ -2890,7 +3029,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217343",
@@ -2908,7 +3048,8 @@
    "pt": [
     390,
     1008
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bo-sung-thong-tin/thong-tin-bo-sung--1-217351",
@@ -2926,7 +3067,8 @@
    "pt": [
     390,
     972
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "bo-sung-thong-tin/home-35--1-217359",
@@ -2941,7 +3083,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "khac/thong-tin-bo-sung--1-217409",
@@ -2956,7 +3099,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "tin-tuc/tin-tuc--1-217475",
@@ -2971,7 +3115,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "tin-tuc/tin-tuc--1-217496",
@@ -2989,7 +3134,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "tin-tuc/tin-tuc--1-217504",
@@ -3007,7 +3153,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "tin-tuc/tin-tuc--1-217543",
@@ -3025,7 +3172,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "tin-tuc/tin-tuc--1-217582",
@@ -3043,7 +3191,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "tin-tuc/tin-tuc--1-217631",
@@ -3058,7 +3207,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "tin-tuc/tin-tuc--1-217695",
@@ -3076,7 +3226,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "tin-tuc/tin-tuc--1-217735",
@@ -3094,7 +3245,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "tin-tuc/home-40--1-217784",
@@ -3109,7 +3261,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "khac/tin-tuc--1-217837",
@@ -3127,7 +3280,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "khac/tin-tuc--1-217845",
@@ -3145,7 +3299,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "khac/xac-nhan-dang-ky-trich-no-tu-dong-tu-bidv-01--1-218018",
@@ -3163,7 +3318,8 @@
    "pt": [
     390,
     980
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-297793",
@@ -3178,7 +3334,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-297873",
@@ -3193,7 +3350,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-297906",
@@ -3208,7 +3366,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-297945",
@@ -3223,7 +3382,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-297969",
@@ -3238,7 +3398,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-297991",
@@ -3253,7 +3414,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298036",
@@ -3268,7 +3430,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298063",
@@ -3283,7 +3446,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298090",
@@ -3298,7 +3462,8 @@
    "pt": [
     390,
     878
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298143",
@@ -3313,7 +3478,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298196",
@@ -3328,7 +3494,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298230",
@@ -3343,7 +3510,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298254",
@@ -3358,7 +3526,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298260",
@@ -3373,7 +3542,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298266",
@@ -3388,7 +3558,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298272",
@@ -3403,7 +3574,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298278",
@@ -3418,7 +3590,8 @@
    "pt": [
     390,
     916
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298339",
@@ -3433,7 +3606,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298400",
@@ -3448,7 +3622,8 @@
    "pt": [
     390,
     847
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298449",
@@ -3463,7 +3638,8 @@
    "pt": [
     390,
     1007
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298510",
@@ -3478,7 +3654,8 @@
    "pt": [
     390,
     880
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298552",
@@ -3493,7 +3670,8 @@
    "pt": [
     390,
     880
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/thanh-toan--2-298600",
@@ -3508,7 +3686,8 @@
    "pt": [
     390,
     1031
-   ]
+   ],
+   "bar": 47
   },
   {
    "file": "thanh-toan/home-52--2-298661",
@@ -3523,7 +3702,8 @@
    "pt": [
     390,
     844
-   ]
+   ],
+   "bar": 47
   }
  ],
  "excluded": [
