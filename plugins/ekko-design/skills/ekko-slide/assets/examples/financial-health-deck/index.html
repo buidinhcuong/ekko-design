@@ -140,6 +140,8 @@
 .card.jade { background: var(--jade-200); color: var(--ekko-midnight); --ink: var(--ekko-midnight); --muted: var(--jade-700); --accent: var(--payday-blue-500); }
 .card.white { background: var(--base-white); color: var(--base-black); --ink: var(--base-black); --muted: var(--grey-600); --line: var(--grey-300); --accent: var(--payday-blue-500); }
 .card.line { background: transparent; border: 1px solid var(--line); }
+.card.grey { background: var(--grey-100); color: var(--base-black); --ink: var(--base-black); --muted: var(--grey-600); --line: var(--grey-300); --accent: var(--payday-blue-500); }
+.mascot { display: block; width: auto; flex: none; pointer-events: none; }
 
 /* Framed slide: content sits on an inset sheet (pins with a dark frame around a light page) */
 .framed .sheet { position: absolute; inset: 24px; border-radius: 36px; background: var(--base-white); color: var(--base-black);
@@ -406,6 +408,10 @@
 .L-stair-blocks .blk.blue { background: var(--payday-blue-500); color: var(--base-white); }
 .L-stair-blocks .blk.jade { background: var(--jade-300); color: var(--ekko-midnight); }
 .L-stair-blocks .blk.lime { background: var(--lime-500); color: var(--ekko-midnight); }
+/* one-hue stairs (preferred): t1 → t2 → t3 → .blue builds up in Payday Blue tints */
+.L-stair-blocks .blk.t1 { background: var(--payday-blue-100); color: var(--ekko-midnight); }
+.L-stair-blocks .blk.t2 { background: var(--payday-blue-200); color: var(--ekko-midnight); }
+.L-stair-blocks .blk.t3 { background: var(--payday-blue-300); color: var(--ekko-midnight); }
 
 /* Phone mockup (frame geometry from ekko-app-mockup: canvas 444×910, screen at 21,18 402×874, r56) */
 .phone { position: relative; aspect-ratio: 444 / 910; width: var(--pw, 280px); flex: none; }
@@ -421,6 +427,54 @@
   .slide { position: relative; page-break-after: always; }
   @page { size: 1920px 1080px; margin: 0; }
 }
+
+/* ── L25 cover-frame ("STUDIO—N"): brand-colour frame around a white sheet, one-line wordmark across the top,
+   a lead + 3 facts strip, and a dark stage for phones / mockup filling the lower half. ───────────────────── */
+.L-cover-frame { background: var(--frame, var(--payday-blue-500)); }
+.L-cover-frame .sheet-card { position: absolute; inset: 40px; background: var(--base-white); border-radius: 40px; overflow: hidden; color: var(--ekko-midnight); }
+.L-cover-frame .top { position: absolute; left: 48px; right: 48px; top: 40px; display: flex; justify-content: space-between; font-size: 20px; line-height: 26px; font-weight: 300; }
+.L-cover-frame .top .brand { display: flex; gap: 16px; align-items: center; font-weight: 600; }
+.L-cover-frame .top .brand svg { width: 40px; height: 40px; color: var(--payday-blue-500); }
+.L-cover-frame .word { position: absolute; left: 44px; right: 44px; top: 112px; font-size: var(--word, 292px); line-height: .84; font-weight: 600;
+  letter-spacing: -.05em; white-space: nowrap; color: var(--payday-blue-500); }
+.L-cover-frame .strip { position: absolute; left: 48px; right: 48px; top: 420px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 32px; align-items: start; font-size: 20px; line-height: 28px; }
+.L-cover-frame .strip .lead { grid-column: 1 / span 5; font-size: 44px; line-height: 1.05; }
+.L-cover-frame .strip .fact:nth-child(2) { grid-column: 6 / span 2; }
+.L-cover-frame .strip .fact:nth-child(3) { grid-column: 8 / span 2; }
+.L-cover-frame .strip .fact:nth-child(4) { grid-column: 10 / span 3; }
+.L-cover-frame .strip .fact small { display: block; color: var(--grey-500); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.L-cover-frame .stage { position: absolute; left: 48px; right: 48px; top: 530px; bottom: 48px; border-radius: 32px; overflow: hidden;
+  background: var(--stage, var(--ekko-midnight)); color: var(--base-white); }
+.L-cover-frame .stage .tag { position: absolute; left: 48px; top: 44px; z-index: 4; }
+.L-cover-frame .stage .line { position: absolute; left: 48px; bottom: 44px; z-index: 4; font-size: 44px; line-height: 1.1; font-weight: 300; }
+.L-cover-frame .stage .line .em { color: var(--lime-500); }
+
+/* ── L26 cover-panel ("NEST"): dark media panel bleeding off the left, top and bottom edges; meta, intro and
+   contacts on the right; a 2-line title anchored to the bottom-right corner. ─────────────────────────────── */
+.L-cover-panel { background: var(--grey-100); color: var(--ekko-midnight); }
+.L-cover-panel .panel { position: absolute; left: 0; top: 0; bottom: 0; width: 820px; overflow: hidden; background: var(--panel-bg, var(--ekko-midnight)); }
+.L-cover-panel .panel > .mark { position: absolute; left: 56px; top: 56px; width: 54px; height: 54px; color: var(--base-white); z-index: 4; }
+.L-cover-panel .meta { position: absolute; left: 876px; right: 56px; top: 56px; display: grid; grid-template-columns: 2fr 1fr 1fr auto; column-gap: 32px;
+  font-size: 20px; line-height: 26px; font-weight: 300; }
+.L-cover-panel .meta > :first-child { font-weight: 600; }
+.L-cover-panel .intro { position: absolute; left: 876px; right: 56px; top: 200px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px;
+  font-size: 22px; line-height: 32px; font-weight: 300; }
+.L-cover-panel .intro > :last-child { color: var(--grey-600); }
+.L-cover-panel .line { position: absolute; left: 876px; bottom: 380px; font-size: 28px; line-height: 1.2; }
+.L-cover-panel .line .arw { color: var(--payday-blue-500); margin-right: 14px; }
+.L-cover-panel .title { position: absolute; right: 56px; bottom: 56px; text-align: right; font-size: var(--t, 140px); line-height: .95; font-weight: 600;
+  letter-spacing: -.045em; white-space: nowrap; }
+.L-cover-panel .title .em { font-weight: 400; letter-spacing: -.02em; }
+
+/* ── L27 cover-band ("Amazing — Residences"): big 2-line title on white, a bracketed note on the right, and a
+   rounded band of app screens cut by the bottom edge. ──────────────────────────────────────────────────── */
+.L-cover-band { color: var(--ekko-midnight); }
+.L-cover-band .title { position: absolute; left: 56px; top: 176px; font-size: var(--t, 176px); line-height: .98; font-weight: 500; letter-spacing: -.035em; white-space: nowrap; }
+.L-cover-band .note { position: absolute; right: 56px; top: 196px; text-align: right; font-size: 24px; line-height: 32px; font-weight: 300; }
+.L-cover-band .note .em { color: var(--payday-blue-500); }
+.L-cover-band .band { position: absolute; left: 56px; right: 56px; top: 620px; bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; background: var(--band, var(--jade-200)); }
+.L-cover-band .band .row { position: absolute; z-index: 2; left: 0; right: 0; top: 64px; display: flex; justify-content: center; gap: 40px; }
 
 /* Financial Health Package example: deck-only additions on top of the skill's templates/slide-layouts.css
    (build.py inlines that file directly, so layout changes in the skill show up here on rebuild). */
@@ -535,7 +589,7 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
   <div class="body">
     <div class="a-aside kicker">Case study · UNICEF 2025</div>
     <h2 class="a-title d-72">UNICEF highlights Ekko as an advanced <span class="em">wage protection</span> policy for employees</h2>
-    <div class="a-media ph" style="background:var(--jade-200)"><img src="assets/photos/unicef-publication.jpg" alt="UNICEF publication: On-demand pay for workers in Viet Nam" style="object-position:50% 20%"></div>
+    <div class="a-media ph" style="background:var(--grey-100)"><img src="assets/photos/unicef-publication.jpg" alt="UNICEF publication: On-demand pay for workers in Viet Nam" style="object-position:50% 20%"></div>
     <div class="a-lead"><p class="t-36 light">Featured in UNICEF’s 2025 <b class="semi">Family Friendly Workplace</b> publication as an example of on-demand pay for workers in Viet Nam.</p><p class="t-24 muted">Earned wage access protects employees from high-cost borrowing in urgent moments, with no interest and safe limits based on wages already earned.</p><img class="mark" src="assets/logos/unicef.png" alt="UNICEF" style="width:300px;align-self:flex-end"></div>
   </div>
 </section>
@@ -589,7 +643,7 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
 <section class="slide L-split-media flip bottom bg-white">
   <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>Benefits</span><span>For your employees</span><span class="num">08</span></header>
   <div class="body">
-    <div class="a-media ph" style="background:var(--jade-100);display:grid;place-items:center"><img src="assets/photos/ilo-report.jpg" alt="Ekko 2024 impact report" style="width:108%;height:auto;object-fit:contain;margin-left:-4%"></div>
+    <div class="a-media ph" style="background:var(--grey-100);display:grid;place-items:center"><img src="assets/photos/ilo-report.jpg" alt="Ekko 2024 impact report" style="width:108%;height:auto;object-fit:contain;margin-left:-4%"></div>
     <div class="a-title"><div class="kicker">Benefits for your employees</div><h2 class="d-60" style="margin-top:14px">Last year’s ILO impact report uncovered <span class="em">powerful insights</span></h2></div>
     <ol class="a-list ruled" style="align-self:center">
       <li><span class="idx">01</span><span><b class="semi t-30">Avoiding debt traps.</b> <br><span class="t-24 muted">No hidden fees, no interest, safe limits based on earned wages.</span></span></li>
@@ -617,11 +671,11 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
 <section class="slide L-stair-blocks bg-paper">
   <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01 Earned Wage Access</span><span>How it works</span><span class="num">10</span></header>
   <div class="body">
-    <div class="stair" style="--i:0"><div class="blk midnight"><div class="n">01<sup>(step)</sup></div><div class="lb"><span>Advance request/</span><span>/the employee asks in the Ekko app, based on wages earned to date</span></div></div>
+    <div class="stair" style="--i:0"><div class="blk t1"><div class="n">01<sup>(step)</sup></div><div class="lb"><span>Advance request/</span><span>/the employee asks in the Ekko app, based on wages earned to date</span></div></div>
       <h2 class="free d-60">How earned wage access <span class="em">works</span></h2></div>
-    <div class="stair" style="--i:1"><div class="blk jade"><div class="n">02<sup>(step)</sup></div><div class="lb"><span>Disbursement/</span><span>/Ekko pays out in <b class="semi">15 seconds</b>, straight to the salary account</span></div></div>
+    <div class="stair" style="--i:1"><div class="blk t2"><div class="n">02<sup>(step)</sup></div><div class="lb"><span>Disbursement/</span><span>/Ekko pays out in <b class="semi">15 seconds</b>, straight to the salary account</span></div></div>
       <p class="free t-20 muted">Under the terms &amp; conditions for employees and a service contract with the employer.</p></div>
-    <div class="stair" style="--i:2"><div class="blk lime"><div class="n">03<sup>(step)</sup></div><div class="lb"><span>Payroll reconciliation/</span><span>/on payday, HR deducts the advance from the employee’s pay</span></div></div>
+    <div class="stair" style="--i:2"><div class="blk t3"><div class="n">03<sup>(step)</sup></div><div class="lb"><span>Payroll reconciliation/</span><span>/on payday, HR deducts the advance from the employee’s pay</span></div></div>
       <p class="free t-20 muted">A new cycle starts <b class="semi" style="color:var(--ink)">every payday.</b></p></div>
     <div class="stair" style="--i:3"><div class="blk blue"><div class="n">04<sup>(step)</sup></div><div class="lb"><span>Employer reimbursement/</span><span>/the employer repays Ekko <b class="semi">3–5 business days</b> after payroll</span></div></div></div>
   </div>
@@ -653,7 +707,7 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
 <section class="slide L-split-media flip bottom bg-white">
   <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>01 Earned Wage Access</span><span>Advance limits</span><span class="num">13</span></header>
   <div class="body">
-    <div class="a-media ph" style="background:var(--jade-200);display:grid;place-items:center"><div class="phone" data-src="home-limit-sheet" style="--pw:440px;margin-top:40px"></div></div>
+    <div class="a-media ph" style="background:var(--grey-100);display:grid;place-items:center"><div class="phone" data-src="home-limit-sheet" style="--pw:440px;margin-top:40px;justify-self:end;margin-right:72px"></div><img class="mascot" src="assets/mascot/stk-11-budgeting-calculator.png" alt="" style="position:absolute;left:40px;bottom:36px;width:280px;height:280px;object-fit:contain"></div>
     <div class="a-title"><div class="kicker">Daily limits, based on working days</div><h2 class="d-60" style="margin-top:14px">How are salary advances <span class="em">calculated?</span></h2></div>
     <ol class="a-list ruled">
       <li><span class="idx">01</span><span class="t-24"><b class="semi">We start with your payroll setup and policies.</b> Ekko is customised to your pay cycles, shift tracking and internal processes.</span></li>
@@ -703,7 +757,7 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
     <p class="a-aside t-20 muted" style="align-self:end;padding-bottom:10px">Full flexibility in how it’s implemented, group by group.</p>
     <div class="a-list" style="align-self:end">
       <div class="grid3 t-30">
-        <div></div><div class="hd"><span class="pill sm blue">Blue collar</span></div><div class="hd"><span class="pill sm" style="background:var(--ekko-midnight);color:var(--base-white);border-color:var(--ekko-midnight)">White collar</span></div>
+        <div></div><div class="hd"><span class="pill sm blue">Blue collar</span></div><div class="hd"><span class="pill sm">White collar</span></div>
         <div class="c semi">Advance allocation</div><div class="c">Based on actual days worked</div><div class="c">Based on salary structure</div>
         <div class="c semi">Salary advance cap</div><div class="c"><b class="d-96 accent">70%</b><br><span class="t-24 muted">of monthly salary, up to 8.000.000đ</span></div><div class="c"><b class="d-96 accent">100%</b><br><span class="t-24 muted">of monthly salary</span></div>
       </div>
@@ -726,7 +780,7 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
       <div class="card white"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="d-48">Ekko <span class="em">SaaS</span></h3><span class="pill sm blue">Employer-paid</span></div><p class="t-20 muted" style="margin-top:12px">A monthly platform fee paid by the company, based on the number of employees. Best for offering EWA as a full employee benefit.</p></div>
       <div class="card white"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="d-48">Ekko <span class="em">Base</span></h3><span class="pill sm">Employee-paid</span></div><p class="t-20 muted" style="margin-top:12px">Employees pay a small % fee per salary advance. No cost to the employer, no budget impact.</p></div>
     </div>
-    <div class="a-lead card lime" style="padding:24px 32px;display:flex;justify-content:space-between;align-items:center"><span class="t-30">Optional: <b class="semi">mixed model</b></span><span class="t-20">Combine both to fit each employee group <i class="arw"></i></span></div>
+    <div class="a-lead card line" style="padding:24px 32px;display:flex;justify-content:space-between;align-items:center"><span class="t-30">Optional: <b class="semi accent">mixed model</b></span><span class="t-20">Combine both to fit each employee group <i class="arw accent"></i></span></div>
   </div>
 </section>
 
@@ -746,14 +800,14 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
 <section class="slide L-split-media bottom bg-white">
   <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>02 Financial Education</span><span>Online courses</span><span class="num">19</span></header>
   <div class="body">
-    <div class="a-title"><div class="kicker">Engaging, gamified lessons made for anyone</div><h2 class="d-72" style="margin-top:14px">Online financial <span class="em">education</span> courses</h2></div>
+    <div class="a-title"><img class="mascot" src="assets/mascot/stk-18-reading-finance-book.png" alt="" style="height:250px;margin:0 0 24px -12px"><div class="kicker">Engaging, gamified lessons made for anyone</div><h2 class="d-72" style="margin-top:14px">Online financial <span class="em">education</span> courses</h2></div>
     <ol class="a-list ruled t-36 light">
       <li><span class="idx">01</span><span>Visual lessons with graphics and illustrations</span></li>
       <li><span class="idx">02</span><span>Quizzes, leaderboards and interactive tools</span></li>
       <li><span class="idx">03</span><span>Simple, fun and effective learning</span></li>
     </ol>
     <p class="a-lead t-30 muted">Practical money-management courses designed to be accessible for every worker, on the same app they use for salary advances.</p>
-    <div class="a-media ph" style="background:var(--lime-100);display:flex;justify-content:center;align-items:center;gap:40px"><div class="phone" data-src="learn-hub" style="--pw:350px;margin-top:-60px"></div><div class="phone" data-src="learn-path" style="--pw:350px;margin-top:140px"></div></div>
+    <div class="a-media ph" style="background:var(--grey-100);display:flex;justify-content:center;align-items:center;gap:40px"><div class="phone" data-src="learn-hub" style="--pw:350px;margin-top:-60px"></div><div class="phone" data-src="learn-path" style="--pw:350px;margin-top:140px"></div></div>
   </div>
 </section>
 
@@ -761,11 +815,11 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
 <section class="slide L-bento bg-white">
   <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>02 Financial Education</span><span>Workshops</span><span class="num">20</span></header>
   <div class="body" style="grid-template-rows:repeat(3,minmax(0,1fr))">
-    <div class="card jade w2"><div class="kicker">We bring financial education to the workplace</div><h2 class="d-48" style="margin-top:14px">On-site workshops that <span class="em">engage and empower</span></h2></div>
+    <div class="card grey w2"><div class="kicker">We bring financial education to the workplace</div><h2 class="d-48" style="margin-top:14px">On-site workshops that <span class="em">engage and empower</span></h2></div>
     <div class="ph w2 h2"><img src="assets/photos/workshop-group.jpg" alt="Workshop group photo" style="object-position:50% 45%"></div>
     <div class="card blue w2" style="display:flex;flex-direction:column;justify-content:space-between"><div class="kicker">Case study · Biti’s</div><p class="t-24">Our workshops reached employees of all backgrounds, including workers aged 30–60, single and married, with strong support from HR leadership.</p></div>
     <div class="card line" style="display:grid;place-items:center;padding:40px"><img src="assets/logos/bitis.png" alt="Biti's" style="width:100%;max-height:100%;object-fit:contain"></div>
-    <div class="card lime" style="display:flex;flex-direction:column;justify-content:space-between"><div class="d-128">90<span class="em" style="color:var(--payday-blue-500)">'</span></div><p class="t-20">sessions mixing personal finance theory, practical tools and games</p></div>
+    <div class="card grey" style="display:flex;flex-direction:column;justify-content:space-between"><div class="d-128">90<span class="em" style="color:var(--payday-blue-500)">'</span></div><p class="t-20">sessions mixing personal finance theory, practical tools and games</p></div>
     <div class="ph"><img src="assets/photos/workshop-smiles.jpg" alt="Workshop participants" style="object-position:60% 40%"></div>
     <div class="ph"><img src="assets/photos/workshop-banner.jpg" alt="Workshop: Yêu tiền thương mình"></div>
   </div>
@@ -787,7 +841,7 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
 <section class="slide L-split-media flip bottom bg-white">
   <header class="head"><svg><use href="#ekko-symbol"/></svg><span>Financial Health Package</span><span>July 2026</span><span>03 HR DX</span><span>Built-in tools</span><span class="num">22</span></header>
   <div class="body">
-    <div class="a-media ph" style="background:var(--jade-200);display:flex;justify-content:center;align-items:center;gap:40px"><div class="phone" data-src="news-detail" style="--pw:340px;margin-top:-80px"></div><div class="phone" data-src="learn-hub" style="--pw:340px;margin-top:120px"></div></div>
+    <div class="a-media ph" style="background:var(--grey-100);display:flex;justify-content:center;align-items:center;gap:40px"><div class="phone" data-src="news-detail" style="--pw:340px;margin-top:-80px"></div><div class="phone" data-src="learn-hub" style="--pw:340px;margin-top:120px"></div></div>
     <div class="a-title"><div class="kicker">Free, included with Ekko’s platform</div><h2 class="d-60" style="margin-top:14px">Built-in HR tools for <span class="em">operational efficiency</span></h2></div>
     <ol class="a-list ruled">
       <li><span class="idx">01</span><span><b class="t-36">Internal communication</b><p class="t-24 muted" style="margin-top:8px">Instant push notifications to employees’ phones. Track engagement by department or shift.</p></span></li>
@@ -856,17 +910,17 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
       <div class="rule" style="padding-top:24px;display:flex;gap:48px;align-items:center"><!-- r=110, C=691.15 -->
         <svg width="250" height="250" viewBox="0 0 260 260" style="flex:none"><g transform="rotate(-90 130 130)" fill="none" stroke-width="44">
           <circle cx="130" cy="130" r="110" stroke="var(--payday-blue-500)" stroke-dasharray="297.19 691.15"/>
-          <circle cx="130" cy="130" r="110" stroke="var(--lime-600)" stroke-dasharray="186.61 691.15" stroke-dashoffset="-297.19"/>
-          <circle cx="130" cy="130" r="110" stroke="var(--jade-500)" stroke-dasharray="138.23 691.15" stroke-dashoffset="-483.8"/>
-          <circle cx="130" cy="130" r="110" stroke="var(--ekko-midnight)" stroke-dasharray="69.12 691.15" stroke-dashoffset="-622.03"/></g></svg>
-        <div style="flex:1"><h3 class="t-30 semi">Industry</h3><div class="legend t-24" style="margin-top:16px"><div><i style="background:var(--payday-blue-500)"></i>Manufacturing<b>43%</b></div><div><i style="background:var(--lime-600)"></i>Retail<b>27%</b></div><div><i style="background:var(--jade-500)"></i>Services<b>20%</b></div><div><i style="background:var(--ekko-midnight)"></i>Technology<b>10%</b></div></div></div>
+          <circle cx="130" cy="130" r="110" stroke="var(--payday-blue-300)" stroke-dasharray="186.61 691.15" stroke-dashoffset="-297.19"/>
+          <circle cx="130" cy="130" r="110" stroke="var(--payday-blue-200)" stroke-dasharray="138.23 691.15" stroke-dashoffset="-483.8"/>
+          <circle cx="130" cy="130" r="110" stroke="var(--payday-blue-100)" stroke-dasharray="69.12 691.15" stroke-dashoffset="-622.03"/></g></svg>
+        <div style="flex:1"><h3 class="t-30 semi">Industry</h3><div class="legend t-24" style="margin-top:16px"><div><i style="background:var(--payday-blue-500)"></i>Manufacturing<b>43%</b></div><div><i style="background:var(--payday-blue-300)"></i>Retail<b>27%</b></div><div><i style="background:var(--payday-blue-200)"></i>Services<b>20%</b></div><div><i style="background:var(--payday-blue-100)"></i>Technology<b>10%</b></div></div></div>
       </div>
       <div class="rule" style="padding-top:24px;display:flex;gap:48px;align-items:center">
         <svg width="250" height="250" viewBox="0 0 260 260" style="flex:none"><g transform="rotate(-90 130 130)" fill="none" stroke-width="44">
           <circle cx="130" cy="130" r="110" stroke="var(--payday-blue-500)" stroke-dasharray="414.69 691.15"/>
-          <circle cx="130" cy="130" r="110" stroke="var(--jade-500)" stroke-dasharray="207.35 691.15" stroke-dashoffset="-414.69"/>
-          <circle cx="130" cy="130" r="110" stroke="var(--lime-600)" stroke-dasharray="69.12 691.15" stroke-dashoffset="-622.03"/></g></svg>
-        <div style="flex:1"><h3 class="t-30 semi">Company size <span class="t-18 muted light">(employees)</span></h3><div class="legend t-24" style="margin-top:16px"><div><i style="background:var(--payday-blue-500)"></i>Corporate · 250–3,000<b>60%</b></div><div><i style="background:var(--jade-500)"></i>SME · 10–250<b>30%</b></div><div><i style="background:var(--lime-600)"></i>Enterprise · 3,000+<b>10%</b></div></div></div>
+          <circle cx="130" cy="130" r="110" stroke="var(--payday-blue-300)" stroke-dasharray="207.35 691.15" stroke-dashoffset="-414.69"/>
+          <circle cx="130" cy="130" r="110" stroke="var(--payday-blue-100)" stroke-dasharray="69.12 691.15" stroke-dashoffset="-622.03"/></g></svg>
+        <div style="flex:1"><h3 class="t-30 semi">Company size <span class="t-18 muted light">(employees)</span></h3><div class="legend t-24" style="margin-top:16px"><div><i style="background:var(--payday-blue-500)"></i>Corporate · 250–3,000<b>60%</b></div><div><i style="background:var(--payday-blue-300)"></i>SME · 10–250<b>30%</b></div><div><i style="background:var(--payday-blue-100)"></i>Enterprise · 3,000+<b>10%</b></div></div></div>
       </div>
     </div>
   </div>
@@ -882,6 +936,7 @@ html, body { margin: 0; height: 100%; background: var(--grey-900); overflow: hid
     <h2 class="a-title mega" style="--mega:140px;align-self:center">Let’s make every day <span class="em">count</span></h2>
     <div class="a-lead"><div class="kicker">CBDO</div><p class="t-30 semi" style="margin-top:6px">Nguyễn Sơn Trà (Richard)</p><p class="t-24 muted">(+84) 91 902 79 89 · tranguyen@ekko.vn</p></div>
     <div class="a-cta"><span class="pill blue">Book a demo <i class="arw"></i></span></div>
+    <img class="mascot" src="assets/mascot/stk-35-peace-wink.png" alt="" style="position:absolute;right:48px;top:416px;height:216px">
   </div>
 </section>
 

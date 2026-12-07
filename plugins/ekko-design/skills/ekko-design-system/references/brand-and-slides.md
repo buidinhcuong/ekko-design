@@ -120,6 +120,9 @@ How to use it:
 - **Glass icons** (guideline "Glass icon", Figma only): frosted 3D icons in Payday Blue / Jade / Lime gradients.
   They are decorative (floating around a phone mockup, on social posts and covers), never UI icons; in product UI
   use the Hugeicons set from `icons.md`. Export them from Figma; don't redraw them.
+- **Mascot** (the blue bear-octopus): 54 sticker moods in `assets/mascot/`, rules in `mascot.md`. Use it rarely and
+  where it fits (education, tips, empathy, celebrations, closers): one per slide or image at most, 2–4 in a deck,
+  never next to client logos, over photos or on Payday Blue. Stickers 53–54 are internal only.
 
 ## Photography
 

@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.13.0 (2026-12-07)
+
+- **Colour restraint.** New rule across the skills: count the brand colours on a slide, post or screen (Payday Blue,
+  Midnight, Jade, Lime; the background counts). Two is the norm, three the limit, and the third only a small mark.
+  Cards and media panels are neutral (`grey-100` on White) or one tint of the accent; no row of blocks in different
+  brand colours; charts in tints of one hue. In `ekko-slide` SKILL.md (Step 4 rules, Step 5 check),
+  `slide-layouts.md` (L17 bento, L24 stair-blocks, checklist), `color-usage.md` (restraint, one-hue brand charts) and
+  the `ekko-design` router.
+- `slide-layouts.css`: one-hue stair blocks `.blk.t1`, `.t2`, `.t3` (Payday Blue 100/200/300) next to `.blk.blue`,
+  a neutral `.card.grey` and `.mascot`. The live template's stair and bento slides use them.
+- **Mascot library.** 54 blue bear-octopus stickers from the Ekko UI Figma file (page Draft, `STK 1–54`) as 512 px
+  transparent PNGs in `ekko-design-system/assets/mascot/` with a contact sheet, and `references/mascot.md`: the mood
+  and use of each sticker, how often (2–4 per deck, one per slide or image), where it fits (education, worked
+  examples, empathy, milestones, closers) and where it never goes (cover, client logos, security/legal/pricing terms,
+  over photos, phones or charts, on Payday Blue), size, clear space, no recolouring. Stickers 53–54 are internal only.
+- **Example deck reworked** (Financial Health Package): stairs in one hue, neutral phone and report cards (8, 13, 19,
+  22), bento with one blue tile, outlined "mixed model" bar, donuts in Payday Blue tints, and three mascots
+  (13 budgeting, 19 reading, 27 closer). Previews and overview re-rendered; README slide map updated. The published
+  Claude Slides example was updated slide by slide, keeping edits made in the editor.
+
 ## 1.12.0 (2026-12-07)
 
 - **Status bar on every phone mockup.** The top of every phone now shows the iOS status bar from the Ekko UI Figma

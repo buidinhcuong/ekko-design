@@ -33,6 +33,11 @@ Skill `ekko-design-system` gồm:
   "miễn phí" để AI chọn đúng ảnh.
 - **Thư viện K-Wave line**: 15 đường vẽ tay từ file Graphic Design, đổi màu theo nền (bảng màu DS) và đổi độ dày
   (hairline / line / bold / ribbon, tính bằng px). Mở `assets/k-wave/lines/preview.html` để chọn và tải SVG.
+- **Mascot Ekko** (`assets/mascot/`): 54 sticker gấu-bạch tuộc xanh từ Figma Ekko UI, PNG nền trong 512 px, kèm
+  `references/mascot.md` ghi tâm trạng, chỗ nên dùng và quy tắc dùng **tiết chế** (2–4 sticker một deck, tối đa
+  1 sticker một slide; không đặt cạnh logo khách hàng, trên ảnh hay trên nền Payday Blue). Sticker 53–54 chỉ dùng nội bộ.
+- **Tiết chế màu**: mỗi slide/bài đăng/màn hình tối đa 3 màu thương hiệu (tính cả nền, thường là 2), thẻ và khung
+  dùng màu trung tính, biểu đồ dùng các sắc của một màu.
 - **UI starter** (dashboard có light/dark).
 - **Script cập nhật**: export từ Figma → `tokens.json` → sinh lại CSS/Tailwind/tài liệu.
 

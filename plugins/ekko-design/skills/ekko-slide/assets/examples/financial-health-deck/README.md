@@ -16,8 +16,8 @@ look and flow. It shows layout choice per slide, light/brand rhythm, section div
   `src/slides-3.html` (19–27). Deck-only CSS goes in `src/deck.css`.
 - **Rebuild:** `python3 src/build.py` writes `index.html`. It inlines `ekko-slide/assets/templates/slide-layouts.css`
   directly, so any layout fix in the skill shows up here on the next build.
-- **Previews:** `previews/slide-NN.jpg` (960 px) and `previews/overview.jpg` were rendered from the built deck
-  with Chrome print-to-PDF.
+- **Previews:** `previews/slide-NN.jpg` (1920 × 1080) and `previews/overview.jpg` were rendered from the built deck
+  with headless Chrome, after fonts and images had loaded.
 
 `index.html` links `ekko-design-system/assets/tokens/ekko-tokens.css` and `…/k-wave/lines/kwave.js` by relative path.
 If you start a new deck from this one, copy the folder into the project together with `tokens/`, `fonts/`,
@@ -36,26 +36,35 @@ the skill folder.
 | 5 | table-ruled | white | Clients by industry: ruled rows with logo tiles (`.logos .tile`) |
 | 6 | columns-numbered | midnight | Full-width 102 px title; tone-on-tone `bg-wave` (twin-curl, payday-blue-800) |
 | 7 | split-media `.bottom` | white | Text group anchored to the bottom margin; photo in an inset card |
-| 8 | split-media `.flip.bottom` | white | Report image in a Jade inset card, with a QR code and logo in the foot |
+| 8 | split-media `.flip.bottom` | white | Report image in a neutral (`grey-100`) inset card, with a QR code and logo in the foot |
 | 9 | section-number | blue | `SECTION 1` pill, 01 numeral, circled arrow, full-width triple-loop background wave |
-| 10 | stair-blocks | paper | 4 steps as stepped coloured blocks |
+| 10 | stair-blocks | paper | 4 steps as stepped blocks in one hue that builds (`.blk.t1` → `.t2` → `.t3` → `.blue`) |
 | 11 | device-row | white | 5 phones: first login flow |
 | 12 | device-row | jade | 5 phones: salary advance in 15 seconds |
-| 13 | split-media `.flip.bottom` | white | Phone in a card, with the limit formula (`.frac`) |
+| 13 | split-media `.flip.bottom` | white | Phone in a neutral card with the **mascot** (budgeting) on its corner; limit formula (`.frac`) |
 | 14 | split-media `.bottom` | midnight | HR portal dashboard in a card |
 | 15 | index-cells | paper | Integration partner logos, scaled up to fill the slide |
 | 16 | table-ruled + `.grid3` | white | Comparison table on 3 columns aligned to the 12-col grid |
-| 17 | split-media `.flip.bottom` | paper | Pricing options as stacked cards, with a lime "mixed" bar |
+| 17 | split-media `.flip.bottom` | paper | Pricing options as stacked white cards, with an outlined "mixed model" bar |
 | 18 | section-number | blue | Section 2: meander background wave |
-| 19 | split-media `.bottom` | white | Two phones on a lime card |
-| 20 | bento | white | Workshops: photos, KPI tile, logo tile, quote tile |
+| 19 | split-media `.bottom` | white | Two phones on a neutral card; **mascot** (reading a finance book) above the title |
+| 20 | bento | white | Workshops: neutral title and KPI tiles, one Payday Blue tile, photos, logo tile |
 | 21 | section-number | blue | Section 3: zigzag-loops background wave |
-| 22 | split-media `.flip.bottom` | white | Two phones on a jade card, numbered list |
+| 22 | split-media `.flip.bottom` | white | Two phones on a neutral card, numbered list |
 | 23 | timeline | white | 3 roll-out stages with photos and checklists |
 | 24 | image-band | white | Full-width photo band, with 3 security facts below |
 | 25 | quote-photo | blue | Closing quote with photo; meander background wave |
-| 26 | kpi-grid (3 cols) | white | 6 KPIs, with two donuts and legends (`.legend`) |
-| 27 | closing-framed | midnight | Contact sheet framed over a full-bleed photo |
+| 26 | kpi-grid (3 cols) | white | 6 KPIs, with two donuts in Payday Blue tints and legends (`.legend`) |
+| 27 | closing-framed | midnight | Contact sheet framed over a full-bleed photo; **mascot** (peace wink) above "Book a demo" |
+
+## Colour and mascot
+
+- **Few colours per slide.** Each slide has one background and one accent; cards and media panels are neutral
+  (`grey-100` on White, White on Paper). The colour comes from the rhythm of full brand slides (Midnight, Payday
+  Blue, Jade), not from mixing brand colours on one slide. Steps and charts use tints of Payday Blue.
+- **Three mascot stickers in 27 slides** (`assets/mascot/`, from `ekko-design-system/assets/mascot/`), each where its
+  mood fits: 13 budgeting (the worked limit example), 19 reading (financial education), 27 peace wink (the closer).
+  None on the cover, client logos, security or photos. See `ekko-design-system/references/mascot.md`.
 
 ## Deck-only CSS (`src/deck.css`)
 

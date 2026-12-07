@@ -32,6 +32,11 @@ Support neutrals: **Base/Black `#1B1C1D`** (use instead of `#000`), **White**, a
 - **Brand/marketing** pieces are bolder. A whole slide can be Payday Blue, Midnight, Jade or Black.
   Keep to one dominant brand color per layout plus one accent (Lime on Midnight/Black,
   Payday Blue on White/Jade).
+- **Restraint:** count the brand colours on one slide, post or screen (Payday Blue, Midnight, Jade, Lime; the
+  background counts). Two is the norm, three is the limit, and the third may only be a small mark. Everything
+  else is neutral: White, `grey-100`, greys and Midnight/Black text. Never stack differently coloured blocks
+  side by side (a Midnight, Jade, Lime, Blue staircase or bento); use tints of one hue instead
+  (`payday-blue-50…500`). Charts use tints of one hue too, with the brand colour on the series that matters.
 
 ## Semantic token guide
 
@@ -122,9 +127,12 @@ In CSS this is automatic with `ekko-tokens.css` (OS setting or `data-theme="dark
 Chart chrome: grid lines `grey-300`/`grey-200`, axis labels `grey-400` `text-xs`, legend text
 `icon-secondary`, values `text-primary`, plot card `bg-primary` + `border-primary`.
 
-**Brand charts** (slides, pitch decks, reports where the brand should lead):
-Payday Blue `#3E58F1` → Lime `#B3F42C` (on dark backgrounds; use `lime-600 #8FC323` on white) →
-Jade-500 `#4A8D8B` → Midnight `#00034F` → `grey-300` for "other".
+**Brand charts** (slides, pitch decks, reports where the brand should lead): start with **one hue**.
+Shares of a whole (donuts, stacked bars) and rankings use Payday Blue tints, largest first:
+`payday-blue-500` → `payday-blue-300` → `payday-blue-200` → `payday-blue-100`, with `grey-300` for "other"
+(on Midnight: `payday-blue-400` → `600` → `800`, with Lime only for the one series to highlight).
+Only when categories are truly unrelated and need telling apart, add a second hue: Payday Blue → Midnight →
+`grey-300`. Avoid the four-colour mix (Blue + Lime + Jade + Midnight) on one chart.
 
 - Sequential: use one ramp (e.g. `payday-blue-100 → 900`).
 - Positive/negative: `success-500` / `error-500`.

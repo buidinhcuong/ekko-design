@@ -19,6 +19,7 @@ whether it is an app screen or a pitch deck, uses the same tokens. If a value is
 | Real photos (events, workers, Ekko team) for any design | `photos.md` (library, flags, crops) |
 | Any slide deck / presentation (master, 27 layouts, templates, 27-slide example) | the **`ekko-slide`** skill |
 | Anything with a K-Wave (choosing a shape, its colour on a background, its thickness) | `k-wave.md` |
+| The mascot (blue bear-octopus stickers): which one, where, how often | `mascot.md` (54 stickers, rules) |
 | Anything that needs an icon | `icons.md` |
 | You need an exact value that isn't in the cheat sheet below | `tokens.md` (generated, has every token) |
 | Building in Figma itself | `components.md` → "Working inside Figma", plus `component-inventory.md` for variant names and keys |
@@ -143,6 +144,7 @@ references/
   brand-and-slides.md         logo, K-Wave, voice & tone, photography, other formats (slides → ekko-slide skill)
   photos.md                   photo library: every Ekko-owned photo, what it shows, flags (client name, claims), crops
   k-wave.md                   K-Wave line library: 15 shapes, colour per background, thickness, placing, code
+  mascot.md                   mascot stickers: 54 moods, when and how sparingly to use them, size, never-do list
   tokens.md                   GENERATED: every token value
   component-inventory.md      GENERATED: every Figma component set, its variants and key
 assets/
@@ -157,6 +159,7 @@ assets/
   logos/*.svg                 primary / secondary / symbol × 4 colors + wordmark with K-Wave tail
   k-wave/*.svg                K-Wave shapes for brand layouts
   k-wave/lines/               line library: k-wave-lines.json (source), 15 SVGs, sprite, kwave.js, preview.html
+  mascot/stk-NN-<mood>.png    54 mascot stickers, 512 px transparent PNG + _contact-sheet.jpg (53–54 internal only)
   photos/<event>/             Ekko-owned photos, 2400 px JPEG + _contact-sheet.jpg (training-eevn-2026-12: 21 photos)
   templates/ui-starter.html   product UI starter using the tokens
 scripts/

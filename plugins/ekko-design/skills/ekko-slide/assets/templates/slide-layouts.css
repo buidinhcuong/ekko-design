@@ -130,6 +130,8 @@
 .card.jade { background: var(--jade-200); color: var(--ekko-midnight); --ink: var(--ekko-midnight); --muted: var(--jade-700); --accent: var(--payday-blue-500); }
 .card.white { background: var(--base-white); color: var(--base-black); --ink: var(--base-black); --muted: var(--grey-600); --line: var(--grey-300); --accent: var(--payday-blue-500); }
 .card.line { background: transparent; border: 1px solid var(--line); }
+.card.grey { background: var(--grey-100); color: var(--base-black); --ink: var(--base-black); --muted: var(--grey-600); --line: var(--grey-300); --accent: var(--payday-blue-500); }
+.mascot { display: block; width: auto; flex: none; pointer-events: none; }
 
 /* Framed slide: content sits on an inset sheet (pins with a dark frame around a light page) */
 .framed .sheet { position: absolute; inset: 24px; border-radius: 36px; background: var(--base-white); color: var(--base-black);
@@ -396,6 +398,10 @@
 .L-stair-blocks .blk.blue { background: var(--payday-blue-500); color: var(--base-white); }
 .L-stair-blocks .blk.jade { background: var(--jade-300); color: var(--ekko-midnight); }
 .L-stair-blocks .blk.lime { background: var(--lime-500); color: var(--ekko-midnight); }
+/* one-hue stairs (preferred): t1 → t2 → t3 → .blue builds up in Payday Blue tints */
+.L-stair-blocks .blk.t1 { background: var(--payday-blue-100); color: var(--ekko-midnight); }
+.L-stair-blocks .blk.t2 { background: var(--payday-blue-200); color: var(--ekko-midnight); }
+.L-stair-blocks .blk.t3 { background: var(--payday-blue-300); color: var(--ekko-midnight); }
 
 /* Phone mockup (frame geometry from ekko-app-mockup: canvas 444×910, screen at 21,18 402×874, r56) */
 .phone { position: relative; aspect-ratio: 444 / 910; width: var(--pw, 280px); flex: none; }

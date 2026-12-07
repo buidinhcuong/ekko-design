@@ -91,14 +91,14 @@ Type: `mega` (set `--mega`, 200–320 px), `d-160 d-128 d-96 d-72 d-60 d-48`, `t
 | L14 | `L-gallery-row` | Photos from events, products, portfolio | Title + lead, 4–5 images (`--cols`, `--h`) with captions | Works, Clients, Notes on design, FILES/assets |
 | L15 | `L-device-row` | App flows | 3–5 phones (`--cols`), captions ≤ 3 words on a dotted rule | product card rows |
 | L16 | `L-index-cells` | Overview hub, recognition, categories | Mega word, 3–4 cells with ↗ headers, 2 panels | Identifont |
-| L17 | `L-bento` | Case studies, mixed proof | 5–7 tiles on a 4×2 grid (`.w2`, `.h2`), one title tile, one number tile | Brand guidelines grids, Next steps, Marketing plan |
+| L17 | `L-bento` | Case studies, mixed proof | 5–7 tiles on a 4×2 grid (`.w2`, `.h2`), one title tile, one number tile. Tiles neutral (`.card` = Paper/White panel, `.card.line`) with **one** coloured tile (`.card.blue` on light, `.card.lime` on dark) | Brand guidelines grids, Next steps, Marketing plan |
 | L18 | `L-steps-cards` (+`.zigzag`) | Processes, how it works | 3–5 numbered cards, ≤ 18 words each | Project Scope, Next steps |
 | L19 | `L-timeline` | Roll-out, roadmap | 3–4 phases on a dotted rule + duration, one photo or list per phase | Stages of urbanization, SMART |
 | L20 | `L-table-ruled` | Comparison, pricing, scope | ≤ 5 rows × 4 columns, hairlines only, numbers right-aligned (`td.num`) | Investment table, Contents table |
 | L21 | `L-quote-photo` | Closing thought, testimonial | Photo half, statement ≤ 14 words (d-96 light), source line | The beer-soaked ennui…, Welcome |
 | L22 | `L-people-row` | Team, contacts | 3–5 portraits, role pill, name, ≤ 10 words | Company Team |
 | L23 | `L-closing-framed` | Closing, contact, CTA | Full-bleed photo, white card with logo, mega 2 words, contact, one CTA pill | Connect with us B53 |
-| L24 | `L-stair-blocks` | 3–4 ranked numbers, steps of a process, a story that builds | One block per column (`--i` 0–3 sets the step down), figure ≤ 3 characters with a `(%)`/`(step)` superscript, label pair ≤ 8 words, title + note in the free space under the stairs. Colours: Midnight → Jade-300 → Lime → Payday Blue on Paper | Market share ranked 50 / 24 / 26 |
+| L24 | `L-stair-blocks` | 3–4 ranked numbers, steps of a process, a story that builds | One block per column (`--i` 0–3 sets the step down), figure ≤ 3 characters with a `(%)`/`(step)` superscript, label pair ≤ 8 words, title + note in the free space under the stairs. Colours: one hue, Payday Blue 100/200/300/500 (`.blk.t1`, `.t2`, `.t3`, `.blue`) on Paper or White: steps that build go `.t1` → `.blue`, a ranking goes `.blue` → `.t1` (strongest first); on Midnight `.blk.blue` steps only. Never Midnight/Jade/Lime/Blue side by side | Market share ranked 50 / 24 / 26 |
 | L25 | `L-cover-frame` | Cover for a proposal or product launch, when the brand colour should lead | Wordmark ≤ 18 characters on one line (`--word`, default 292 px, fill the width), lead ≤ 4 words with an italic word, 3 facts ≤ 5 words each, a dark stage with phones or a mockup, 1 tag pill, 1 tagline. `--frame` / `--stage` change the colours | STUDIO—N |
 | L26 | `L-cover-panel` | Cover with an editorial, magazine feel | Dark panel on the left (820 px) with the mockup and K-Wave, meta row, intro ≤ 25 words + contacts, a tagline with ↘, title 2 lines anchored bottom-right (`--t`, default 140 px) | NEST |
 | L27 | `L-cover-band` | Light cover that shows the product | Title 2 lines left-aligned (`--t`, default 176 px), a bracketed note + tagline on the right, a rounded band (`--band`, Jade) with 3–5 phones cut by the bottom edge | Amazing — Residences |
@@ -127,6 +127,9 @@ Type: `mega` (set `--mega`, 200–320 px), `d-160 d-128 d-96 d-72 d-60 d-48`, `t
 - [ ] Every slide uses one `L-*` layout and one `bg-*`. Nothing is hand-positioned except K-Wave and stickers
 - [ ] One scale jump per slide. Labels 16–20, body 20–24, one display size
 - [ ] Hairlines group content. Cards only in bento / steps / framed
+- [ ] **Colour restraint:** at most 3 brand colours on the slide, background included (2 is the norm). Cards and
+      media panels neutral or one tint of the accent. No row of blocks in different brand colours. Charts in one hue
+- [ ] Mascot: at most one per slide and 2–4 per deck, in a fitting spot (`ekko-design-system/references/mascot.md`)
 - [ ] Photos bleed or fill grid cells. No floating images with drop shadows (phones excepted)
 - [ ] One italic emphasis, one K-Wave, at most two devices (arrow, pill, crop marks, dots, fade)
 - [ ] Rhythm: light and brand backgrounds alternate, no layout three times in a row, a section divider every 4–7 slides

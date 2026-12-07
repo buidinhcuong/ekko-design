@@ -62,6 +62,9 @@ the task. Asset paths inside a skill are relative to that skill's folder.
 - **Slide decks in Claude** (Claude Code, the desktop app, claude.ai) are delivered as an editable Claude Slides deck
   by default (`ekko-slide`, Step 1 and `references/claude-slides.md`): every element editable in the Claude slide
   editor, and text that mixes two fonts or sizes kept in one text box.
+- **Colour restraint and the mascot** apply everywhere: at most three brand colours on one slide, post or screen
+  (background included, two is the norm), neutral cards, charts in one hue; the mascot stickers
+  (`ekko-design-system/references/mascot.md`) only in fitting spots, one per slide or image, 2–4 per deck.
 - **When a slide deck is finished**, always offer the editable PPTX for Canva (`ekko-slide`, Step 6) in one line,
   e.g. "Bạn có muốn xuất file PPTX để tải lên Canva và sửa chữ, thay ảnh trực tiếp không?" Canva allows only one
   font per text box, so the export puts each italic Newsreader phrase in its own box (see `ekko-slide/references/canva-export.md`).

@@ -41,6 +41,7 @@ Before you design, make sure you know these (ask if they aren't obvious):
 | How a full deck looks and flows (layout + background + technique for every slide) | `assets/examples/financial-health-deck/README.md` and `previews/overview.jpg` |
 | K-Wave shapes, colour per background, stroke width, full-width background waves | `ekko-design-system/references/k-wave.md` |
 | Logo, voice, photography, colour roles | `ekko-design-system/references/brand-and-slides.md`, `color-usage.md`, `typography.md` |
+| Mascot stickers (which one, where, how many) | `ekko-design-system/references/mascot.md` |
 | Real photos to use (events, workers, Ekko team) | `ekko-design-system/references/photos.md` |
 | Phones and app screens on slides | the `ekko-app-mockup` skill |
 | Delivering in Claude: the editable Claude Slides deck (convert, upload, publish, editor rules, one box for two fonts) | `references/claude-slides.md` |
@@ -83,6 +84,25 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
      splits each Newsreader italic phrase into its own box. Keep the emphasis to 1–4 words, at the end of a line or
      on its own line (`Make every day <span class="em">count.</span>`). Avoid putting it mid-sentence inside a long
      paragraph.
+   - **Colour restraint: few colours per slide.** Count the brand colours on each slide (Payday Blue, Midnight,
+     Jade, Lime; the background counts): two is the norm, three is the limit and the third is only a small mark.
+     - One background, one accent. White/Paper → Payday Blue accent; Midnight or Payday Blue → Lime accent, used
+       small (a figure, a pill, an underline), never as a big block; Jade → Payday Blue accent.
+     - Cards, inset media panels and phone backdrops on light slides are neutral (`grey-100` on White, White on
+       Paper) or one light tint of the accent (`payday-blue-50`). Don't put a Jade card and a Lime card on a
+       White slide with blue text.
+     - Never line up blocks in different brand colours (a Midnight/Jade/Lime/Blue staircase, a bento with a Jade,
+       a Blue and a Lime tile). Use tints of one hue (`.blk.t1`–`.t3` and `.blk.blue`) or neutral tiles with one
+       coloured tile.
+     - Charts: tints of one hue, the brand colour on the biggest or most important series (`color-usage.md`).
+     - The deck gets its colour from the rhythm of full brand backgrounds (Step 3), not from many colours on one
+       slide.
+   - **Mascot: rarely and in the right place** (`ekko-design-system/references/mascot.md`). 2–4 stickers in a deck,
+     at most one per slide, never on two slides in a row. Good spots: financial education, a worked example
+     (limits, budgets), an empathy or problem slide, a milestone, the closer. Never on the cover, next to client
+     logos, on security/legal/pricing-terms slides, over photos, phones or charts, or on a Payday Blue background.
+     200–320 px tall, in clear space or on the corner of a neutral panel, used as it is. Stickers 53–54 are
+     internal only.
    - **Columns of content:** everything lines up on the 12-column grid. Use 3 equal columns that each span
      4 grid columns (`.grid3` in the example deck), and never let content drift between columns.
 3. **Other tools.** For PPTX, Google Slides, Keynote or Figma, rebuild the master from `slide-master.md` (set 16:9 at
@@ -94,6 +114,8 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
 - Run the **balance check** from `slide-layouts.md` §5. If a slide has an empty band taller than about 25% of its
   height, scale things up before adding content: list text to 30–36, quotes to 48, KPIs to 88–104, logo tiles to
   80–170 px, donuts to 250–300. Then check that nothing has overflowed the foot.
+- Check the colour: no slide with more than three brand colours (background included), no row of differently
+  coloured blocks, charts in one hue; mascots 2–4 per deck, one per slide at most, in fitting spots.
 - Check the text: at most one italic emphasis per slide, nothing smaller than 16 px, at least 4.5:1 contrast, page
   numbers continuous, and the header row on every slide except the cover and closer.
 - **PDF:** use Chrome print-to-PDF (`P` in the deck, or headless `--print-to-pdf` against a local HTTP server).
