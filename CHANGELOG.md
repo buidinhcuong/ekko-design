@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.11.0 (2026-12-07)
+
+- **Claude Slides is the default deck in Claude.** When `ekko-slide` runs in Claude (Claude Code, the desktop app,
+  claude.ai, `/ekko-design:ekko-slide`), the deck is delivered as a Claude Slides artifact that people edit directly
+  in the Claude slide editor: every text box, shape and picture can be selected, edited, moved or replaced.
+- New `scripts/export-pptx/export-claude-slides.mjs`: HTML deck → Claude Slides files (`deck.json`, `deck.css`,
+  one `slides/sNN.html` per slide), pictures and the Newsreader 60pt font to upload, then `--link` puts the uploaded
+  blob urls in. Everything is pinned straight on the `<section>` (no full-slide wrapper that blocks clicks), panels
+  and rules are `<x-shape>`, line breaks are frozen, boxes stay on the slide.
+- **One text box for two fonts.** A title, heading or any text block that mixes Bricolage with the Newsreader italic
+  (or two sizes) is one text box; the other runs are `<span data-words style="font-family…">`, which the editor
+  keeps and lets people edit. The Canva PPTX still splits fonts into separate boxes (Canva's one-font rule).
+- New `references/claude-slides.md` (pipeline, upload/link/publish, editor rules, editing a published deck).
+  `ekko-slide` SKILL.md, the `ekko-design` router, `canva-export.md`, the exporter README and README.md updated.
+- `scripts/export-pptx/extract.mjs`: the page-side reader is shared by both exporters (PPTX output unchanged).
+
 ## 1.10.0 (2026-12-07)
 
 - **Photo library.** `ekko-design-system/assets/photos/training-eevn-2026-12/`: 21 photos from Ekko's training session

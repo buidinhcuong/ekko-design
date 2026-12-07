@@ -41,7 +41,10 @@ Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
   (`assets/templates/slide-layouts.html` xem trực tiếp, ← →, phím G xem dạng lưới), K-Wave làm nền slide chuyển chương,
   quy tắc cân bằng chữ/khoảng trống, xuất PDF, và **deck mẫu hoàn chỉnh 27 slide** Financial Health Package
   (`assets/examples/financial-health-deck/`: mã nguồn, ảnh xem trước từng slide, bảng giải thích layout từng slide).
-  Có 5 kiểu cover (mega, split, frame, panel, band). Làm xong slide, AI (Claude, Codex, Gemini, Cursor, Copilot, ChatGPT) luôn đề xuất **xuất file PPTX để tải lên Canva**:
+  Có 5 kiểu cover (mega, split, frame, panel, band). **Trong Claude, deck mặc định là Claude Slides sửa trực tiếp
+  trên trình sửa slide của Claude**: bấm vào chữ là sửa, chọn/di chuyển/thay được từng ảnh và khung; tiêu đề có 2 font
+  (Bricolage + chữ nghiêng Newsreader) nằm trong **một** text box (`scripts/export-pptx/export-claude-slides.mjs`,
+  hướng dẫn trong `references/claude-slides.md`). Làm xong slide, AI (Claude, Codex, Gemini, Cursor, Copilot, ChatGPT) luôn đề xuất **xuất file PPTX để tải lên Canva**:
   chữ là text box sửa được, khung màu là shape, ảnh/điện thoại/K-Wave là hình riêng thay được
   (`scripts/export-pptx/`, hướng dẫn trong `references/canva-export.md`).
 - **`ekko-social-post`**: kích thước & vùng an toàn từng nền tảng, công thức 10 dạng post, K-Wave chạy liền qua carousel,
@@ -274,6 +277,10 @@ Chỉ cần nhớ một lệnh. Claude đọc yêu cầu và tự chọn skill c
 ```
 
 Gõ riêng `/ekko-design` (không kèm yêu cầu) để xem danh sách việc có thể làm.
+
+**Làm slide trong Claude → sửa ngay trên Claude:** dùng `/ekko-design:ekko-slide` trong Claude, AI giao deck dạng
+Claude Slides kèm đường link. Mở link là sửa trực tiếp: chữ, font, cỡ, màu, ảnh, khung. Dòng tiêu đề có chữ nghiêng
+Newsreader vẫn là một text box duy nhất, sửa cả câu một lần.
 
 **Làm slide xong → sửa tiếp trên Canva:** AI sẽ hỏi có xuất file PPTX không, ở mọi công cụ. Việc xuất cần chạy lệnh
 trên máy, nên làm được trong Claude Code, Codex, Gemini CLI, Cursor, Copilot. Trong ChatGPT, Gemini app hay Project,

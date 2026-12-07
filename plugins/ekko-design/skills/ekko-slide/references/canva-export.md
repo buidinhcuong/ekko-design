@@ -1,7 +1,8 @@
 # Editable export for Canva (PPTX)
 
 Once a deck is finished, always offer this export. It is the hand-off format for anyone who edits or presents in
-Canva, PowerPoint, Google Slides or Keynote.
+Canva, PowerPoint, Google Slides or Keynote. (In Claude, the deck itself is first delivered as an editable Claude
+Slides deck: `claude-slides.md`. There a heading with two fonts stays one text box; the split below is for Canva only.)
 
 ## 1. Run the export
 

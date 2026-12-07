@@ -1,6 +1,6 @@
 ---
 name: ekko-slide
-description: Design and build Ekko slide decks and presentations at 1920×1080. Covers sales and partner decks, pitch decks, proposals, reports, section dividers, KPI slides and product screens. It holds the Ekko slide master (header row, margins, type for slides, backgrounds), 27 editorial layouts on a 12-column grid (slide-layouts.css plus a live template), deck recipes, the K-Wave as a full-width background, a balance check, PDF export, an editable PPTX export for Canva, and a complete 27-slide example deck (Financial Health Package) with sources and previews. Use it whenever someone asks for Ekko slides, a deck, a presentation, a pitch, a proposal or a keynote. That includes HTML decks, PPTX, Google Slides, Keynote, Figma Slides and Canva, and Vietnamese requests such as "slide", "làm slide", "bài thuyết trình", "pitch deck", "deck giới thiệu", "proposal" or "trình chiếu". Always use it together with ekko-design-system, which holds the tokens, fonts, logos, icons, brand rules and K-Wave lines.
+description: Design and build Ekko slide decks and presentations at 1920×1080. Covers sales and partner decks, pitch decks, proposals, reports, section dividers, KPI slides and product screens. It holds the Ekko slide master (header row, margins, type for slides, backgrounds), 27 editorial layouts on a 12-column grid (slide-layouts.css plus a live template), deck recipes, the K-Wave as a full-width background, a balance check, PDF export, an editable Claude Slides deck (default in Claude), a PPTX export for Canva, and a 27-slide example deck (Financial Health Package) with sources. Use it whenever someone asks for Ekko slides, a deck, a presentation, a pitch, a proposal or a keynote. That includes HTML decks, PPTX, Google Slides, Keynote, Figma Slides and Canva, and Vietnamese requests such as "slide", "làm slide", "bài thuyết trình", "pitch deck", "deck giới thiệu", "proposal" or "trình chiếu". Always use it together with ekko-design-system, which holds the tokens, fonts, logos, icons, brand rules and K-Wave lines.
 ---
 
 # Ekko Slide
@@ -19,8 +19,15 @@ Before you design, make sure you know these (ask if they aren't obvious):
 
 1. **Audience and goal:** employers/HR (B2B sales), partners, investors, workers, or internal. This sets the flow,
    the tone and the proof you need.
-2. **Format:** HTML deck (default), PPTX, Google Slides, Keynote or Figma Slides. Also: will it be presented live,
-   sent as a PDF, or both?
+2. **Format:** in Claude, an editable **Claude Slides** deck (default, see below); elsewhere an HTML deck (default),
+   PPTX, Google Slides, Keynote or Figma Slides. Also: will it be presented live, sent as a PDF, or both?
+
+> **Default in Claude: a deck people edit in the Claude slide editor.** When this skill runs in Claude (Claude Code,
+> the Claude desktop app, claude.ai, including `/ekko-design:ekko-slide`) and the artifact tools are available,
+> always deliver the deck as a Claude Slides artifact that can be edited directly in the editor, without being asked:
+> build the HTML deck, then convert and publish it with `references/claude-slides.md`. Every element must be
+> selectable and editable, and a title, heading or any other text that uses two fonts (Bricolage + the Newsreader
+> italic) or two sizes stays **one text box**. Give the user the deck's link, then make the Canva offer (Step 6).
 3. **Content:** the real copy, numbers, logos, photos and app screens. Mark any placeholder clearly; placeholders
    never ship. Check that numbers match between the text and the screenshots.
 4. **Length and sections:** how many slides, and which 2–4 sections need dividers.
@@ -36,6 +43,7 @@ Before you design, make sure you know these (ask if they aren't obvious):
 | Logo, voice, photography, colour roles | `ekko-design-system/references/brand-and-slides.md`, `color-usage.md`, `typography.md` |
 | Real photos to use (events, workers, Ekko team) | `ekko-design-system/references/photos.md` |
 | Phones and app screens on slides | the `ekko-app-mockup` skill |
+| Delivering in Claude: the editable Claude Slides deck (convert, upload, publish, editor rules, one box for two fonts) | `references/claude-slides.md` |
 | Handing the deck over as an editable file (Canva, PowerPoint, Google Slides, Keynote) | `references/canva-export.md` |
 
 ## Step 3: Plan the deck before building it
@@ -70,9 +78,10 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
      On Midnight, use `payday-blue-800`.
    - **Short titles over wide content:** scale the title up so it fills the measure (around 96–104 px).
      Don't leave a small title floating above a full-width row.
-   - **Italic emphasis that survives Canva:** Canva allows only one font per text box, so the PPTX export splits
-     each Newsreader italic phrase into its own box. Keep the emphasis to 1–4 words, at the end of a line or on
-     its own line (`Make every day <span class="em">count.</span>`). Avoid putting it mid-sentence inside a long
+   - **Italic emphasis that works in Claude Slides and Canva:** in Claude Slides the Newsreader phrase stays inside
+     its heading's text box (one box, two fonts). Canva allows only one font per text box, so the PPTX export
+     splits each Newsreader italic phrase into its own box. Keep the emphasis to 1–4 words, at the end of a line or
+     on its own line (`Make every day <span class="em">count.</span>`). Avoid putting it mid-sentence inside a long
      paragraph.
    - **Columns of content:** everything lines up on the 12-column grid. Use 3 equal columns that each span
      4 grid columns (`.grid3` in the example deck), and never let content drift between columns.
@@ -90,6 +99,8 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
 - **PDF:** use Chrome print-to-PDF (`P` in the deck, or headless `--print-to-pdf` against a local HTTP server).
   It waits for images to load; headless `--screenshot` does not. Use `drop-shadow` on phone frames, not
   `box-shadow`, which prints as grey boxes.
+- **In Claude:** convert and publish the editable Claude Slides deck (`references/claude-slides.md`), open it and
+  check a few slides, and give the user its link.
 - **Then go to Step 6** and offer the editable PPTX for Canva in the same message you deliver the deck in.
 
 ## Step 6: Offer an editable file for Canva (always)
@@ -141,6 +152,7 @@ SKILL.md                         ← you are here
 references/
   slide-master.md                header row, margins, type for slides, backgrounds, 8 archetypes, pitch flow, tool notes
   slide-layouts.md               27 editorial layouts: grid, devices, when to use, content limits, checklist
+  claude-slides.md               default in Claude: editable Claude Slides deck (convert, upload, link, publish, editor rules)
   canva-export.md                editable PPTX for Canva / PowerPoint / Google Slides: run, import, fonts, limits
 assets/
   templates/slide-template.html  1920×1080 master with 8 basic archetypes
@@ -153,7 +165,9 @@ assets/
     assets/                      photos, partner logos, app screens, phone frame (compressed)
     previews/                    overview.jpg + slide-01…27.jpg
 scripts/
+  export-pptx/export-claude-slides.mjs  HTML deck → Claude Slides files (one box per text block, x-shapes, pictures)
   export-pptx/export-pptx.mjs    HTML deck → editable PPTX (text boxes, shapes, pictures); `npm install` once
+  export-pptx/extract.mjs        page-side reader shared by both exporters
 ```
 
 Templates and the example link to `../../../ekko-design-system/assets/` (tokens, fonts, logos, K-Wave), so view them

@@ -59,6 +59,9 @@ the task. Asset paths inside a skill are relative to that skill's folder.
   and export.
 - Answer the user in the language they wrote in (Vietnamese by default). Copy in the design follows the brief.
 - Before you deliver, run the checks at the end of each loaded skill, and say what you verified.
+- **Slide decks in Claude** (Claude Code, the desktop app, claude.ai) are delivered as an editable Claude Slides deck
+  by default (`ekko-slide`, Step 1 and `references/claude-slides.md`): every element editable in the Claude slide
+  editor, and text that mixes two fonts or sizes kept in one text box.
 - **When a slide deck is finished**, always offer the editable PPTX for Canva (`ekko-slide`, Step 6) in one line,
   e.g. "Bạn có muốn xuất file PPTX để tải lên Canva và sửa chữ, thay ảnh trực tiếp không?" Canva allows only one
   font per text box, so the export puts each italic Newsreader phrase in its own box (see `ekko-slide/references/canva-export.md`).
