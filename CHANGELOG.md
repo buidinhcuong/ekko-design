@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.10.0 (2026-12-07)
+
+- **Photo library.** `ekko-design-system/assets/photos/training-eevn-2026-12/`: 21 photos from Ekko's training session
+  for EEVN staff (Ekko team, speakers, audience, sign-up tables, gifts, banners), 2400 px JPEG with metadata removed,
+  named by what they show, plus `_contact-sheet.jpg`.
+- New `references/photos.md`: every Ekko-owned photo (this set and the Financial Health deck photos), what each
+  shows, what it's good for, and flags: `company:EEVN` (client name or EEVN-only data on screen), `claim` (printed
+  "hoàn toàn miễn phí / 0đ / 15 giây", never next to the fee flow) and `people`. Crop and text-on-photo rules.
+- `ekko-slide`, `ekko-social-post` and `brand-and-slides.md` point to the library.
+
 ## 1.9.4 (2026-12-04)
 
 - **Home with a fee waiting, device view.** New `ung-luong-co-phi/home-cho-thanh-toan-phi--844` (390×844 pt): the

@@ -16,6 +16,7 @@ whether it is an app screen or a pitch deck, uses the same tokens. If a value is
 |---|---|
 | App / web UI, dashboard, component, HTML/React/Tailwind/Flutter code | `color-usage.md`, `typography.md`, `layout-and-effects.md`, `components.md` |
 | Slides, pitch deck, presentation, one-pager, poster, social post | `brand-and-slides.md`, `color-usage.md`, `typography.md` |
+| Real photos (events, workers, Ekko team) for any design | `photos.md` (library, flags, crops) |
 | Any slide deck / presentation (master, 27 layouts, templates, 27-slide example) | the **`ekko-slide`** skill |
 | Anything with a K-Wave (choosing a shape, its colour on a background, its thickness) | `k-wave.md` |
 | Anything that needs an icon | `icons.md` |
@@ -140,6 +141,7 @@ references/
   components.md               every component: variants, sizes, states, specs
   icons.md                    icon set (4,500+), styles, finding & using icons
   brand-and-slides.md         logo, K-Wave, voice & tone, photography, other formats (slides → ekko-slide skill)
+  photos.md                   photo library: every Ekko-owned photo, what it shows, flags (client name, claims), crops
   k-wave.md                   K-Wave line library: 15 shapes, colour per background, thickness, placing, code
   tokens.md                   GENERATED: every token value
   component-inventory.md      GENERATED: every Figma component set, its variants and key
@@ -155,6 +157,7 @@ assets/
   logos/*.svg                 primary / secondary / symbol × 4 colors + wordmark with K-Wave tail
   k-wave/*.svg                K-Wave shapes for brand layouts
   k-wave/lines/               line library: k-wave-lines.json (source), 15 SVGs, sprite, kwave.js, preview.html
+  photos/<event>/             Ekko-owned photos, 2400 px JPEG + _contact-sheet.jpg (training-eevn-2026-12: 21 photos)
   templates/ui-starter.html   product UI starter using the tokens
 scripts/
   export-figma.js             re-export tokens from Figma

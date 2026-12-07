@@ -150,4 +150,5 @@ scripts/
 Assets used from `ekko-design-system/assets/`: `tokens/ekko-tokens.css`, `fonts/newsreader-60pt/`,
 `logos/*.svg`, `k-wave/*.svg`, `k-wave/lines/kwave.js`, `icons/_sprite.svg`. From `ekko-app-mockup/assets/`:
 `templates/mockup.css`, `frames/phone-black.webp`, `screens/` (R1, R2, R3, R4). Photos (R8, R10, R13, R15)
-are Ekko's own, from `ekko-slide/assets/examples/financial-health-deck/assets/photos/`.
+are Ekko's own, from `ekko-slide/assets/examples/financial-health-deck/assets/photos/`. More real photos (training at
+EEVN, 21 shots) are in `ekko-design-system/assets/photos/`; pick from `ekko-design-system/references/photos.md`.

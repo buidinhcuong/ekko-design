@@ -127,6 +127,9 @@ Real Vietnamese workers (construction, factory, logistics, retail, office) shown
 proud, or using the phone app, in natural light. Combine photos with a Payday Blue K-Wave or Jade panels.
 Avoid generic Western-office stock and staged handshakes.
 
+Use Ekko's own photos first: `photos.md` lists every one (training at EEVN, workshops, onboarding, booths) with
+what it shows and flags for client names and printed claims.
+
 ## Slides and decks → `ekko-slide` skill
 
 The slide master (1920×1080 header row, margins, type for slides, backgrounds), the 27 editorial layouts, the HTML

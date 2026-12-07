@@ -34,6 +34,7 @@ Before you design, make sure you know these (ask if they aren't obvious):
 | How a full deck looks and flows (layout + background + technique for every slide) | `assets/examples/financial-health-deck/README.md` and `previews/overview.jpg` |
 | K-Wave shapes, colour per background, stroke width, full-width background waves | `ekko-design-system/references/k-wave.md` |
 | Logo, voice, photography, colour roles | `ekko-design-system/references/brand-and-slides.md`, `color-usage.md`, `typography.md` |
+| Real photos to use (events, workers, Ekko team) | `ekko-design-system/references/photos.md` |
 | Phones and app screens on slides | the `ekko-app-mockup` skill |
 | Handing the deck over as an editable file (Canva, PowerPoint, Google Slides, Keynote) | `references/canva-export.md` |
 
