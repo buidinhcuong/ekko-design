@@ -42,6 +42,21 @@ export function extract(slideIndex, opts = {}) {
   const isGraphic = (el, cs) => GRAPHIC_TAGS.has(el.tagName.toUpperCase()) || el.classList.contains('phone')
     || (cs.maskImage && cs.maskImage !== 'none') || (cs.webkitMaskImage && cs.webkitMaskImage !== 'none');
 
+  // An SVG that draws past its own box (overflow: visible, e.g. a K-Wave whose stroke curls above its top) is
+  // captured to the bounds of what it actually draws, so the picture is not cut along the box edge.
+  function inkRect(el, cs) {
+    const b = el.getBoundingClientRect();
+    if (el.tagName.toUpperCase() !== 'SVG' || cs.overflow === 'hidden' || cs.overflow === 'clip') return b;
+    const ctm = el.getScreenCTM(), k = ctm ? Math.hypot(ctm.a, ctm.b) : 1;
+    let L = b.left, T = b.top, Rr = b.right, B = b.bottom;
+    for (const s of el.querySelectorAll('path, line, polyline, polygon, circle, ellipse, rect, use, text, image')) {
+      const q = s.getBoundingClientRect(); if (!q.width && !q.height) continue;
+      const pad = (parseFloat(getComputedStyle(s).strokeWidth) || 0) * k * 0.75;   // half the stroke, plus room for caps and joins
+      L = Math.min(L, q.left - pad); T = Math.min(T, q.top - pad); Rr = Math.max(Rr, q.right + pad); B = Math.max(B, q.bottom + pad);
+    }
+    return { left: L, top: T, width: Rr - L, height: B - T };
+  }
+
   function mark(el, mode) { const id = 'g' + (gid++); el.setAttribute('data-exp-id', id); return { id, mode }; }
 
   // Vertical metrics of the font an element is drawn in (px at its size): the ascent and descent that make up its
@@ -312,7 +327,7 @@ export function extract(slideIndex, opts = {}) {
     if (!visible(el, cs)) return;
     if (el.classList.contains('hud') || el.classList.contains('lbl')) return;
     if (isGraphic(el, cs)) {
-      const r = rel(el.getBoundingClientRect());
+      const r = rel(inkRect(el, cs));
       if (r.w > 0 && r.h > 0 && r.x < S.width && r.y < S.height && r.x + r.w > 0 && r.y + r.h > 0) items.push({ type: 'img', ...mark(el, 'all'), z: zPath(el), r });
       return;
     }

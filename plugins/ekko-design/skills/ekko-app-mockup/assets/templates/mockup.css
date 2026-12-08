@@ -54,3 +54,14 @@ body { position: relative; font-family: var(--font-primary); -webkit-font-smooth
 
 /* Floating callout: a crop of a real screen (real-screen.js fills it), scaled by --s. One per layout. */
 .float-crop { position: absolute; transform: scale(var(--s, 1)); transform-origin: 0 0; box-shadow: var(--shadow-lg); background: var(--base-white); }
+
+/* Laptop (HR portal, web): the MacBook frame from the Ekko UI "Dashboard_New Identity" Figma file.
+   Canvas 3320 × 2012; screen hole x 335, y 68, 2650 × 1722 (transparent in laptop-macbook-silver.png).
+   Inside the screen: browser-bar.png (macOS menu bar + Safari, 142 units) on top, then the portal screen
+   (2650 × 1579, cover-fitted from the top, never stretched). Set the width with --lw. */
+.laptop { position: relative; width: var(--lw, 1200px); aspect-ratio: 3320 / 2012; }
+.laptop .lscr { position: absolute; left: 10.09%; top: 3.38%; width: 79.82%; height: 85.59%; overflow: hidden; background: var(--base-white); }
+.laptop .lscr > .bar { position: absolute; left: 0; top: 0; width: 100%; height: 8.25%; display: block; }
+.laptop .lscr > .page { position: absolute; left: 0; top: 8.25%; width: 100%; height: 91.75%; object-fit: cover; object-position: 50% 0; display: block; }
+.laptop > .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.laptop.shadow > .frame { filter: drop-shadow(0 24px 48px rgb(0 3 79 / .14)); }

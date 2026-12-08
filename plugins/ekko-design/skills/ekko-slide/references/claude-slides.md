@@ -43,7 +43,8 @@ These rules came from testing the Financial Health example deck in the editor. K
 - **Panels, cards, pills, rules and hairlines** are `<x-shape kind="rect|rounded">`, so they can be selected,
   moved and recoloured.
 - **Photos, phones, logos, icons, charts and K-Wave lines** are pictures (`<img>`, 2× screenshots: opaque ones JPEG,
-  large transparent ones WebP, the rest PNG). Each can be moved or replaced.
+  large transparent ones WebP, the rest PNG). Each can be moved or replaced. An SVG that draws past its own box
+  (a K-Wave curling above its `top`) is captured to what it draws, clipped only by the slide edge, so it is not cut.
 - **One text box per block of text.** Line breaks are frozen with `<br>` and `white-space:nowrap`, so lines break
   where the HTML deck broke them. Boxes get 6% spare width (never past the slide's edge).
 - **Two fonts or two sizes in a block stay in ONE text box.** A title, heading, quote or paragraph that mixes

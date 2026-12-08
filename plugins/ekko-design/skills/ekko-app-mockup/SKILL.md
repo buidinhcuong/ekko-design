@@ -1,6 +1,6 @@
 ---
 name: ekko-app-mockup
-description: Present Ekko app screens inside phone frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 179 real screens exported from the Ekko app design (Ekko Screens.fig) with an index; mockups may only show these real screens (never invented or edited UI, only the salary-advance fee and net amount may change). Covers placing screens (never stretched, the iOS status bar on top of every phone), composition recipes (single, duo, trio, tilted, a floating crop of a real screen, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export. Ships 4 Ekko phone frames (black, burgundy, blue, silver), a drag-and-drop composer and slide/social/store templates. Use it whenever someone asks for a "mockup", "khung điện thoại", "ảnh màn hình app", "screenshot app", "ảnh App Store", "ảnh Google Play", "đặt màn hình vào điện thoại", device frames or product shots for Ekko. Always use together with ekko-design-system for tokens, logo and K-Wave.
+description: Present Ekko product screens in device frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 179 real app screens (Ekko Screens.fig) with an index, plus the HR portal for client companies (3 real web screens in a MacBook frame). Mockups may only show these real screens (never invented or edited UI; only the salary-advance fee and net amount may change). Covers placing screens (never stretched, the iOS status bar on every phone), composition recipes (single, duo, trio, tilted, a floating crop, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export. Ships 4 Ekko phone frames, a laptop frame, a composer and slide/social/store templates. Use it for any "mockup", "khung điện thoại", "ảnh màn hình app", "ảnh App Store", "HR portal", "laptop", "dashboard" or product shot for Ekko. Use with ekko-design-system for tokens, logo and K-Wave.
 ---
 
 # Ekko App Mockup
@@ -26,6 +26,7 @@ store rules. It never adds new colors.
 | Choosing which app screens to show | `references/real-screens.md` (index), `screen-content.md` | `assets/screens/<file>.webp` |
 | A different salary-advance fee on a screen | `screen-content.md` › Changing the fee | `ung-luong-co-phi/…` + `data-money` in `real-screen.js` |
 | A screenshot the user gives you | `screen-content.md` | `.screen > img` |
+| The **HR portal** (the web app client companies' HR uses): dashboard, reports, company setup, on a laptop | `references/desktop-hr-portal.md` | `assets/desktop/mockups/…png` (ready) or `.laptop` in `mockup.css` |
 
 ## Step 2: Follow the non-negotiables
 
@@ -43,6 +44,10 @@ store rules. It never adds new colors.
 1. **Use the Ekko phone frames only** (`assets/frames/phone-<finish>.png|.webp`): the 4 frames Ekko chose, in
    `black`, `burgundy`, `blue` and `silver`, with a Dynamic Island. Don't swap in other device images or
    mockup-site frames, and don't recolour, redraw or crop the frames.
+1b. **Phones for the employee app, the laptop for the HR portal.** Anything about what HR or the client
+   company does (dashboard, reports, employee lists, company and advance-plan setup, integrations, roll-out for HR)
+   shows the real HR portal screens in the MacBook frame (`assets/desktop/`, `desktop-hr-portal.md`). Never put
+   the HR portal in a phone, never put app screens in the laptop, and never draw a dashboard.
 2. **Never stretch a screen.** Scale uniformly to cover the 402 × 874 screen and crop. Tall captures keep
    the top (status bar + header) unless the story is lower down. Distortion is what makes mockups look fake.
 3. **Pick clean screens.** The real screens already use dummy data (Nguyễn Văn Anh, 0987654321). Skip screens
@@ -128,6 +133,7 @@ and fix the paths. Each template says so in a comment.
 
 - [ ] Frame is an Ekko frame from `assets/frames/`; one finish for the whole layout/series
 - [ ] Screens are cover-fitted, not stretched; corners clipped cleanly by the frame
+- [ ] HR portal content is shown on the laptop with a real portal screen; app content on phones
 - [ ] Every phone shows the Status Bar/Pro (9:41, Dynamic Island) on top, with no second bar peeking out under it
 - [ ] Every screen is a real one from `assets/screens/` (or the user's screenshot); no drawn or added UI
 - [ ] Only the fee and the amounts that follow from it changed (`data-money`); the numbers add up
@@ -149,6 +155,7 @@ references/
   store-screenshots.md            App Store + Google Play sizes (Dec 2026), series & caption rules, v1 → v2 note
   real-screens.md                 GENERATED index of the 179 real screens (flow, what it shows, flags, money)
   screen-content.md               real-UI rule, choosing/cropping screens, changing the fee
+  desktop-hr-portal.md            HR portal screens on a laptop: when to use, the 3 screens, geometry, flags
 assets/
   screens/<flow>/<name>--<id>.webp  179 real app screens, 3x lossless WebP (Ekko Screens.fig; 4 from screenshots, flag low-res)
   screens/catalog.json            source list: Figma node id, flow, title, flags, money fields
@@ -157,12 +164,15 @@ assets/
   screens/composer-defaults.js    GENERATED 2 real screens (data URIs) shown in the composer
   frames/phone-<finish>.png|.webp  Ekko phone frames, 980×2000 px, transparent screen (black, burgundy, blue, silver)
   frames/frames.js                same frames (WebP data URIs) + geometry + status bar for the composer, so canvas export works offline
+  frames/laptop-macbook-silver.png  MacBook frame (Ekko UI "Dashboard_New Identity" Figma), 1568×951, transparent screen
+  desktop/hr-portal/*.png         3 real HR portal screens (dashboard, báo cáo theo nhân viên, thông tin công ty) + browser-bar.png
+  desktop/mockups/laptop-hr-portal-*.png  the same 3 screens ready-made in the laptop (1568×951, transparent)
   frames/status-bar-pro[-dark].svg  iOS status bar from the Ekko UI Figma (Status Bar/Pro, 402×59): on top of every phone
   templates/mockup-composer.html  drag-and-drop composer → PNG (canvas)
   templates/slide-product-screens.html  1920×1080 product slide (archetype 7)
   templates/social-post.html      1080×1350 social post, tilted phone
   templates/app-store-screenshot.html   1290×2796 store series (#1–#3), renders other store sizes with --size
-  templates/mockup.css            shared phone / floating crop / background classes
+  templates/mockup.css            shared phone / laptop / floating crop / background classes
   previews/*.jpg                  what the templates and frames look like
 scripts/
   render.py                       HTML → PNG/JPG at exact size and 2× via headless Chrome (stdlib only)

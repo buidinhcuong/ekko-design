@@ -37,12 +37,12 @@ the skill folder.
 | 6 | columns-numbered | midnight | Full-width 102 px title; tone-on-tone `bg-wave` (twin-curl, payday-blue-800) |
 | 7 | split-media `.bottom` | white | Text group anchored to the bottom margin; photo in an inset card |
 | 8 | split-media `.flip.bottom` | white | Report image in a neutral (`grey-100`) inset card, with a QR code and logo in the foot |
-| 9 | section-number | blue | `SECTION 1` pill, 01 numeral, circled arrow, full-width triple-loop background wave |
+| 9 | section-number | blue | `SECTION 1` pill, 01 numeral, plain title (no arrow), full-width triple-loop background wave |
 | 10 | stair-blocks | paper | 4 steps as stepped blocks in one hue that builds (`.blk.t1` → `.t2` → `.t3` → `.blue`) |
 | 11 | device-row | white | 5 phones: first login flow (real screens: start, phone & company, OTP, password, home) |
 | 12 | device-row | jade | 5 phones: salary advance in 15 seconds (real *Ứng lương* screens) |
 | 13 | split-media `.flip.bottom` | white | Phone in a neutral card with the **mascot** (budgeting) on its corner; limit formula (`.frac`) |
-| 14 | split-media `.bottom` | midnight | HR portal dashboard in a card |
+| 14 | split-media `.bottom` | midnight | HR portal dashboard on the laptop mockup (`assets/desktop/`, from ekko-app-mockup), bleeding off a grey card |
 | 15 | index-cells | paper | Integration partner logos, scaled up to fill the slide |
 | 16 | table-ruled + `.grid3` | white | Comparison table on 3 columns aligned to the 12-col grid |
 | 17 | split-media `.flip.bottom` | paper | Pricing options as stacked white cards, with an outlined "mixed model" bar |

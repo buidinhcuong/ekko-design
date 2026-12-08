@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.14.0 (2026-12-08)
+
+- **HR portal on a laptop.** `ekko-app-mockup` now holds the HR portal (the web system for Ekko's client companies):
+  3 real desktop screens exported from Figma (Dashboard, Báo cáo theo nhân viên, Thông tin công ty) in
+  `assets/desktop/hr-portal/` with the macOS/Safari bar, a silver MacBook frame (`assets/frames/laptop-macbook-silver.png`,
+  transparent screen) and 3 ready composites in `assets/desktop/mockups/`. `mockup.css` adds `.laptop` (frame + bar +
+  page). New `references/desktop-hr-portal.md`: when to use it, geometry, HTML, rules (phones for the worker app,
+  the laptop for the HR portal; never rebuild the portal UI; tilt ≤ 8°; neutral card). The screens show the sample
+  client name ECOTEK (flag `company:ECOTEK`). Router and `ekko-slide` point to it.
+- **Example deck slide 14** shows the HR portal dashboard on the laptop, bleeding off a grey card, instead of the old
+  dashboard screenshot (removed).
+- **Section dividers (slides 9, 18, 21):** the title no longer has a circled arrow beside it (also in the L06
+  template and spec), and the background K-Wave is no longer cut in Claude Slides.
+- **Claude Slides / PPTX export:** an SVG that draws past its own box (a K-Wave curling above its `top`) is captured
+  to what it actually draws, clipped only by the slide edge, so the picture no longer has a straight cut.
+- Previews, overview, README and the published Claude Slides example updated.
+
 ## 1.13.1 (2026-12-08)
 
 - **Example deck uses only real app screens.** Slides 11, 12, 13 and 22 of the Financial Health deck showed old

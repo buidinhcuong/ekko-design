@@ -73,9 +73,9 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
    - **Text halves of split slides:** use `.bottom`, so the kicker, title and list sit together on the bottom margin.
    - **Media in split slides:** an inset card, 56 px from the top, outer edge and bottom, with 40 px corners on all 4.
      Use `.bleed` only when the photo must run off the edges.
-   - **Section dividers:** a light `SECTION n` pill, a huge numeral, the section name with a circled arrow (`.arw.circ`)
-     and a short note bottom-right. Add a background K-Wave that runs from the left edge to the right edge,
-     tone-on-tone and low-contrast: `<svg class="bg-wave" data-kw="triple-loop" data-color="payday-blue-400" data-stroke="110">`.
+   - **Section dividers:** a light `SECTION n` pill, a huge numeral, the section name (plain text, no circled arrow
+     or icon beside it) and a short note bottom-right. Add a background K-Wave that runs from the left edge to the
+     right edge, never cut by a straight line inside the slide, tone-on-tone and low-contrast: `<svg class="bg-wave" data-kw="triple-loop" data-color="payday-blue-400" data-stroke="110">`.
      On Midnight, use `payday-blue-800`.
    - **Short titles over wide content:** scale the title up so it fills the measure (around 96–104 px).
      Don't leave a small title floating above a full-width row.
@@ -107,6 +107,10 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
      `ekko-app-mockup/assets/screens/` (index: `ekko-app-mockup/references/real-screens.md`) or a screenshot the user
      gave you, never an old screenshot lying in a project folder. Render it with `real-screen.js` so it carries the
      Figma *Status Bar/Pro*, and match the captions to what the screen really shows. If no real screen fits, say so.
+   - **HR portal on a laptop.** Slides about the employer side (HR portal, dashboard, reports, company and plan
+     setup, reconciliation, integrations) show a real HR portal screen in the MacBook frame from `ekko-app-mockup`
+     (`references/desktop-hr-portal.md`, ready pictures in `assets/desktop/mockups/`), never a phone and never a
+     drawn dashboard. One laptop per slide; the portal is light, so put it on a light or neutral inset card.
    - **Columns of content:** everything lines up on the 12-column grid. Use 3 equal columns that each span
      4 grid columns (`.grid3` in the example deck), and never let content drift between columns.
 3. **Other tools.** For PPTX, Google Slides, Keynote or Figma, rebuild the master from `slide-master.md` (set 16:9 at

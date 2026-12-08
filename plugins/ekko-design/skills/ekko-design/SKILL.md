@@ -20,7 +20,7 @@ Don't ask the user which skill to use. Decide yourself, and say in one short lin
 |---|---|
 | Slide, deck, bài thuyết trình, pitch deck, proposal, báo cáo dạng slide, trình chiếu, keynote, PPTX, Google Slides | `ekko-slide` + `ekko-design-system` |
 | Bài đăng, post Facebook/Instagram/LinkedIn/TikTok/Zalo, story, carousel, banner, ảnh bìa, thumbnail, caption, hashtag | `ekko-social-post` + `ekko-design-system` |
-| Mockup, khung điện thoại, ảnh màn hình app, ảnh App Store / Google Play, product shot | `ekko-app-mockup` + `ekko-design-system` |
+| Mockup, khung điện thoại, ảnh màn hình app, ảnh App Store / Google Play, HR portal / dashboard trên laptop, product shot | `ekko-app-mockup` + `ekko-design-system` |
 | Video, hoạt ảnh, animation, motion, intro/logo reveal, reel, TikTok video, Lottie, Remotion, GSAP | `ekko-motion` + `ekko-design-system` |
 | Câu chữ, nội dung nút, thông báo lỗi, push, SMS, OTP, microcopy, UX writing, dịch Việt ↔ Anh cho app | `ekko-ux-writing` |
 | Giao diện, màn hình app, web, landing page, dashboard, component, token, màu, font, Figma, HTML/React/Tailwind/Flutter, review UI | `ekko-design-system` |
@@ -62,6 +62,8 @@ the task. Asset paths inside a skill are relative to that skill's folder.
 - **Slide decks in Claude** (Claude Code, the desktop app, claude.ai) are delivered as an editable Claude Slides deck
   by default (`ekko-slide`, Step 1 and `references/claude-slides.md`): every element editable in the Claude slide
   editor, and text that mixes two fonts or sizes kept in one text box.
+- **Product screens are real**: the employee app in Ekko phone frames, the HR portal (for client companies' HR) in
+  the MacBook frame, both from `ekko-app-mockup` (`real-screens.md`, `desktop-hr-portal.md`). Never draw UI.
 - **Colour restraint and the mascot** apply everywhere: at most three brand colours on one slide, post or screen
   (background included, two is the norm), neutral cards, charts in one hue; the mascot stickers
   (`ekko-design-system/references/mascot.md`) only in fitting spots, one per slide or image, 2–4 per deck.
