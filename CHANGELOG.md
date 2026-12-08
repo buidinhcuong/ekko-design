@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.15.0 (2026-12-08)
+
+- **Two deck styles, chosen first.** The Financial Health example deck is now **Deck 01** (Ekko editorial:
+  brand-colour slides, K-Wave, inset cards). New **Deck 02** (`ekko-slide/assets/examples/financial-health-deck-02/`)
+  has the same 27 slides, copy, photos, logos, app screens, HR portal laptop and mascots in an **editorial grid**:
+  a 6-column grid with 90 px margins, a header band, 3 px rules splitting the slide into cells, photos edge to edge,
+  one huge display word per slide, numbered points and section openers on Payday Blue. Its pictures are linked from
+  Deck 01, not copied. Published as an editable Claude Slides deck too.
+- New `ekko-slide/assets/templates/editorial-grid.css` (`.slide.eg`, rules, cells, type, `.pt`, `.tagbar`) and
+  `references/editorial-grid.md` (grid, master, type, colour, the 14 layouts E01–E14 with geometry and when to use
+  them, rhythm, limits). The layouts were measured from a 14-frame editorial slide template and rebuilt in Ekko's
+  fonts and colours; the template itself is not included. Headings the template rotates 90° are set as stacked words,
+  because rotated text doesn't stay editable in Claude Slides or Canva.
+- **`ekko-slide` Step 0:** for every deck or slide request, show `assets/examples/deck-choices.jpg` (both styles,
+  4 slides each) and ask Deck 01 or Deck 02 before anything else, unless the user already named a style or is
+  editing an existing deck. The `ekko-design` router says the same. Steps 2–4 and the file map cover both styles.
+
 ## 1.14.0 (2026-12-08)
 
 - **HR portal on a laptop.** `ekko-app-mockup` now holds the HR portal (the web system for Ekko's client companies):

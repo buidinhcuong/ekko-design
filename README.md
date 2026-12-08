@@ -15,7 +15,7 @@ app, website, dashboard, slide, pitch deck, poster, social post… Mọi màu, f
 |---|---|
 | [`ekko-design`](plugins/ekko-design/skills/ekko-design/SKILL.md) | **Cửa vào chung:** gõ `/ekko-design` + yêu cầu, Claude tự chọn các skill con bên dưới |
 | [`ekko-design-system`](plugins/ekko-design/skills/ekko-design-system/SKILL.md) | Bất kỳ thiết kế nào cho Ekko: UI app/web (HTML, React, Tailwind, Flutter, Figma) và truyền thông brand (poster, social, email…). **Nền tảng**, các skill khác lấy token từ đây |
-| [`ekko-slide`](plugins/ekko-design/skills/ekko-slide/SKILL.md) | Slide & bài thuyết trình 1920×1080: pitch deck, deck bán hàng, proposal, báo cáo. Slide master, 27 layout editorial, template HTML, xuất PDF, **deck mẫu 27 slide** |
+| [`ekko-slide`](plugins/ekko-design/skills/ekko-slide/SKILL.md) | Slide & bài thuyết trình 1920×1080: pitch deck, deck bán hàng, proposal, báo cáo. Slide master, 2 kiểu deck (Deck 01: 27 layout editorial; Deck 02: 14 layout lưới editorial), template HTML, xuất PDF, **deck mẫu 27 slide cho mỗi kiểu**. Luôn hỏi chọn Deck 01 hay Deck 02 trước |
 | [`ekko-social-post`](plugins/ekko-design/skills/ekko-social-post/SKILL.md) | Bài đăng social: Facebook, Instagram, LinkedIn, TikTok, Zalo, YouTube thumbnail, story, carousel, banner, ảnh bìa |
 | [`ekko-app-mockup`](plugins/ekko-design/skills/ekko-app-mockup/SKILL.md) | Đặt màn hình app Ekko vào khung điện thoại cho slide, social, landing page, ảnh App Store / Google Play |
 | [`ekko-motion`](plugins/ekko-design/skills/ekko-motion/SKILL.md) | Chuyển động & video: hoạt ảnh UI, logo reveal, K-Wave động, video hướng dẫn, reel/TikTok (CSS, GSAP, Lottie, Rive, Remotion) |
@@ -46,6 +46,10 @@ Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
   (`assets/templates/slide-layouts.html` xem trực tiếp, ← →, phím G xem dạng lưới), K-Wave làm nền slide chuyển chương,
   quy tắc cân bằng chữ/khoảng trống, xuất PDF, và **deck mẫu hoàn chỉnh 27 slide** Financial Health Package
   (`assets/examples/financial-health-deck/`: mã nguồn, ảnh xem trước từng slide, bảng giải thích layout từng slide).
+  Đây là **Deck 01**. **Deck 02** (`assets/examples/financial-health-deck-02/`) cùng nội dung và hình ảnh nhưng theo
+  kiểu **lưới editorial**: ô kẻ đường 3 px, ảnh tràn ô, chữ hiển thị cực lớn, 14 layout E01–E14
+  (`templates/editorial-grid.css`, `references/editorial-grid.md`). Khi ai đó yêu cầu làm deck/slide, skill luôn
+  hiển thị ảnh xem trước (`assets/examples/deck-choices.jpg`) và hỏi chọn Deck 01 hay Deck 02 trước.
   Có 5 kiểu cover (mega, split, frame, panel, band). **Trong Claude, deck mặc định là Claude Slides sửa trực tiếp
   trên trình sửa slide của Claude**: bấm vào chữ là sửa, chọn/di chuyển/thay được từng ảnh và khung; tiêu đề có 2 font
   (Bricolage + chữ nghiêng Newsreader) nằm trong **một** text box (`scripts/export-pptx/export-claude-slides.mjs`,
@@ -358,7 +362,7 @@ ekko-design-skills/
 │       │   ├── references/              # màu, chữ, layout, component, icon, brand, K-Wave, token
 │       │   ├── assets/                  # tokens (CSS/Tailwind/JSON), fonts, logos, k-wave, icons, ui-starter
 │       │   └── scripts/                 # export-figma.js, build_tokens.py
-│       ├── ekko-slide/                  # slide master, 27 layout, template, deck mẫu 27 slide
+│       ├── ekko-slide/                  # slide master, 27 + 14 layout, template, Deck 01 + Deck 02
 │       ├── ekko-social-post/            # template post + render.py
 │       ├── ekko-app-mockup/             # khung điện thoại, composer, template + render.py
 │       ├── ekko-motion/                 # motion tokens, demo GSAP, tài liệu video/âm thanh

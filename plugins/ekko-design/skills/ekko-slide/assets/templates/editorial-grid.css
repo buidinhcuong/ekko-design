@@ -1,0 +1,80 @@
+/* Ekko editorial grid: the "Deck 02" style (Swiss editorial, ruled cells).
+   Load AFTER slide-layouts.css (which gives .slide, .em, .kicker, .phone, .pill, tokens).
+   Layout spec and the 14 layouts E01–E14: ../../references/editorial-grid.md
+
+   Canvas 1920 × 1080. Grid: 90 px margins, 6 columns of 270 px, 24 px gutters
+   (columns start at x = 90, 384, 678, 972, 1266, 1560). A 90 px header band with a 3 px rule under it.
+   Cells are split by 3 px rules; photos fill their cell edge to edge (no radius, no shadow).
+   Everything is placed absolutely (left/top/width/height in px), as in the source template,
+   so the Claude Slides and PPTX exporters keep the exact geometry. */
+
+.slide.eg { background: var(--grey-100); color: var(--ekko-midnight);
+  --ink: var(--ekko-midnight); --muted: var(--grey-600); --rule: var(--ekko-midnight); --accent: var(--payday-blue-500); }
+.slide.eg.on-blue { background: var(--payday-blue-500); color: var(--base-white);
+  --ink: var(--base-white); --muted: var(--payday-blue-100); --rule: var(--base-white); --accent: var(--lime-500); }
+.slide.eg.on-blue .em { color: var(--lime-500); }
+.slide.eg .em { color: var(--payday-blue-500); }
+.slide.eg .em.plain { color: inherit; }
+
+.eg .a { position: absolute; margin: 0; }
+/* rules: <i class="hr" style="left;top;width"></i>, <i class="vr" style="left;top;height"></i> */
+.eg .hr, .eg .vr { position: absolute; display: block; background: var(--rule); }
+.eg .hr { height: 3px; }
+.eg .vr { width: 3px; }
+
+/* header band: symbol + deck name left, section + page right, rule at y 89–92 */
+.eg .eg-head { position: absolute; left: 90px; right: 90px; top: 0; height: 89px; display: flex; align-items: center;
+  justify-content: space-between; font-size: 20px; line-height: 24px; font-weight: 400; color: var(--ink); }
+.eg .eg-head > span { display: inline-flex; align-items: center; gap: 14px; }
+.eg .eg-head svg { width: 30px; height: 30px; fill: currentColor; color: var(--accent); }
+.eg.on-blue .eg-head svg { color: var(--base-white); }
+.eg .eg-foot { position: absolute; left: 90px; right: 90px; bottom: 33px; display: flex; justify-content: space-between;
+  font-size: 20px; line-height: 24px; font-weight: 400; color: var(--ink); }
+
+/* type: Bricolage, light for the big display word, medium for working headings */
+.eg .x200 { font-size: 200px; line-height: 1; font-weight: 300; letter-spacing: -.045em; }
+.eg .x200.m { font-weight: 500; }
+.eg .x150 { font-size: 150px; line-height: 1; font-weight: 300; letter-spacing: -.035em; }
+.eg .x120 { font-size: 120px; line-height: 1; font-weight: 300; letter-spacing: -.035em; }
+.eg .h96 { font-size: 96px; line-height: 1; font-weight: 500; letter-spacing: -.035em; }
+.eg .h96.l { font-weight: 300; }
+.eg .h72 { font-size: 72px; line-height: 1.05; font-weight: 500; letter-spacing: -.03em; }
+.eg .h72.l { font-weight: 300; }
+.eg .h64 { font-size: 64px; line-height: 1.15; font-weight: 400; letter-spacing: -.025em; }
+.eg .h48 { font-size: 48px; line-height: 1.05; font-weight: 500; letter-spacing: -.02em; }
+.eg .h48.l { font-weight: 300; }
+.eg .q40 { font-size: 40px; line-height: 1.2; font-weight: 500; letter-spacing: -.015em; }
+.eg .q36 { font-size: 36px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
+.eg .p32 { font-size: 32px; line-height: 1.25; font-weight: 300; }
+.eg .p24 { font-size: 24px; line-height: 1.25; font-weight: 300; }
+.eg .p20 { font-size: 20px; line-height: 1.25; font-weight: 400; }
+.eg .deco { font-size: 20px; line-height: 1.2; font-weight: 400; color: var(--ink); }
+.eg .deco.caps { text-transform: uppercase; letter-spacing: .06em; font-size: 18px; }
+.eg .muted { color: var(--muted); }
+.eg b, .eg .semi { font-weight: 600; }
+.eg .accent { color: var(--accent); }
+
+/* numbered point: "01." medium 36 + light 20 text, 420 wide */
+.eg .pt { position: absolute; display: grid; grid-template-columns: 75px 1fr; width: 420px; align-items: start; }
+.eg .pt > .n { font-size: 36px; line-height: 40px; font-weight: 500; letter-spacing: -.02em; }
+.eg .pt > p { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 400; padding-top: 1px; }
+.eg .pt > p b { display: block; font-size: 24px; line-height: 1.15; margin-bottom: 4px; }
+
+/* small tag where the template has a grey bar */
+.eg .tagbar { position: absolute; display: inline-flex; align-items: center; height: 30px; padding: 0 12px;
+  background: var(--ink); color: var(--grey-100); font-size: 15px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.eg.on-blue .tagbar { color: var(--payday-blue-500); }
+
+/* photo / media cell: fills its box, no radius */
+.eg .cell { position: absolute; overflow: hidden; }
+.eg .cell > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.eg .cell.contain > img { object-fit: contain; }
+.eg .cell.panel { background: var(--base-white); }
+.eg .cell.tint { background: var(--payday-blue-50); }
+.eg .cell.deep { background: var(--ekko-midnight); color: var(--base-white); --ink: var(--base-white); --muted: var(--payday-blue-100); }
+.eg .cell.blue { background: var(--payday-blue-500); color: var(--base-white); --ink: var(--base-white); --muted: var(--payday-blue-100); }
+
+/* stacked list with thin rules (inside a cell) */
+.eg .rows { position: absolute; display: grid; }
+.eg .rows > div { border-top: 1px solid var(--rule); display: grid; align-items: center; }
+.eg .rows > div:last-child { border-bottom: 1px solid var(--rule); }

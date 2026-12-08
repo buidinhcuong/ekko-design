@@ -1,7 +1,8 @@
-# Example deck: Financial Health Package (27 slides)
+# Deck 01: Financial Health Package (27 slides)
 
 A complete, real Ekko sales deck built only with the `ekko-slide` skill (`templates/slide-layouts.css`), plus the K-Wave line library,
-tokens, fonts and icons from `ekko-design-system` and the phone frame from `ekko-app-mockup`. Use it as the reference for how a full deck should
+tokens, fonts and icons from `ekko-design-system` and the phone frame from `ekko-app-mockup`. This is **Deck 01**, the Ekko editorial style (brand-colour slides, K-Wave, inset cards). **Deck 02**
+(`../financial-health-deck-02/`) has the same content in the editorial grid style. Use it as the reference for how a full deck should
 look and flow. It shows layout choice per slide, light/brand rhythm, section dividers, and photo, phone and logo handling.
 
 ![Overview of all 27 slides](previews/overview.jpg)

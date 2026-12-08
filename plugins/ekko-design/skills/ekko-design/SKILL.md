@@ -59,6 +59,10 @@ the task. Asset paths inside a skill are relative to that skill's folder.
   and export.
 - Answer the user in the language they wrote in (Vietnamese by default). Copy in the design follows the brief.
 - Before you deliver, run the checks at the end of each loaded skill, and say what you verified.
+- **Every deck or slide request starts with the style choice** (`ekko-slide`, Step 0): show the preview
+  `ekko-slide/assets/examples/deck-choices.jpg` and ask whether the user wants **Deck 01** (Ekko editorial: brand-colour
+  slides, K-Wave, cards) or **Deck 02** (editorial grid: ruled cells, edge-to-edge photos), unless they already named one
+  or are editing an existing deck.
 - **Slide decks in Claude** (Claude Code, the desktop app, claude.ai) are delivered as an editable Claude Slides deck
   by default (`ekko-slide`, Step 1 and `references/claude-slides.md`): every element editable in the Claude slide
   editor, and text that mixes two fonts or sizes kept in one text box.
@@ -78,7 +82,7 @@ the task. Asset paths inside a skill are relative to that skill's folder.
 | Skill | What it holds |
 |---|---|
 | `ekko-design-system` | 302 Figma tokens (CSS / Tailwind / JSON), 60+ component specs, 4,500+ icons, logos, K-Wave lines, brand voice, UI starter |
-| `ekko-slide` | 1920×1080 slide master, 27 editorial layouts, HTML templates, balance check, PDF export, a 27-slide example deck |
+| `ekko-slide` | 1920×1080 slide master, two deck styles (Deck 01: 27 editorial layouts; Deck 02: 14 editorial-grid layouts), HTML templates, balance check, PDF export, a 27-slide example deck in each style |
 | `ekko-social-post` | Platform sizes and safe zones, 10 post recipes + 13 reference layouts, carousel K-Wave, captions and hashtags, PNG/PDF render script |
 | `ekko-app-mockup` | Ekko phone frames, the real app screens (Ekko Screens.fig, real UI only), drag-and-drop composer, store screenshot templates |
 | `ekko-motion` | Motion scale and easings, UI micro-interactions, video scenes and safe zones, audio, GSAP/Lottie/Remotion routes |
