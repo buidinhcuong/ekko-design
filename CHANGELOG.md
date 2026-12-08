@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.13.1 (2026-12-08)
+
+- **Example deck uses only real app screens.** Slides 11, 12, 13 and 22 of the Financial Health deck showed old
+  screenshots that are not in `ekko-app-mockup`'s library (one with a client logo). They now show real screens from
+  `ekko-app-mockup/assets/screens/` (start, phone & company, OTP, password, home; the five *Ứng lương* steps; limit
+  details; a notice and the home with meal ordering), rendered with `real-screen.js`, so they carry the Figma
+  *Status Bar/Pro*. Slide 11's captions follow the real flow. Previews, overview, README and the published Claude
+  Slides example updated.
+- `ekko-slide`: new rule and check: phones on slides show only screens from `ekko-app-mockup`'s `real-screens.md`
+  (or the user's screenshot), with the Pro status bar.
+- Still open: slide 19's two *Học tập* (learning) screens aren't in the library yet.
+
 ## 1.13.0 (2026-12-07)
 
 - **Colour restraint.** New rule across the skills: count the brand colours on a slide, post or screen (Payday Blue,

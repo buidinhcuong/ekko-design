@@ -62,7 +62,7 @@ Backgrounds: `bg-white`, `bg-paper` (grey-100, white cards), `bg-midnight`, `bg-
 `framed` + a `.sheet` wrapper for the "page on a dark frame" look (L07).
 
 Phones: `<div class="phone" style="--pw:286px"><div class="scr"><img src="screen.png"></div><img class="frame" src="phone-midnight-pill.svg"></div>`,
-with the frames from `ekko-app-mockup`. The shadow is a `drop-shadow` on the frame, because a `box-shadow` prints as a grey box in
+with the frames from `ekko-app-mockup` and only its real screens (`real-screens.md`), rendered with the Pro status bar. The shadow is a `drop-shadow` on the frame, because a `box-shadow` prints as a grey box in
 Chrome PDFs.
 
 Export: print to PDF from Chrome (`--print-to-pdf`, page size 1920×1080 is set in the CSS). Headless `--screenshot` does not wait

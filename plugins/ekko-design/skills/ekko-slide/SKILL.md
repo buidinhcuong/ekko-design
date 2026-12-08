@@ -103,6 +103,10 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
      logos, on security/legal/pricing-terms slides, over photos, phones or charts, or on a Payday Blue background.
      200–320 px tall, in clear space or on the corner of a neutral panel, used as it is. Stickers 53–54 are
      internal only.
+   - **App screens are real ones only.** Every phone on a slide shows a screen from
+     `ekko-app-mockup/assets/screens/` (index: `ekko-app-mockup/references/real-screens.md`) or a screenshot the user
+     gave you, never an old screenshot lying in a project folder. Render it with `real-screen.js` so it carries the
+     Figma *Status Bar/Pro*, and match the captions to what the screen really shows. If no real screen fits, say so.
    - **Columns of content:** everything lines up on the 12-column grid. Use 3 equal columns that each span
      4 grid columns (`.grid3` in the example deck), and never let content drift between columns.
 3. **Other tools.** For PPTX, Google Slides, Keynote or Figma, rebuild the master from `slide-master.md` (set 16:9 at
@@ -114,6 +118,7 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
 - Run the **balance check** from `slide-layouts.md` §5. If a slide has an empty band taller than about 25% of its
   height, scale things up before adding content: list text to 30–36, quotes to 48, KPIs to 88–104, logo tiles to
   80–170 px, donuts to 250–300. Then check that nothing has overflowed the foot.
+- Check the phones: every screen is in `ekko-app-mockup`'s `real-screens.md`, with the Pro status bar on top.
 - Check the colour: no slide with more than three brand colours (background included), no row of differently
   coloured blocks, charts in one hue; mascots 2–4 per deck, one per slide at most, in fitting spots.
 - Check the text: at most one italic emphasis per slide, nothing smaller than 16 px, at least 4.5:1 contrast, page
