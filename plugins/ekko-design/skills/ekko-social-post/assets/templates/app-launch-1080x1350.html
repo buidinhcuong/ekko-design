@@ -7,22 +7,20 @@
 <title>Ekko App Launch</title>
 <!--
   Ekko social post · 1080×1350 (Facebook / Instagram / LinkedIn / Zalo feed, 4:5)
-  Layout R1 "App launch + download band" (references/reference-layouts.md): label + headline top-left, two real app
-  screens in Ekko phones on the right, a full-width band at the bottom with the download line and one QR code.
+  Layout R1 "App launch + download band" (references/reference-layouts.md): label + headline top-left, the 3D phone pair
+  (two real app screens) on the right, a full-width band at the bottom with the download line and one QR code.
   Background: White → payday-blue-50. Band: Payday Blue. Accent: Payday Blue (on white), Lime (in the band).
 
-  Phones and screens come from the sibling ekko-app-mockup skill (real UI only; see its SKILL.md).
+  The 3D pair comes from the sibling ekko-app-mockup skill (assets/mockups-3d/, references/phones-3d.md); make one with
+  other real screens with its scripts/compose_3d.py. Real UI only.
   The QR box is a PLACEHOLDER: put the real QR (≥ 200px, white quiet zone 24px) in it and test-scan the PNG.
   Don't draw App Store / Google Play badges: use Apple's and Google's official badge files, or keep the text line.
 
-  Shipping: copy ekko-tokens.css (into tokens/) + fonts/, the logo SVG, icons/_sprite.svg, mockup.css,
-  ../frames/phone-black.webp and the screens you use (+ screens.js, real-screen.js) next to this file; fix the paths.
+  Shipping: copy ekko-tokens.css (into tokens/) + fonts/, the logo SVG, icons/_sprite.svg and the
+  3D pair PNG next to this file; fix the paths.
   Export:  python3 ../../scripts/render.py app-launch-1080x1350.html post.png   ·   ?guides shows the 64 margin.
 -->
 <link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
-<link rel="stylesheet" href="../../../ekko-app-mockup/assets/templates/mockup.css">
-<script src="../../../ekko-app-mockup/assets/screens/screens.js"></script>
-<script src="../../../ekko-app-mockup/assets/screens/real-screen.js"></script>
 <style>
   :root { --w: 1080px; --h: 1350px; --m: 64px; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,9 +49,6 @@
   .headline { font-size: 96px; line-height: 112px; font-weight: 500; }
   .lead { margin-top: 32px; width: 400px; font-size: 36px; line-height: 48px; font-weight: 300; color: var(--grey-700); }
 
-  /* Phones: one finish for the layout; every angle ≤ 15° */
-  .device { z-index: 1; }
-  .device.front { z-index: 2; }
 
   /* Download band: covers the bottom of the phones, as in the reference */
   .band { position: absolute; left: 0; right: 0; bottom: 0; height: 280px; background: var(--payday-blue-500); color: var(--base-white); --accent: var(--lime-500);
@@ -63,6 +58,7 @@
   .qr { width: 200px; height: 200px; border-radius: var(--radius-24); background: var(--base-white); padding: 24px; flex: none; }
   .qr .ph { width: 100%; height: 100%; border: 3px dashed var(--grey-400); border-radius: 8px; display: grid; place-items: center;
             color: var(--grey-500); font-size: 28px; font-weight: 500; }
+  .phones-3d { position: absolute; z-index: 1; height: auto; }
 </style>
 </head>
 <body>
@@ -77,19 +73,8 @@
       <p class="lead">Điện, nước, internet và thẻ điện thoại.</p>
     </div>
 
-    <!-- Back phone: home. Front phone: bill-payment hub (real screens from ekko-app-mockup) -->
-    <div class="device back" style="--s:.74; left:448px; top:640px">
-      <div class="phone"><div class="body" style="--rz:-7deg">
-        <div class="screen" data-real="home/home-49--1-102625" aria-label="Màn hình trang chủ Ekko"></div>
-        <img class="frame" src="../../../ekko-app-mockup/assets/frames/phone-black.webp" alt="">
-      </div></div>
-    </div>
-    <div class="device front" style="--s:.84; left:640px; top:520px">
-      <div class="phone"><div class="body" style="--rz:6deg">
-        <div class="screen" data-real="thanh-toan/thanh-toan--2-297793" aria-label="Màn hình thanh toán hoá đơn"></div>
-        <img class="frame" src="../../../ekko-app-mockup/assets/frames/phone-black.webp" alt="">
-      </div></div>
-    </div>
+    <!-- 3D phone pair from ekko-app-mockup (mockups-3d/, made with scripts/compose_3d.py; real screens only) -->
+    <img class="phones-3d" src="../../../ekko-app-mockup/assets/mockups-3d/phones-fan-home-thanh-toan.png" alt="Ekko trên hai điện thoại: trang chủ và màn hình thanh toán hoá đơn" style="left:250px; top:400px; width:940px">
 
     <footer class="band">
       <div>

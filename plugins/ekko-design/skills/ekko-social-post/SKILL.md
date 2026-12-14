@@ -77,8 +77,9 @@ Before designing, know (ask if it's not obvious):
 ## Step 4: Build and export
 
 1. Copy the closest template from `assets/templates/` (it links tokens, fonts, logos and K-Wave from the sibling
-   `ekko-design-system` skill so it renders inside this repo). Templates with phones also link `ekko-app-mockup`
-   (frames, real screens): show only real app screens there, never drawn UI.
+   `ekko-design-system` skill so it renders inside this repo). Templates with phones use the **3D phone pair** from
+   `ekko-app-mockup` (`assets/mockups-3d/`, `references/phones-3d.md`): one pair per post, as the hero. For other
+   screens make a pair with its `scripts/compose_3d.py`. Only real app screens, never drawn UI.
    **Reference images from other brands are for structure only:** take the grid, hierarchy and rhythm, never their
    colours, illustrations, copy or ALL-CAPS headlines (`reference-layouts.md` lists what to take and what not).
 2. Edit copy and layout. Keep sizes on the social scale in `layouts-and-archetypes.md` and colours as token variables.
@@ -129,10 +130,10 @@ assets/templates/                          exact-size HTML, scale-to-fit in a br
   story-1080x1920.html                     webinar story · Midnight · safe zones (?guides)
   linkedin-1200x627.html                   B2B KPI · partner lockup · Jade ribbon panel
   square-line-text-1080x1080.html          brand moment · text on a wave path (<textPath>)
-  app-launch-1080x1350.html                R1 app launch · 2 real screens · download band + QR
+  app-launch-1080x1350.html                R1 app launch · 3D phone pair · download band + QR
   bento-1080x1080.html                     R2 bento feature grid · hero tile + 3 tiles + one number
   statement-object-1080x1350.html          R3 statement + one hero object on a Jade pedestal
-  editorial-hero-1200x627.html             R4 editorial hero · oversized phone cropped by the edges
+  editorial-hero-1200x627.html             R4 editorial hero · 3D phone pair cropped by the edges
   holiday-mosaic-1080x1080.html            R5 holiday mosaic · 4×3 brand-colour tiles + greeting band
   photo-hero-1080x1350.html                R8 photo hero · real people, headline on a bottom gradient
   wave-icon-1080x1080.html                 R9 K-Wave line that ends as a big line icon
@@ -149,6 +150,6 @@ scripts/
 
 Assets used from `ekko-design-system/assets/`: `tokens/ekko-tokens.css`, `fonts/newsreader-60pt/`,
 `logos/*.svg`, `k-wave/*.svg`, `k-wave/lines/kwave.js`, `icons/_sprite.svg`. From `ekko-app-mockup/assets/`:
-`templates/mockup.css`, `frames/phone-black.webp`, `screens/` (R1, R2, R3, R4). Photos (R8, R10, R13, R15)
+`mockups-3d/*.png`, the 3D phone pairs (R1, R2, R3, R4). Photos (R8, R10, R13, R15)
 are Ekko's own, from `ekko-slide/assets/examples/financial-health-deck/assets/photos/`. More real photos (training at
 EEVN, 21 shots) are in `ekko-design-system/assets/photos/`; pick from `ekko-design-system/references/photos.md`.

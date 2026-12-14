@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.17.0 (2026-12-14)
+
+- **Social posts use the 3D phone pair.** The four `ekko-social-post` templates with phones now show one 3D pair as the
+  hero instead of flat phones: app launch (R1, home + thanh toán, under the download band), bento (R2, yêu cầu +
+  xác nhận, cropped by the hero tile), statement + object (R3, tiền điện + thanh toán thành công, on the Jade
+  pedestal) and editorial hero (R4, phiếu lương list + detail, cropped by the edges). They no longer load
+  `mockup.css` or the screen scripts. Previews, `reference-layouts.md` and the skill's rules and file map updated.
+- `ekko-app-mockup`: three new ready pairs in `assets/mockups-3d/` (home + thanh toán, tiền điện + thành công,
+  phiếu lương) and a "Social posts" rule in `references/phones-3d.md`.
+
 ## 1.16.0 (2026-12-14)
 
 - **3D phone pair for covers and hero pictures.** `ekko-app-mockup` adds two photoreal pictures of a pair of phones

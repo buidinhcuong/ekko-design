@@ -30,8 +30,12 @@ replacing a picture, run `python3 scripts/compose_3d.py --measure` and check a c
 | `phones-fan-home-ung-luong-thanh-cong.png` | Home, limit 3.000.000đ (`home/home-49--1-102625`) | Ứng lương thành công (`ung-luong-co-phi/ung-luong--2-302313`) | **Deck cover**, "salary advance in seconds" |
 | `phones-fan-dat-do-an-thong-bao.png` | Home with Đặt đồ ăn (`home/home-50--1-102667`) | Company notice (`thong-bao/history--1-183883`) | HR tools: internal communication, meal ordering |
 | `phones-lean-yeu-cau-xac-nhan.png` | Yêu cầu ứng lương, 1.000.000đ (`ung-luong-co-phi/ung-luong--2-302287`) | Xác nhận yêu cầu (`ung-luong-co-phi/ung-luong--2-302302`) | How an advance works, request and confirm |
+| `phones-fan-home-thanh-toan.png` | Home with Thanh toán (`thanh-toan/home-52--2-298661`) | Bill payment hub (`thanh-toan/thanh-toan--2-297793`) | Bill payment launch |
+| `phones-lean-tien-dien-thanh-cong.png` | Tiền điện, xác nhận (`thanh-toan/thanh-toan--2-298143`) | Thanh toán thành công (`thanh-toan/thanh-toan--2-298449`) | Pay electricity before payday |
+| `phones-fan-phieu-luong.png` | Payslips by month (`phieu-luong/history--1-217019`) | Payslip detail (`phieu-luong/history--1-217037`) | Payslip on the phone |
 
-The example decks use the first one on the cover and the second on slide 22 (`ekko-slide/assets/examples/`).
+The example decks use the first one on the cover and the second on slide 22 (`ekko-slide/assets/examples/`). The
+social templates with phones (`ekko-social-post`: app launch, bento, statement + object, editorial hero) use the others.
 
 ## Make a new pair
 
@@ -50,6 +54,8 @@ size (`--width` to resize).
 
 ## Using it
 
+- **Social posts:** the same picture, one pair per post as the hero. It may run under a band or be cropped by the
+  canvas or a tile edge, as long as the top of each screen (status bar, title) and what the post talks about stay visible.
 - **Slides:** place the PNG as one picture (`<img>`, `height` set, `width:auto`). It is already transparent: no card
   needed on a brand background (Midnight, Payday Blue) or a neutral one; on a light inset card, centre it and leave
   room. On a cover it may bleed off the bottom or a band's edge. Claude Slides, Canva and PowerPoint get it as one

@@ -8,15 +8,12 @@
 <!--
   Ekko link image · 1200×627 (LinkedIn link / Facebook link share; adapt to 1280×720 for YouTube / Zalo cover)
   Layout R4 "Editorial product hero" (references/reference-layouts.md): quiet grey-100 canvas, wordmark top-left, a 2-line
-  headline with one italic phrase, one short paragraph, a text link, and ONE oversized real app screen in an Ekko phone,
-  tilted 15° (the maximum) and cropped by the right and bottom edges so it reads as "too big for the frame".
-  Shipping: copy tokens + fonts, logos, icons/_sprite.svg, mockup.css, frame and screens; fix the paths.
+  headline with one italic phrase, one short paragraph, a text link, and the 3D phone pair (two real
+  screens) so large that the right and bottom edges crop it so it reads as "too big for the frame".
+  Shipping: copy tokens + fonts, logos, icons/_sprite.svg, and the 3D pair PNG; fix the paths.
   Export:  python3 ../../scripts/render.py editorial-hero-1200x627.html link.png
 -->
 <link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
-<link rel="stylesheet" href="../../../ekko-app-mockup/assets/templates/mockup.css">
-<script src="../../../ekko-app-mockup/assets/screens/screens.js"></script>
-<script src="../../../ekko-app-mockup/assets/screens/real-screen.js"></script>
 <style>
   :root { --w: 1200px; --h: 627px; --m: 64px; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,7 +41,7 @@
   .copy p { margin-top: 24px; width: 470px; font-size: 30px; line-height: 40px; font-weight: 300; color: var(--grey-700); }
   .link { position: absolute; left: var(--m); bottom: var(--m); display: inline-flex; align-items: center; gap: 12px; font-size: 30px; line-height: 38px; font-weight: 500; color: var(--payday-blue-500); }
   .link svg { width: 32px; height: 32px; }
-  .device { z-index: 1; }
+  .phones-3d { position: absolute; z-index: 1; height: auto; }
 </style>
 </head>
 <body>
@@ -56,12 +53,8 @@
       <p>Lương, ngày công và khấu trừ mỗi kỳ, xem ngay trên app.</p>
     </div>
     <span class="link">Tìm hiểu thêm <svg class="" viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-arrow-right-02"/></svg></span>
-    <div class="device " style="--s:1.02; left:700px; top:40px">
-      <div class="phone"><div class="body" style="--rz:-15deg">
-        <div class="screen" data-real="phieu-luong/history--1-217037" aria-label="Màn hình chi tiết phiếu lương"></div>
-        <img class="frame" src="../../../ekko-app-mockup/assets/frames/phone-black.webp" alt="">
-      </div></div>
-    </div>
+    <!-- 3D phone pair from ekko-app-mockup (mockups-3d/, made with scripts/compose_3d.py; real screens only) -->
+    <img class="phones-3d" src="../../../ekko-app-mockup/assets/mockups-3d/phones-fan-phieu-luong.png" alt="Ekko trên hai điện thoại: danh sách phiếu lương và chi tiết phiếu lương" style="left:620px; top:24px; width:700px">
     <div class="guide"></div>
   </section>
 </main>

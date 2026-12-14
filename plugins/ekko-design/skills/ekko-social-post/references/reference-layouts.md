@@ -72,8 +72,8 @@ sits **in front of** the phones and cuts them off, which reads as depth and keep
 **Ekko version** (`app-launch-1080x1350.html`):
 - White → `payday-blue-50` gradient. Symbol (64) + Payday Blue label pill top-left. Headline 96/112 Black with a Payday
   Blue italic phrase, one 36/48 Light line below it (max 2 lines, width 400 so it stays clear of the phones).
-- Two real screens in black Ekko phones (`ekko-app-mockup`): back phone `--s .74`, rotate −7°, front phone `--s .84`,
-  rotate 6°. Both run under the band.
+- The 3D phone pair (`ekko-app-mockup/assets/mockups-3d/`, fan layout: home + thanh toán), 940 wide at
+  left 250, top 400, so the right phone bleeds off the right edge. Both phones run under the band.
 - Band: full width, 280 high, Payday Blue. "Tải app *Ekko*" 60/72 + one 30px line, and **one** QR (200, white card
   r24, 24 quiet zone) on the right. One QR is enough: it can link to a page that picks the right store.
 - The QR is a placeholder in the template. Put the real one in and test-scan the PNG from a phone screen.
@@ -86,8 +86,8 @@ so the whole post reads in 3 seconds.
 
 **Ekko version** (`bento-1080x1080.html`):
 - Inside the 64 margin: columns 618 + 24 + 310, rows 301 / 302 / 301, gap 24, tile radius 40, padding 40.
-- Hero tile (Payday Blue, spans 2 rows): symbol, headline 72/84 with a Lime italic phrase, a real app screen in an Ekko
-  phone cropped by the tile's bottom and right edges, white CTA pill bottom-left.
+- Hero tile (Payday Blue, spans 2 rows): symbol, headline 72/84 with a Lime italic phrase, the 3D phone pair (lean layout:
+  yêu cầu + xác nhận, 440 wide) cropped by the tile's bottom and right edges, white CTA pill bottom-left.
 - Three feature tiles: `payday-blue-50`, Midnight, Lime. Each has an 88px icon badge and a 40/48 title of 2 lines.
 - Wide tile: **one** number (220 Light, Payday Blue) + a 56/66 label with an italic phrase. The number must be true and
   sourced; "4 tiện ích" counts the four app features shown.
@@ -105,8 +105,8 @@ colour blurs. One idea, one object.
 - Headline 96/112 with the **last line** as the Newsreader italic phrase (Payday Blue). Wordmark (200) top-right,
   aligned to the headline's first line. This is the one layout where the wordmark goes top-right; the rest of the
   frame is the object.
-- The object: one real app screen in an Ekko phone (`--s .98`, rotate −9°). It could also be a product shot or a
-  glass icon. It stands on a **Jade pedestal**: a full-width `jade-200` block, 150 high, with a 44px `jade-100` top face.
+- The object: the 3D phone pair (lean layout: tiền điện + thanh toán thành công, 900 wide). It could also be a
+  product shot or a glass icon. It stands on a **Jade pedestal**: a full-width `jade-200` block, 150 high, with a 44px `jade-100` top face.
 - One topic pill (Lime + Midnight, icon + label) overlapping the object's left edge; one K-Wave mark behind the
   object, like the flag in the reference.
 
@@ -118,8 +118,7 @@ paragraph, and one product so large that the frame crops it on two sides.
 **Ekko version** (`editorial-hero-1200x627.html`):
 - `grey-100` canvas. Wordmark (height 48) top-left. Headline 72/84 Midnight with a Payday Blue italic second line; a
   30/40 Light paragraph (2 lines, width 470); a Payday Blue text link with an arrow at the bottom.
-- One real app screen in an Ekko phone at `--s 1.02`, rotated −15° (the maximum), cropped by the right and bottom
-  edges. The crop is the point: the screen feels close, like a hand holding it.
+- The 3D phone pair (fan layout: phiếu lương list + detail), 700 wide, cropped by the right and bottom edges. The crop is the point: the screen feels close, like a hand holding it.
 - For 1280×720 (YouTube, Zalo cover) keep the same proportions; on YouTube keep the bottom-right 240×100 clear.
 
 ## R5 · Holiday mosaic

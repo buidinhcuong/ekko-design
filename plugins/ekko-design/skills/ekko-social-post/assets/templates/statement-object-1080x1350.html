@@ -8,16 +8,13 @@
 <!--
   Ekko social post · 1080×1350 (feed 4:5)
   Layout R3 "Statement + hero object" (references/reference-layouts.md): a 3-line headline top-left whose last line is the
-  Newsreader italic phrase, the wordmark top-right, ONE big object (here a real app screen in an Ekko phone) standing on a
+  Newsreader italic phrase, the wordmark top-right, ONE big object (here the 3D phone pair with two real screens) standing on a
   Jade pedestal, soft blurred tint blobs behind, one topic pill. White canvas, Payday Blue accent.
   The object can also be a product shot or a glass icon (Figma, Brand Identity page). Tilt ≤ 15°.
-  Shipping: copy tokens + fonts, logos, icons/_sprite.svg, kwave.js, mockup.css, frame and screens; fix the paths.
+  Shipping: copy tokens + fonts, logos, icons/_sprite.svg, kwave.js and the 3D pair PNG; fix the paths.
   Export:  python3 ../../scripts/render.py statement-object-1080x1350.html post.png
 -->
 <link rel="stylesheet" href="../../../ekko-design-system/assets/tokens/ekko-tokens.css">
-<link rel="stylesheet" href="../../../ekko-app-mockup/assets/templates/mockup.css">
-<script src="../../../ekko-app-mockup/assets/screens/screens.js"></script>
-<script src="../../../ekko-app-mockup/assets/screens/real-screen.js"></script>
 <script src="../../../ekko-design-system/assets/k-wave/lines/kwave.js"></script>
 <style>
   :root { --w: 1080px; --h: 1350px; --m: 64px; }
@@ -50,8 +47,8 @@
   /* the pedestal: a Jade block the object stands on (front face + lighter top face) */
   .stand { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: var(--jade-200); z-index: 2; }
   .stand::before { content: ""; position: absolute; left: 0; right: 0; top: -44px; height: 44px; background: var(--jade-100); }
-  .device { z-index: 1; }
   svg[data-kw] { position: absolute; z-index: 0; }
+  .phones-3d { position: absolute; z-index: 1; height: auto; }
 </style>
 </head>
 <body>
@@ -64,12 +61,8 @@
       <h1 class="headline">Trả tiền điện<br>mà không phải<br><span class="em">chờ lương</span></h1>
       <img class="wordmark" src="../../../ekko-design-system/assets/logos/ekko-primary-payday-blue.svg" alt="ekko">
     </header>
-    <div class="device " style="--s:0.98; left:320px; top:560px">
-      <div class="phone"><div class="body" style="--rz:-9deg">
-        <div class="screen" data-real="thanh-toan/thanh-toan--2-297793" aria-label="Màn hình thanh toán hoá đơn"></div>
-        <img class="frame" src="../../../ekko-app-mockup/assets/frames/phone-black.webp" alt="">
-      </div></div>
-    </div>
+    <!-- 3D phone pair from ekko-app-mockup (mockups-3d/, made with scripts/compose_3d.py; real screens only) -->
+    <img class="phones-3d" src="../../../ekko-app-mockup/assets/mockups-3d/phones-lean-tien-dien-thanh-cong.png" alt="Ekko trên hai điện thoại: xác nhận thanh toán tiền điện và thanh toán thành công" style="left:130px; top:420px; width:900px">
     <span class="pill" style="left:64px; top:760px"><svg class="" viewBox="0 0 24 24"><use href="../../../ekko-design-system/assets/icons/_sprite.svg#i-wallet-01"/></svg>Thanh toán hoá đơn</span>
     <div class="stand"></div>
     <div class="guide"></div>
