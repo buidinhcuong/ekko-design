@@ -59,7 +59,7 @@ Show flows in the order a user goes through them (left → right, back → front
   stays pinned at the top in every case: `real-screen.js` puts it over the screen's own bar (47 pt on 390-pt frames,
   59 on 402-pt ones; `bar` in `screens.js`), with white glyphs on dark screens (`dark`).
 - In Figma, Slides or Keynote, place the WebP under the frame PNG (frame at 448 × 914) at x 22, y 19, 404 × 876 (cover), radius 52,
-  then add the status bar on top (SKILL.md, route C).
+  then add the status bar on top (SKILL.md, route D).
 - The composer (`mockup-composer.html`) starts with two real screens; drop the WebPs from `assets/screens/` into it.
 
 ## Changing the fee (the only allowed edit)

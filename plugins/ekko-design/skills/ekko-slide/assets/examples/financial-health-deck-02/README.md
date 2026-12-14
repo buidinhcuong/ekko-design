@@ -27,7 +27,7 @@ CSS: `../../templates/editorial-grid.css` (loaded after `slide-layouts.css`).
 
 | # | Slide | Layout | What it shows / technique |
 |---|---|---|---|
-| 1 | Cover | E14 | Payday Blue band with the app mockup; *Financial Health Package* at 150 px across the slide |
+| 1 | Cover | E14 | Payday Blue band with the 3D phone pair (home + salary advance success); *Financial Health Package* at 150 px across the slide |
 | 2 | Vision | E01 | SDG logos, two photo cells, a statement and the display word *Vision* |
 | 3 | Recognition | E09 | Media logos and quotes top-left, a press quote top-right, clients/awards/investors bottom-right, *Trusted.* |
 | 4 | UNICEF case | E10 | Text column with the UNICEF logo; the publication fills the right cell |
@@ -48,7 +48,7 @@ CSS: `../../templates/editorial-grid.css` (loaded after `slide-layouts.css`).
 | 19 | Online courses | E05 | Two phones in a White cell, **mascot** (reading) beside the title, course points |
 | 20 | Workshops | E02 | Workshop photo, *90’* figure, points, client logo cell |
 | 21 | Section 03 | E04 · on-blue | *HR digital transformation* |
-| 22 | HR tools | E10 | Title column with a ruled list of tools; two phones in the big cell |
+| 22 | HR tools | E10 | Title column with a ruled list of tools; the 3D phone pair (meal ordering + notice) in the big cell |
 | 23 | Roll-out | E12 | Heading band, three photo columns with stage checklists |
 | 24 | Security | E01 | Two photo cells, *Security & data protection*, three facts |
 | 25 | Together | E14 | Full-width office photo, closing quote centred below |

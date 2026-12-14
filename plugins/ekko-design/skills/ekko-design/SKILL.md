@@ -68,6 +68,8 @@ the task. Asset paths inside a skill are relative to that skill's folder.
   editor, and text that mixes two fonts or sizes kept in one text box.
 - **Product screens are real**: the employee app in Ekko phone frames, the HR portal (for client companies' HR) in
   the MacBook frame, both from `ekko-app-mockup` (`real-screens.md`, `desktop-hr-portal.md`). Never draw UI.
+  Deck covers and big hero pictures use the photoreal 3D phone pair with real screens (`phones-3d.md`,
+  ready PNGs in `ekko-app-mockup/assets/mockups-3d/`).
 - **Colour restraint and the mascot** apply everywhere: at most three brand colours on one slide, post or screen
   (background included, two is the norm), neutral cards, charts in one hue; the mascot stickers
   (`ekko-design-system/references/mascot.md`) only in fitting spots, one per slide or image, 2–4 per deck.

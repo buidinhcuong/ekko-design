@@ -89,7 +89,12 @@ in `references/editorial-grid.md` §4; the colour, mascot, real-screen and HR-po
 - Put a section divider (`L-section-number`) every 4–7 slides.
 - Use one cover and one closer (`L-closing-framed`). Pick the cover from `L-cover-mega`, `L-cover-split`,
   `L-cover-frame`, `L-cover-panel` or `L-cover-band`, and show the app or a mockup on it, not a stock photo. When the
-  user hasn't chosen a cover style, it's worth offering 2–3 of these as options.
+  user hasn't chosen a cover style, it's worth offering 2–3 of these as options. (Deck 02 covers use E14.)
+- **Cover picture: the 3D phone pair.** By default the cover shows two real screens in the photoreal 3D phones from
+  `ekko-app-mockup` (`references/phones-3d.md`): the ready `assets/mockups-3d/phones-fan-home-ung-luong-thanh-cong.png`
+  (home with the limit + salary advance success), or another pair made with `scripts/compose_3d.py`. Both example
+  decks do this. The same pair can be the hero picture of 1–2 more slides (a product moment, built-in tools), never
+  on a slide that already has other phones, and not for step-by-step flows (those keep the flat Ekko frames).
 
 For a typical B2B deck, follow the example deck's flow: cover → vision → proof → clients → benefits → section per
 product (how it works, app, portal, integration, pricing) → roll-out → security → closing quote → numbers → contact.
@@ -143,6 +148,8 @@ product (how it works, app, portal, integration, pricing) → roll-out → secur
      `ekko-app-mockup/assets/screens/` (index: `ekko-app-mockup/references/real-screens.md`) or a screenshot the user
      gave you, never an old screenshot lying in a project folder. Render it with `real-screen.js` so it carries the
      Figma *Status Bar/Pro*, and match the captions to what the screen really shows. If no real screen fits, say so.
+     The 3D phone pair (`ekko-app-mockup/references/phones-3d.md`) follows the same rule: its PNGs are made from real
+     screens by `compose_3d.py`; place one as a single picture.
    - **HR portal on a laptop.** Slides about the employer side (HR portal, dashboard, reports, company and plan
      setup, reconciliation, integrations) show a real HR portal screen in the MacBook frame from `ekko-app-mockup`
      (`references/desktop-hr-portal.md`, ready pictures in `assets/desktop/mockups/`), never a phone and never a

@@ -17,7 +17,7 @@ app, website, dashboard, slide, pitch deck, poster, social post… Mọi màu, f
 | [`ekko-design-system`](plugins/ekko-design/skills/ekko-design-system/SKILL.md) | Bất kỳ thiết kế nào cho Ekko: UI app/web (HTML, React, Tailwind, Flutter, Figma) và truyền thông brand (poster, social, email…). **Nền tảng**, các skill khác lấy token từ đây |
 | [`ekko-slide`](plugins/ekko-design/skills/ekko-slide/SKILL.md) | Slide & bài thuyết trình 1920×1080: pitch deck, deck bán hàng, proposal, báo cáo. Slide master, 2 kiểu deck (Deck 01: 27 layout editorial; Deck 02: 14 layout lưới editorial), template HTML, xuất PDF, **deck mẫu 27 slide cho mỗi kiểu**. Luôn hỏi chọn Deck 01 hay Deck 02 trước |
 | [`ekko-social-post`](plugins/ekko-design/skills/ekko-social-post/SKILL.md) | Bài đăng social: Facebook, Instagram, LinkedIn, TikTok, Zalo, YouTube thumbnail, story, carousel, banner, ảnh bìa |
-| [`ekko-app-mockup`](plugins/ekko-design/skills/ekko-app-mockup/SKILL.md) | Đặt màn hình app Ekko vào khung điện thoại cho slide, social, landing page, ảnh App Store / Google Play |
+| [`ekko-app-mockup`](plugins/ekko-design/skills/ekko-app-mockup/SKILL.md) | Đặt màn hình app Ekko vào khung điện thoại cho slide, social, landing page, ảnh App Store / Google Play. Cặp điện thoại 3D chân thực cho cover deck và ảnh minh hoạ lớn |
 | [`ekko-motion`](plugins/ekko-design/skills/ekko-motion/SKILL.md) | Chuyển động & video: hoạt ảnh UI, logo reveal, K-Wave động, video hướng dẫn, reel/TikTok (CSS, GSAP, Lottie, Rive, Remotion) |
 | [`ekko-ux-writing`](plugins/ekko-design/skills/ekko-ux-writing/SKILL.md) | Câu chữ trong app (Việt/Anh): nút, lỗi, thông báo, push/SMS, OTP, onboarding, thuật ngữ ứng lương, định dạng tiền & ngày |
 
@@ -61,7 +61,9 @@ Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
   trong đó 13 layout dựng lại từ ảnh tham khảo của team design: ra mắt app, bento, câu tuyên bố + vật thể,
   hero ngang, poster lễ dạng mosaic, ảnh người + tiêu đề, sóng thành icon, ảnh trong ô cửa sóng, câu tuyên bố trên
   dải sóng, tile chốt thương hiệu, poster ảnh + QR, chữ kèm hình khối, story chia đôi; kèm hướng dẫn lấy gì và không lấy gì từ ảnh tham khảo.
-- **`ekko-app-mockup`**: 4 khung điện thoại Ekko (Đen, Đỏ mận, Xanh, Bạc; có Dynamic Island), **179 màn hình thật**
+- **`ekko-app-mockup`**: 4 khung điện thoại Ekko (Đen, Đỏ mận, Xanh, Bạc; có Dynamic Island), **cặp điện thoại 3D**
+  (2 kiểu `fan` và `lean`, script `compose_3d.py` ghép màn hình thật vào, 3 ảnh PNG có sẵn trong `assets/mockups-3d/`,
+  dùng cho cover deck và ảnh minh hoạ lớn), **179 màn hình thật**
   (175 xuất từ file thiết kế *Ekko Screens.fig*, 4 màn hình thanh toán phí lấy từ ảnh chụp) kèm danh mục tra cứu. Mockup **chỉ dùng UI thật**: không vẽ, không thêm, không sửa UI;
   chỉ được đổi phí ứng lương (tổng thực nhận tính lại theo); không dùng màn hình có "Khoản phải trả". Mọi điện thoại
   luôn có **thanh status bar** ở đầu màn hình (Status Bar/Pro trong Figma Ekko UI: 9:41, Dynamic Island), kể cả khi

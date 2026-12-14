@@ -1,6 +1,6 @@
 ---
 name: ekko-app-mockup
-description: Present Ekko product screens in device frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 179 real app screens (Ekko Screens.fig) with an index, plus the HR portal for client companies (3 real web screens in a MacBook frame). Mockups may only show these real screens (never invented or edited UI; only the salary-advance fee and net amount may change). Covers placing screens (never stretched, the iOS status bar on every phone), composition recipes (single, duo, trio, tilted, a floating crop, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export. Ships 4 Ekko phone frames, a laptop frame, a composer and slide/social/store templates. Use it for any "mockup", "khung điện thoại", "ảnh màn hình app", "ảnh App Store", "HR portal", "laptop", "dashboard" or product shot for Ekko. Use with ekko-design-system for tokens, logo and K-Wave.
+description: Present Ekko product screens in device frames for slides, social, landing pages and App Store / Google Play screenshots. Ships 179 real app screens (Ekko Screens.fig) with an index, plus the HR portal for client companies (3 real web screens in a MacBook frame). Mockups may only show these real screens (never invented or edited UI; only the salary-advance fee and net amount may change). Covers placing screens (never stretched, the iOS status bar on every phone), composition recipes (single, duo, trio, tilted, a floating crop, K-Wave backgrounds, headline + logo by brand rules), store sizes and caption series, and PNG export. Ships 4 Ekko phone frames, a photoreal 3D phone pair for covers and hero pictures (two layouts, a script that warps real screens into them, ready PNGs), a laptop frame, a composer and slide/social/store templates. Use it for any "mockup", "khung điện thoại", "ảnh màn hình app", "ảnh App Store", "HR portal", "laptop", "dashboard" or product shot for Ekko. Use with ekko-design-system for tokens, logo and K-Wave.
 ---
 
 # Ekko App Mockup
@@ -27,6 +27,7 @@ store rules. It never adds new colors.
 | A different salary-advance fee on a screen | `screen-content.md` › Changing the fee | `ung-luong-co-phi/…` + `data-money` in `real-screen.js` |
 | A screenshot the user gives you | `screen-content.md` | `.screen > img` |
 | The **HR portal** (the web app client companies' HR uses): dashboard, reports, company setup, on a laptop | `references/desktop-hr-portal.md` | `assets/desktop/mockups/…png` (ready) or `.laptop` in `mockup.css` |
+| A **deck cover** or a big hero picture: two phones in photoreal 3D | `references/phones-3d.md` | `assets/mockups-3d/…png` (ready) or `scripts/compose_3d.py` |
 
 ## Step 2: Follow the non-negotiables
 
@@ -44,6 +45,9 @@ store rules. It never adds new colors.
 1. **Use the Ekko phone frames only** (`assets/frames/phone-<finish>.png|.webp`): the 4 frames Ekko chose, in
    `black`, `burgundy`, `blue` and `silver`, with a Dynamic Island. Don't swap in other device images or
    mockup-site frames, and don't recolour, redraw or crop the frames.
+   **The one other device picture:** the photoreal **3D phone pair** (`assets/frames/3d/`, `phones-3d.md`), for
+   deck covers and big hero pictures (a slide's product moment, a landing or social hero). One pair per layout,
+   as the hero, with real screens put in by `scripts/compose_3d.py`. Not for store screenshots or multi-step flows.
 1b. **Phones for the employee app, the laptop for the HR portal.** Anything about what HR or the client
    company does (dashboard, reports, employee lists, company and advance-plan setup, integrations, roll-out for HR)
    shows the real HR portal screens in the MacBook frame (`assets/desktop/`, `desktop-hr-portal.md`). Never put
@@ -108,7 +112,16 @@ Load `../screens/screens.js` and `../screens/real-screen.js` on the page; they f
 user goes in as `<div class="screen" data-shot="shot.png"></div>`, which gets the same status bar.
 (`data-statusbar="dark|light"` forces the glyph colour.)
 
-**C. Figma / Slides / Keynote / Canva.** Place `assets/frames/phone-<finish>.png` (980 × 2000 px) on top of a real
+**C. The 3D phone pair (covers, hero pictures).** Use a ready PNG from `assets/mockups-3d/`, or make one:
+
+```bash
+python3 scripts/compose_3d.py fan --left home/home-49--1-102625 --right ung-luong-co-phi/ung-luong--2-302313 -o cover.png
+```
+
+`fan` puts the right phone in front, `lean` the left one; choose screens whose hidden part doesn't matter
+(`references/phones-3d.md`). Place the PNG as one picture. Needs `numpy` and `opencv-python`.
+
+**D. Figma / Slides / Keynote / Canva.** Place `assets/frames/phone-<finish>.png` (980 × 2000 px) on top of a real
 screen (`assets/screens/…webp`). With the frame at 448 × 914, the screen box is x 22, y 19, 404 × 876, corner
 radius 52. Bottom to top:
 1. the screen, 404 units wide, moved down so its own status bar sits under the new one (390-pt screens: y 29.6;
@@ -131,7 +144,7 @@ and fix the paths. Each template says so in a comment.
 
 ## Step 4: Check before you deliver
 
-- [ ] Frame is an Ekko frame from `assets/frames/`; one finish for the whole layout/series
+- [ ] Frame is an Ekko frame from `assets/frames/` (or the 3D pair, as the one hero of a cover or hero picture); one finish for the whole layout/series
 - [ ] Screens are cover-fitted, not stretched; corners clipped cleanly by the frame
 - [ ] HR portal content is shown on the laptop with a real portal screen; app content on phones
 - [ ] Every phone shows the Status Bar/Pro (9:41, Dynamic Island) on top, with no second bar peeking out under it
@@ -156,6 +169,7 @@ references/
   real-screens.md                 GENERATED index of the 179 real screens (flow, what it shows, flags, money)
   screen-content.md               real-UI rule, choosing/cropping screens, changing the fee
   desktop-hr-portal.md            HR portal screens on a laptop: when to use, the 3 screens, geometry, flags
+  phones-3d.md                    3D phone pair for covers and heroes: the 2 layouts, what gets hidden, ready PNGs, script
 assets/
   screens/<flow>/<name>--<id>.webp  179 real app screens, 3x lossless WebP (Ekko Screens.fig; 4 from screenshots, flag low-res)
   screens/catalog.json            source list: Figma node id, flow, title, flags, money fields
@@ -168,6 +182,8 @@ assets/
   desktop/hr-portal/*.png         3 real HR portal screens (dashboard, báo cáo theo nhân viên, thông tin công ty) + browser-bar.png
   desktop/mockups/laptop-hr-portal-*.png  the same 3 screens ready-made in the laptop (1568×951, transparent)
   frames/status-bar-pro[-dark].svg  iOS status bar from the Ekko UI Figma (Status Bar/Pro, 402×59): on top of every phone
+  frames/3d/phones-fan.webp, phones-lean.webp  photoreal 3D phone pairs (transparent, blank screens) + phones-3d.json (screen corners)
+  mockups-3d/phones-*.png         3 ready 3D pairs with real screens (cover: home + ứng lương thành công; đặt đồ ăn + thông báo; yêu cầu + xác nhận)
   templates/mockup-composer.html  drag-and-drop composer → PNG (canvas)
   templates/slide-product-screens.html  1920×1080 product slide (archetype 7)
   templates/social-post.html      1080×1350 social post, tilted phone
@@ -177,5 +193,6 @@ assets/
 scripts/
   render.py                       HTML → PNG/JPG at exact size and 2× via headless Chrome (stdlib only)
   build_frames.py                 checks the frame images and rebuilds frames.js
+  compose_3d.py                   puts 2 real screens (or screenshots) into a 3D phone pair → transparent PNG; --measure after replacing a picture
   import_screens.py               imports a new Figma export of Ekko Screens.fig (WebP, measure money fields, index)
 ```

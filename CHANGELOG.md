@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.16.0 (2026-12-14)
+
+- **3D phone pair for covers and hero pictures.** `ekko-app-mockup` adds two photoreal pictures of a pair of phones
+  (`assets/frames/3d/phones-fan.webp`, `phones-lean.webp`, transparent) chosen by the design team, and
+  `scripts/compose_3d.py`, which puts two real screens (or a user's screenshot) into them: each screen is rendered
+  flat through `real-screen.js` (Status Bar/Pro, `data-money`), its drawn island painted out, then warped into the
+  phone's screen with a perspective transform, kept under the phone in front and the phone's own island, and lit with
+  the photo's screen shading. Screen corners are measured from the bezel into `phones-3d.json` (`--measure`).
+  Three ready PNGs in `assets/mockups-3d/`: home + ứng lương thành công (cover), đặt đồ ăn + thông báo,
+  yêu cầu + xác nhận. New `references/phones-3d.md`: which phone is the hero, what gets hidden, how to use it.
+  Rule 1 now allows this pair (one per layout, as the hero; not for store screenshots or step-by-step flows).
+- **Example decks:** the cover of Deck 01 and Deck 02 and slide 22 (built-in HR tools) use the 3D pair. The old
+  `cover-mockup.png` and slide 22's two flat screens are removed. Previews, overviews and `deck-choices.jpg` updated.
+- `ekko-slide`: the cover shows the 3D pair by default; the pair may be the hero of 1–2 more slides. Router updated.
+
 ## 1.15.0 (2026-12-08)
 
 - **Two deck styles, chosen first.** The Financial Health example deck is now **Deck 01** (Ekko editorial:

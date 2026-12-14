@@ -30,7 +30,7 @@ the skill folder.
 
 | # | Layout (`.L-…`) | Background | What it shows / technique |
 |---|---|---|---|
-| 1 | cover-mega | midnight | App mockup instead of a photo; loop-cascade K-Wave behind the phones |
+| 1 | cover-mega | midnight | 3D phone pair (home with the limit + salary advance success, `ekko-app-mockup` `mockups-3d/`) instead of a photo; loop-cascade K-Wave behind the phones |
 | 2 | intro-statement | white | Big statement, with a 6-photo strip as the `.a-list` (`.strip`) |
 | 3 | index-cells | paper | Logos grouped as media / clients / awards / investors, with quotes underneath |
 | 4 | editorial | white | Case study: photo plus a framed publication page |
@@ -51,7 +51,7 @@ the skill folder.
 | 19 | split-media `.bottom` | white | Two phones on a neutral card; **mascot** (reading a finance book) above the title |
 | 20 | bento | white | Workshops: neutral title and KPI tiles, one Payday Blue tile, photos, logo tile |
 | 21 | section-number | blue | Section 3: zigzag-loops background wave |
-| 22 | split-media `.flip.bottom` | white | Two phones on a neutral card, numbered list |
+| 22 | split-media `.flip.bottom` | white | 3D phone pair (home with meal ordering + company notice) on a neutral card, numbered list |
 | 23 | timeline | white | 3 roll-out stages with photos and checklists |
 | 24 | image-band | white | Full-width photo band, with 3 security facts below |
 | 25 | quote-photo | blue | Closing quote with photo; meander background wave |
