@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.18.2 (2026-12-22)
+
+- Deck 01, slide 19: the closing line is 24 px, so it fits on two lines instead of touching the bottom edge. Preview and
+  overview rebuilt.
+
 ## 1.18.1 (2026-12-22)
 
 - **Example decks: the last old app screens are replaced** (Deck 01 and Deck 02, previews and overviews included).
