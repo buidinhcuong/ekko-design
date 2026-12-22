@@ -72,7 +72,7 @@ Logo at (114, 190), 300 wide · headline at x 114, y 420 · subline at y 820 · 
 
 ## Workflow
 
-1. Pick the screens from `real-screens.md` (real app screens from Ekko Screens.fig, 3×). Never build or draw a
+1. Pick the screens from `real-screens.md` (real app screens from the Figma page UI Version 2.0, 3×). Never build or draw a
    screen. Apply `screen-content.md` (no `lorem` / `company:` screens, nothing with "Khoản phải trả").
 2. Put each screen in `app-store-screenshot.html` (edit the `SCREENS` map of `data-real` files).
 3. Render every size from the one design (it scales uniformly, never stretches):

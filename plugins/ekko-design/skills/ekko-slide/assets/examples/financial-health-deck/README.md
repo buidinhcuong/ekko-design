@@ -87,6 +87,6 @@ These classes are specific to this deck. Promote one into `slide-layouts.css` wh
   `real-screens.md`), rendered with `real-screen.js` so it carries the Figma *Status Bar/Pro*, saved as
   `assets/screens/<name>.png` at 603 × 1311. Never put an app screenshot into a deck that isn't in that library.
   Exception: slide 19's two *Học tập* (learning) screens, which the library doesn't have yet; replace them once
-  they are exported from *Ekko Screens.fig*.
+  they are exported from the Figma page *UI Version 2.0*.
 - Slide 13's phone shows 6.000.000đ granted after 12 working days, while the worked example in the text uses
   200.000đ/day. Update one of the two if you reuse that slide.

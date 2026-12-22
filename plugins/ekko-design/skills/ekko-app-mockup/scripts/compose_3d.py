@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Put two real Ekko screens into the 3D phone pair (assets/frames/3d/) and save one transparent PNG.
 
-  python3 scripts/compose_3d.py fan  --left home/home-49--1-102625 --right ung-luong-co-phi/ung-luong--2-302313 -o cover.png
-  python3 scripts/compose_3d.py lean --left ung-luong-co-phi/ung-luong--2-302287 --right ung-luong-co-phi/ung-luong--2-302302 \\
+  python3 scripts/compose_3d.py fan  --left home/home-49--21692-90086 --right ung-luong/ung-luong--20960-52697 -o cover.png
+  python3 scripts/compose_3d.py lean --left ung-luong/ung-luong--16448-65450 --right ung-luong/ung-luong--15664-56721 \\
           --money-right '{"fee":"10.000đ","net":"990.000đ"}' -o pair.png
-  python3 scripts/compose_3d.py fan --left-shot my-shot.png --right home/home-49--1-102625 -o out.png   # a user's screenshot
+  python3 scripts/compose_3d.py fan --left-shot my-shot.png --right home/home-49--21692-90086 -o out.png   # a user's screenshot
   python3 scripts/compose_3d.py --measure        # re-measure the screen corners after replacing a frame picture
 
 Frames (see references/phones-3d.md):
@@ -188,7 +188,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("frame", nargs="?", choices=["fan", "lean"])
     for side in ("left", "right"):
-        p.add_argument(f"--{side}", help="real screen id, e.g. home/home-49--1-102625 (references/real-screens.md)")
+        p.add_argument(f"--{side}", help="real screen id, e.g. home/home-49--21692-90086 (references/real-screens.md)")
         p.add_argument(f"--{side}-shot", help="a screenshot the user gave, instead of a real screen id")
         p.add_argument(f"--money-{side}", help='data-money JSON for that screen, e.g. \'{"fee":"10.000đ","net":"990.000đ"}\'')
     p.add_argument("-o", "--out", default="phones-3d.png")

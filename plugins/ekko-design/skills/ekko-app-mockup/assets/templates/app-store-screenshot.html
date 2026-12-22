@@ -47,7 +47,7 @@
   </section>
   <section class="slide" data-n="3">
     <h1>Minh bạch<br><span class="em">từng khoản ứng</span></h1>
-    <p class="sub">Phí, khuyến mãi và số tiền thực nhận hiện rõ trước khi bạn xác nhận.</p>
+    <p class="sub">Phí và số tiền thực nhận hiện rõ trước khi bạn xác nhận.</p>
   </section>
 
   <!-- Phone: 988 wide, top 1230, bleeds off the bottom (same spot on every slide) -->
@@ -60,7 +60,7 @@
 </main>
 <script>
   // Slide n → caption + real screen (files from references/real-screens.md).
-  const SCREENS = { 1: 'home/home-49--1-102625', 2: 'ung-luong/ung-luong--1-103556', 3: 'ung-luong/ung-luong--1-103581' };
+  const SCREENS = { 1: 'home/home-49--21692-90086', 2: 'ung-luong/ung-luong--16448-65450', 3: 'ung-luong/ung-luong--15664-56721' };
   const n = String(parseInt((location.hash || '#1').slice(1), 10) || 1);
   document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.dataset.n === n));
   document.getElementById('screen').dataset.real = SCREENS[n] || SCREENS[1];   // real-screen.js fills it on load

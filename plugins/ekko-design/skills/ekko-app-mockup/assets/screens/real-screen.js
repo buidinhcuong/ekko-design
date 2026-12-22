@@ -1,8 +1,8 @@
-/* Ekko real screens: put the real app screens (exported from "Ekko Screens.fig") into a phone frame or a crop.
+/* Ekko real screens: put the real app screens (exported from the Figma file "Ekko - User Interface", page UI Version 2.0) into a phone frame or a crop.
    Load after screens.js:  <script src="../screens/screens.js"></script><script src="../screens/real-screen.js"></script>
 
    1. A whole screen inside the phone frame (mockup.css):
-        <div class="screen" data-real="ung-luong/ung-luong--1-103581"></div>
+        <div class="screen" data-real="ung-luong/ung-luong--15664-56721"></div>
       Optional: data-align="top|center|bottom" for tall screens (default top).
       Every phone screen gets the iOS status bar from the Ekko UI Figma file (Status Bar/Pro: 9:41, Dynamic Island,
       ../frames/status-bar-pro.svg) pinned at the top, also when a tall screen shows its middle or bottom. The
@@ -14,14 +14,14 @@
         <div class="screen" data-shot="my-screenshot.png"></div>
 
    2. Change the salary-advance amounts (the ONLY allowed edit, see references/screen-content.md):
-        <div class="screen" data-real="ung-luong/ung-luong--1-103581"
-             data-money='{"fee_original":"15.000đ","fee":"15.000đ","net":"985.000đ"}'></div>
+        <div class="screen" data-real="ung-luong/ung-luong--15664-56721"
+             data-money='{"fee":"15.000đ","net":"985.000đ"}'></div>
       Keys a screen supports are listed in screens.js / references/real-screens.md (flag "money"):
       amount, fee_original (struck-through fee before a promotion), fee, net (Tổng thực nhận).
       Unlisted keys keep the exported pixels. The new value is drawn in the screen's own font, size and colour.
 
    3. A floating callout cut from a real screen (instead of drawing a new card):
-        <div class="float-crop" data-real="home/home-43--1-102571" data-crop="20,96,350,220" style="--s:1.25; left:900px; top:500px"></div>
+        <div class="float-crop" data-real="home/home-43--17671-45667" data-crop="20,140,362,230" style="--s:1.25; left:900px; top:500px"></div>
       data-crop = x,y,w,h in screen points. Optional data-radius (pt, default 24).
 
    Everything is pixels from the export; nothing here draws UI. */
@@ -86,9 +86,9 @@
 
   const SB = { w: 402, h: 59 };       // Status Bar/Pro in the Figma file (node 1545:3271)
 
-  // Height in pt of a screenshot's own status bar, from its width: 44 on 375-pt iPhones, 47 on 390-pt ones (the
-  // Ekko Screens.fig frames), 59 on newer iPhones (393–440 pt, already the Pro bar)
-  const ownBar = pt => pt <= 376 ? 44 : pt <= 391 ? 47 : SB.h;
+  // Height in pt of a screenshot's own status bar, from its width: 44 on 375-pt iPhones, 47 on 390-pt ones,
+  // 62 on 402-pt (the Ekko UI Version 2.0 frames) and 440-pt ones, 59 on the other newer iPhones (393–430 pt)
+  const ownBar = pt => pt <= 376 ? 44 : pt <= 391 ? 47 : Math.abs(pt - 402) < 2 || pt >= 439 ? 62 : 59;
 
   function place(node, src, w, h, bar, mode, money) {
     const box = { w: node.offsetWidth || HOLE.w, h: node.offsetHeight || HOLE.h };  // the .screen box (404×876 in mockup.css)

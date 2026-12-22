@@ -27,12 +27,12 @@ replacing a picture, run `python3 scripts/compose_3d.py --measure` and check a c
 
 | File | Left | Right | Use for |
 |---|---|---|---|
-| `phones-fan-home-ung-luong-thanh-cong.png` | Home, limit 3.000.000đ (`home/home-49--1-102625`) | Ứng lương thành công (`ung-luong-co-phi/ung-luong--2-302313`) | **Deck cover**, "salary advance in seconds" |
-| `phones-fan-dat-do-an-thong-bao.png` | Home with Đặt đồ ăn (`home/home-50--1-102667`) | Company notice (`thong-bao/history--1-183883`) | HR tools: internal communication, meal ordering |
-| `phones-lean-yeu-cau-xac-nhan.png` | Yêu cầu ứng lương, 1.000.000đ (`ung-luong-co-phi/ung-luong--2-302287`) | Xác nhận yêu cầu (`ung-luong-co-phi/ung-luong--2-302302`) | How an advance works, request and confirm |
-| `phones-fan-home-thanh-toan.png` | Home with Thanh toán (`thanh-toan/home-52--2-298661`) | Bill payment hub (`thanh-toan/thanh-toan--2-297793`) | Bill payment launch |
+| `phones-fan-home-ung-luong-thanh-cong.png` | Home, limit 3.000.000đ (`home/home-49--21692-90086`) | Ứng lương thành công (`ung-luong/ung-luong--20960-52697`) | **Deck cover**, "salary advance in seconds" |
+| `phones-fan-dat-do-an-thong-bao.png` | Home with Đặt đồ ăn (`home/home-50--21952-55088`) | Company notice (`thong-bao/history--11778-84320`) | HR tools: internal communication, meal ordering |
+| `phones-lean-yeu-cau-xac-nhan.png` | Yêu cầu ứng lương, 1.000.000đ (`ung-luong/ung-luong--16448-65450`) | Xác nhận yêu cầu (`ung-luong/ung-luong--15664-56721`) | How an advance works, request and confirm |
+| `phones-fan-home-thanh-toan.png` | Home with Thanh toán (`home/home-49--21692-90086`) | Bill payment hub (`thanh-toan/thanh-toan--2-297793`) | Bill payment launch |
 | `phones-lean-tien-dien-thanh-cong.png` | Tiền điện, xác nhận (`thanh-toan/thanh-toan--2-298143`) | Thanh toán thành công (`thanh-toan/thanh-toan--2-298449`) | Pay electricity before payday |
-| `phones-fan-phieu-luong.png` | Payslips by month (`phieu-luong/history--1-217019`) | Payslip detail (`phieu-luong/history--1-217037`) | Payslip on the phone |
+| `phones-fan-phieu-luong.png` | Payslips by month (`phieu-luong/history--11816-46651`) | Payslip detail (`phieu-luong/history--11816-47998`) | Payslip on the phone |
 
 The example decks use the first one on the cover and the second on slide 22 (`ekko-slide/assets/examples/`). The
 social templates with phones (`ekko-social-post`: app launch, bento, statement + object, editorial hero) use the others.
@@ -40,10 +40,10 @@ social templates with phones (`ekko-social-post`: app launch, bento, statement +
 ## Make a new pair
 
 ```bash
-python3 scripts/compose_3d.py fan  --left home/home-49--1-102625 --right ung-luong-co-phi/ung-luong--2-302313 -o cover.png
-python3 scripts/compose_3d.py lean --left ung-luong-co-phi/ung-luong--2-302287 --right ung-luong-co-phi/ung-luong--2-302302 \
+python3 scripts/compose_3d.py fan  --left home/home-49--21692-90086 --right ung-luong/ung-luong--20960-52697 -o cover.png
+python3 scripts/compose_3d.py lean --left ung-luong/ung-luong--16448-65450 --right ung-luong/ung-luong--15664-56721 \
         --money-left '{"fee":"10.000đ","net":"990.000đ"}' -o pair.png     # the fee is the only allowed change
-python3 scripts/compose_3d.py fan --left home/home-49--1-102625 --right-shot shot.png -o out.png   # a user's screenshot
+python3 scripts/compose_3d.py fan --left home/home-49--21692-90086 --right-shot shot.png -o out.png   # a user's screenshot
 ```
 
 Needs Python 3 with `numpy` and `opencv-python`, and Chrome (it calls `render.py`). Each screen is rendered flat at

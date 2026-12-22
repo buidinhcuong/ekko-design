@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.18.0 (2026-12-22)
+
+- **App screens replaced with UI Version 2.0.** `ekko-app-mockup` now ships 177 screens from the Figma page *UI Version 2.0*
+  (402×874 pt, was 390×844). Files are named after the new Figma node ids, so old `data-real` names no longer work: look
+  the screen up in `references/real-screens.md`. THANH TOÁN (23 screens) keeps the earlier export.
+- **Salary advance:** the default flow (`ung-luong/…`) shows a 20.000đ fee and net 980.000đ, with no promotion badge. It
+  replaces both the old `ung-luong-co-phi/…` and the 100% promotion screens. New flow `ung-luong-tra-phi-truoc/…` (fee paid
+  first by QR) replaces the four low-res screenshots. New flag `số-lệch` for a screen whose amounts don't add up (one: the confirm step of that flow).
+- Removed, no version in UI 2.0: four screens (two register steps, one employee profile, one news article). "Khoản phải trả" screens stay out.
+- `real-screen.js`, the composer and `import_screens.py` know the 62 pt status bar of 402-pt screens; the import keeps
+  screens that have no new export.
+- Rebuilt with the new screens: five 3D pairs, the slide, social and store templates, the composer's defaults, the
+  `ekko-social-post` previews, and slides 1, 11, 12, 13 and 22 of Deck 01 and Deck 02 with their previews.
+
 ## 1.17.0 (2026-12-14)
 
 - **Social posts use the 3D phone pair.** The four `ekko-social-post` templates with phones now show one 3D pair as the

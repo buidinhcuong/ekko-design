@@ -278,7 +278,7 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
     } catch {}
   })();
 
-  // ---------- default screens: real Ekko screens from "Ekko Screens.fig" (../screens/composer-defaults.js) ----------
+  // ---------- default screens: real Ekko screens from the Ekko UI Version 2.0 Figma page (../screens/composer-defaults.js) ----------
   // Shown until the user drops their own screenshots. Never draw app UI here: only real exported screens.
   const samples = Promise.all((window.EKKO_COMPOSER_DEFAULTS || []).map(loadImg));
 
@@ -306,11 +306,11 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; box-sh
   // Status bar: Figma "Status Bar/Pro" (402×59 pt: 9:41, Dynamic Island), from frames.js
   const SBAR = P.statusBar, sbCache = {};
   const statusBarImg = (mode) => sbCache[mode] ||= loadImg(SBAR[mode]);
-  // Height in px of a screenshot's own status bar: 47 pt on 390-pt iPhone screens (the Ekko Screens.fig frames),
-  // 44 pt on 375-pt ones, 59 pt on newer iPhones (393–440 pt)
+  // Height in px of a screenshot's own status bar: 62 pt on 402-pt screens (the Ekko UI Version 2.0 frames)
+  // and 440-pt ones, 47 pt on 390-pt ones, 44 pt on 375-pt ones, 59 pt on the other newer iPhones (393–430 pt)
   function ownBar(img) {
     const iw = img.naturalWidth, px = Math.max(1, Math.round(iw / 400)), pt = iw / px;
-    return (pt <= 376 ? 44 : pt <= 391 ? 47 : 59) * px;
+    return (pt <= 376 ? 44 : pt <= 391 ? 47 : Math.abs(pt - 402) < 2 || pt >= 439 ? 62 : 59) * px;
   }
   const lumCache = new WeakMap();
   function rowLum(img, row) {

@@ -62,9 +62,9 @@ Các skill chuyên sâu (luôn dùng cùng `ekko-design-system`):
   hero ngang, poster lễ dạng mosaic, ảnh người + tiêu đề, sóng thành icon, ảnh trong ô cửa sóng, câu tuyên bố trên
   dải sóng, tile chốt thương hiệu, poster ảnh + QR, chữ kèm hình khối, story chia đôi; kèm hướng dẫn lấy gì và không lấy gì từ ảnh tham khảo.
 - **`ekko-app-mockup`**: 4 khung điện thoại Ekko (Đen, Đỏ mận, Xanh, Bạc; có Dynamic Island), **cặp điện thoại 3D**
-  (2 kiểu `fan` và `lean`, script `compose_3d.py` ghép màn hình thật vào, 3 ảnh PNG có sẵn trong `assets/mockups-3d/`,
-  dùng cho cover deck và ảnh minh hoạ lớn), **179 màn hình thật**
-  (175 xuất từ file thiết kế *Ekko Screens.fig*, 4 màn hình thanh toán phí lấy từ ảnh chụp) kèm danh mục tra cứu. Mockup **chỉ dùng UI thật**: không vẽ, không thêm, không sửa UI;
+  (2 kiểu `fan` và `lean`, script `compose_3d.py` ghép màn hình thật vào, 6 ảnh PNG có sẵn trong `assets/mockups-3d/`,
+  dùng cho cover deck và ảnh minh hoạ lớn), **177 màn hình thật**
+  (xuất từ trang *UI Version 2.0* trong Figma; luồng Thanh toán dùng bản xuất trước đó) kèm danh mục tra cứu. Mockup **chỉ dùng UI thật**: không vẽ, không thêm, không sửa UI;
   chỉ được đổi phí ứng lương (tổng thực nhận tính lại theo); không dùng màn hình có "Khoản phải trả". Mọi điện thoại
   luôn có **thanh status bar** ở đầu màn hình (Status Bar/Pro trong Figma Ekko UI: 9:41, Dynamic Island), kể cả khi
   màn hình dài được cuộn xuống. **HR portal** (web cho công ty khách hàng): 3 màn hình desktop thật (Dashboard, Báo cáo

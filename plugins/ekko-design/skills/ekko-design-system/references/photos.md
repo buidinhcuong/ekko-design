@@ -20,7 +20,7 @@ From another skill the path starts with `../../../ekko-design-system/assets/phot
 - **company:EEVN** shows the client's name or EEVN-only data (on the TV screen or a slide). Use it only for EEVN work,
   or with the user's OK for a case study. For anything else pick another photo or crop the screen out.
 - **claim** shows a printed promise ("Ứng lương hoàn toàn miễn phí", "0đ phí ứng lương", "15 giây"). True for the EEVN
-  programme, where the employer pays. Don't put it next to the *Có phí* flow, fee screens or copy that mentions a
+  programme, where the employer pays. Don't put it next to the salary-advance flow, fee screens or copy that mentions a
   fee, and don't quote the claim as Ekko's general offer unless Product/Legal confirms it.
 - **people** = attendees' faces are clear. Fine for Ekko's own channels; for paid ads or print, check consent with the
   event owner first.
