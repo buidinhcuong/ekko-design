@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.18.1 (2026-12-22)
+
+- **Example decks: the last old app screens are replaced** (Deck 01 and Deck 02, previews and overviews included).
+  Slide 19 shows the current Ekko Lover app: the *Giáo dục tài chính* home and the lesson path, captured from the app
+  with sample data and the Status Bar/Pro. Slide 11, phone 02, shows *Register - 136* (phone number only), which fits
+  the phone without being cut; its caption is now "Enter phone number".
+
 ## 1.18.0 (2026-12-22)
 
 - **App screens replaced with UI Version 2.0.** `ekko-app-mockup` now ships 177 screens from the Figma page *UI Version 2.0*

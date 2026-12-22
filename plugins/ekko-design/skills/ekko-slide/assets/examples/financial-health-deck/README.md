@@ -40,7 +40,7 @@ the skill folder.
 | 8 | split-media `.flip.bottom` | white | Report image in a neutral (`grey-100`) inset card, with a QR code and logo in the foot |
 | 9 | section-number | blue | `SECTION 1` pill, 01 numeral, plain title (no arrow), full-width triple-loop background wave |
 | 10 | stair-blocks | paper | 4 steps as stepped blocks in one hue that builds (`.blk.t1` → `.t2` → `.t3` → `.blue`) |
-| 11 | device-row | white | 5 phones: first login flow (real screens: start, phone & company, OTP, password, home) |
+| 11 | device-row | white | 5 phones: first login flow (real screens: start, phone number, OTP, password, home) |
 | 12 | device-row | jade | 5 phones: salary advance in 15 seconds (real *Ứng lương* screens) |
 | 13 | split-media `.flip.bottom` | white | Phone in a neutral card with the **mascot** (budgeting) on its corner; limit formula (`.frac`) |
 | 14 | split-media `.bottom` | midnight | HR portal dashboard on the laptop mockup (`assets/desktop/`, from ekko-app-mockup), bleeding off a grey card |
@@ -48,7 +48,7 @@ the skill folder.
 | 16 | table-ruled + `.grid3` | white | Comparison table on 3 columns aligned to the 12-col grid |
 | 17 | split-media `.flip.bottom` | paper | Pricing options as stacked white cards, with an outlined "mixed model" bar |
 | 18 | section-number | blue | Section 2: meander background wave |
-| 19 | split-media `.bottom` | white | Two phones on a neutral card; **mascot** (reading a finance book) above the title |
+| 19 | split-media `.bottom` | white | Two phones on a neutral card (Ekko Lover: the *Giáo dục tài chính* home and the lesson path); **mascot** (reading a finance book) above the title |
 | 20 | bento | white | Workshops: neutral title and KPI tiles, one Payday Blue tile, photos, logo tile |
 | 21 | section-number | blue | Section 3: zigzag-loops background wave |
 | 22 | split-media `.flip.bottom` | white | 3D phone pair (home with meal ordering + company notice) on a neutral card, numbered list |

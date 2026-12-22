@@ -45,7 +45,7 @@ CSS: `../../templates/editorial-grid.css` (loaded after `slide-layouts.css`).
 | 16 | One platform | E13 | Blue- vs white-collar comparison table in a White cell, stacked-word heading, feature list |
 | 17 | Pricing | E07 | Photo and title on the left, *Ekko SaaS* and *Ekko Base* stacked on the right |
 | 18 | Section 02 | E04 · on-blue | *Financial education* |
-| 19 | Online courses | E05 | Two phones in a White cell, **mascot** (reading) beside the title, course points |
+| 19 | Online courses | E05 | Two phones in a White cell (Ekko Lover: home and lesson path), **mascot** (reading) beside the title, course points |
 | 20 | Workshops | E02 | Workshop photo, *90’* figure, points, client logo cell |
 | 21 | Section 03 | E04 · on-blue | *HR digital transformation* |
 | 22 | HR tools | E10 | Title column with a ruled list of tools; the 3D phone pair (meal ordering + notice) in the big cell |
