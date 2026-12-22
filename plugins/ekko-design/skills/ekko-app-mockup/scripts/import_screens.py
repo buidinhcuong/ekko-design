@@ -109,7 +109,7 @@ def main():
         print(f"No new export for {len(kept)} screens, kept as they are:", *kept, sep="\n  ")
     if missing:
         print("Missing exports for:", *missing, sep="\n  ")
-    excluded = {e["id"].replace(":", "-") for e in cat.get("excluded", [])}
+    excluded = {i.replace(":", "-") for e in cat.get("excluded", []) for i in [e["id"], *e.get("frames", [])]}
     extra = [p.name for ps in by_id.values() for p in ps if p not in used and p.stem.rsplit("__", 1)[-1] not in excluded]
     if extra:
         print("Exports not in catalog.json (add them, or list them under excluded):", *extra, sep="\n  ")

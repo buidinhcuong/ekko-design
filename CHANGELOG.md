@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.18.3 (2026-12-22)
+
+- **Seven app screens removed** from `ekko-app-mockup` (flow *Mascot Support*: six phone-number steps with the terms box and
+  the "Ekko chưa tìm thấy bạn" form). The skill now has 170 real screens.
+- Three Figma sections are listed under "Không dùng" in `references/real-screens.md`: *Mascot Support* and the two sections
+  with one company's own register form. `import_screens.py` skips every frame in them, so a new export won't bring them back.
+  For the register flow use `register/…`.
+
 ## 1.18.2 (2026-12-22)
 
 - Deck 01, slide 19: the closing line is 24 px, so it fits on two lines instead of touching the bottom edge. Preview and

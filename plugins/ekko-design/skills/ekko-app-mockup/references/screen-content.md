@@ -42,7 +42,7 @@ Open `real-screens.md`, find the flow (HOME, ỨNG LƯƠNG, LỊCH SỬ, THANH T
 
 Flags in the index:
 - `lorem`: the design still has placeholder text. Don't use it in anything people will see.
-- `company:…`: the screen shows a real client's name (Ecopark, FTEL, Friwo, Manpower). Only with the
+- `company:…`: the screen shows a real client's name (Ecopark, Friwo, Manpower). Only with the
   user's OK, and never in public marketing.
 - `dialog-over`: a dialog dims the screen.
 - `số-lệch`: the amounts don't add up in the design file. Don't show them as they are; pick another screen, or correct

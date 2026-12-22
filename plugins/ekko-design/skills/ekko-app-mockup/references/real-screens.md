@@ -155,18 +155,6 @@ the same screen: its top 874 pt plus its own tab bar pinned to the bottom (no ne
 | `bang-cham-cong/bang-cham-cong--20673-52762` | Bảng chấm công tháng | Bảng chấm công (`20673:52762`) | 402×874 |  |
 | `bang-cham-cong/bang-cham-cong--20674-52438` | Lịch làm việc (lịch tháng) | Bảng chấm công (`20674:52438`) | 402×874 |  |
 
-## Mascot Support
-
-| File | Shows | Figma frame | Size (pt) | Flags |
-|---|---|---|---|---|
-| `mascot-support/register-91--21640-116465` | Xin chào + mascot, công ty FTEL | Register - 91 (`21640:116465`) | 402×979 | company:FTEL |
-| `mascot-support/register-92--21640-120599` | Xin chào + mascot, công ty FTEL | Register - 92 (`21640:120599`) | 402×979 | company:FTEL |
-| `mascot-support/register-96--21640-137133` | Xin chào + mascot, nhập tên công ty | Register - 96 (`21640:137133`) | 402×924 |  |
-| `mascot-support/register-97--21640-141596` | Xin chào + mascot, nhập số điện thoại | Register - 97 (`21640:141596`) | 402×874 |  |
-| `mascot-support/register-98--21640-145725` | Xin chào + mascot, tên công ty không bắt buộc | Register - 98 (`21640:145725`) | 402×924 |  |
-| `mascot-support/register-99--21640-149855` | Xin chào + mascot, đã nhập số điện thoại | Register - 99 (`21640:149855`) | 402×924 |  |
-| `mascot-support/register-100--21640-154029` | Ekko chưa tìm thấy bạn, form hỗ trợ | Register - 100 (`21640:154029`) | 402×1160 |  |
-
 ## THÔNG BÁO
 
 | File | Shows | Figma frame | Size (pt) | Flags |
@@ -334,3 +322,6 @@ Removed from this skill on purpose. Never use them, even from the Figma file.
 | `1:104884` | Chi tiết: chuyển tiền thành công | Shows "Khoản phải trả". Not to be used (user rule, 2026-12-02). |
 | `11760:47282` | Chi tiết: chuyển tiền thành công | Shows "Khoản phải trả" (UI Version 2.0 copy of 1:104884). |
 | `17534:45616` | Cả section ỨNG LƯƠNG (Khoản phải trả) | Shows "Khoản phải trả". |
+| `21620:220544` | Cả section: đăng ký theo mẫu riêng của một công ty (bản 1) | Not to be used (user rule, 2026-12-22). |
+| `22990:53278` | Cả section: đăng ký theo mẫu riêng của một công ty (bản 2) | Not to be used (user rule, 2026-12-22). |
+| `21640:116464` | Cả section Mascot Support | Not to be used (user rule, 2026-12-22). |

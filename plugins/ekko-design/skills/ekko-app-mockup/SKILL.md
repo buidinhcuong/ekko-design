@@ -7,7 +7,7 @@ description: Present Ekko product screens in device frames for slides, social, l
 
 Ekko's app screens are the product's best ad: they show a worker getting paid today. This skill puts those
 screens into the Ekko phone frames and composes them for decks, social, the web and the stores.
-The screens themselves are **the real app**: 177 screens from the Figma file *🌊 Ekko - User Interface*, page *UI Version 2.0*
+The screens themselves are **the real app**: 170 screens from the Figma file *🌊 Ekko - User Interface*, page *UI Version 2.0*
 (402×874 pt, exported 2026-12-22). The bill-payment flow (THANH TOÁN) still comes from the earlier export (390×844 pt). They are in
 `assets/screens/`, listed in `references/real-screens.md`.
 **Read `ekko-design-system` first** (at least its `SKILL.md` and `references/brand-and-slides.md`): every color,
@@ -166,7 +166,7 @@ SKILL.md                          ← you are here
 references/
   compositions.md                 frame geometry, finishes, layout recipes, background/logo/K-Wave table, sizes
   store-screenshots.md            App Store + Google Play sizes (Dec 2026), series & caption rules, v1 → v2 note
-  real-screens.md                 GENERATED index of the 177 real screens (flow, what it shows, flags, money)
+  real-screens.md                 GENERATED index of the 170 real screens (flow, what it shows, flags, money)
   screen-content.md               real-UI rule, choosing/cropping screens, changing the fee
   desktop-hr-portal.md            HR portal screens on a laptop: when to use, the 3 screens, geometry, flags
   phones-3d.md                    3D phone pair for covers and heroes: the 2 layouts, what gets hidden, ready PNGs, script
