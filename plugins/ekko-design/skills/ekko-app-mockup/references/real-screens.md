@@ -9,7 +9,8 @@ only with the user's OK · **money** = fee and net amount can be changed (see `s
 **dialog-over** = a dialog or sheet dims the screen · **số-lệch** = the amounts don't add up in the design file: don't show
 them, or correct the fee with `data-money` where the screen has it · **qr-mẫu** = the QR is the design's sample code:
 never present it as a working payment code · **ghép-tab** = a 402×874 device view built from the full-page export of
-the same screen: its top 874 pt plus its own tab bar pinned to the bottom (no new UI).
+the same screen: its top 874 pt plus its own tab bar pinned to the bottom (no new UI) · **nút-lệch** = a button in the
+design file doesn't fit the screen's state: don't use it in anything people will see.
 
 
 ## ON BOARDING
@@ -121,6 +122,32 @@ the same screen: its top 874 pt plus its own tab bar pinned to the bottom (no ne
 | `ung-luong-tra-phi-truoc/home-32--17532-54772` | Trang chủ có giao dịch chưa hoàn thành (cuộn dài): một khoản chờ thanh toán phí, một khoản đã thanh toán phí | Home - 32 (`17532:54772`) | 402×1529 |  |
 | `ung-luong-tra-phi-truoc/home-32-874--17532-54772` | Trang chủ chờ thanh toán phí, khung máy 402×874 với thanh tab ghim ở đáy (dùng bản này trong khung điện thoại) | Home - 32 - 874 (`17532:54772`) | 402×874 | ghép-tab |
 | `ung-luong-tra-phi-truoc/history--17532-55553` | Lịch sử giao dịch (danh sách) | History (`17532:55553`) | 402×1061 |  |
+
+## EKKO LATER
+
+| File | Shows | Figma frame | Size (pt) | Flags |
+|---|---|---|---|---|
+| `ekko-later/home--24402-178403` | Trang chủ, hạn mức 3.000.000đ (bắt đầu luồng Ekko Later) | Home - 83 (`24402:178403`) | 402×874 |  |
+| `ekko-later/ung-luong--24402-181723` | Yêu cầu ứng lương, chưa nhập số tiền; Thời gian nhận: Mặc định - 1 phút, phí 20.000đ | Ứng lương (`24402:181723`) | 402×874 | money |
+| `ekko-later/ung-luong--24402-181745` | Yêu cầu ứng lương 1.000.000đ; Thời gian nhận: Mặc định - 1 phút, phí 20.000đ, thực nhận 980.000đ | Ứng lương (`24402:181745`) | 402×874 | money |
+| `ekko-later/chon-thoi-gian-nhan--24402-184725` | Chọn thời gian nhận tiền: đang chọn Ekko hoả tốc (1 phút) | Ứng lương · Chọn thời gian nhận (`24402:184725`) | 402×874 | dialog-over |
+| `ekko-later/chon-thoi-gian-nhan--24402-184835` | Chọn thời gian nhận tiền: đang chọn Ekko tiêu chuẩn (3 ngày) | Ứng lương · Chọn thời gian nhận (`24402:184835`) | 402×874 | dialog-over |
+| `ekko-later/chon-thoi-gian-nhan--24402-184779` | Chọn thời gian nhận tiền: Ekko tiêu chuẩn không khả dụng (ngoài chu kỳ ứng lương của doanh nghiệp) | Ứng lương · Chọn thời gian nhận (`24402:184779`) | 402×874 | dialog-over |
+| `ekko-later/ung-luong--24402-178429` | Yêu cầu ứng lương 1.000.000đ, nhận sau 03 ngày: ngày dự kiến, hạn huỷ, phí 5.000đ, thực nhận 995.000đ | Ứng lương (`24402:178429`) | 402×874 | money |
+| `ekko-later/ung-luong--24402-178452` | Xác nhận yêu cầu ứng lương Ekko Later: thanh tiến trình, phí 5.000đ, nút Quay về Ứng lương nhanh | Ứng lương (`24402:178452`) | 402×874 | money |
+| `ekko-later/login--24402-178550` | Xác nhận mật khẩu trước khi ứng | Login - 22 (`24402:178550`) | 402×874 |  |
+| `ekko-later/login--24402-178556` | Xác nhận mật khẩu (đã nhập) | Login - 23 (`24402:178556`) | 402×874 |  |
+| `ekko-later/ung-luong--24402-178496` | Tạm ứng đang về!: ngày dự kiến 03/01/2027, phí 5.000đ, nút Huỷ giao dịch để ứng nhanh | Ứng lương (`24402:178496`) | 402×874 | money |
+| `ekko-later/xac-nhan-huy--24402-181767` | Hỏi lại trước khi huỷ để ứng nhanh (từ màn Tạm ứng đang về!) | Ứng lương · Xác nhận huỷ để ứng nhanh (`24402:181767`) | 402×874 | dialog-over |
+| `ekko-later/thanh-toan--24402-178562` | Lịch sử giao dịch, tab Chờ nhận: hai giao dịch Đang tiến hành | Thanh toán (`24402:178562`) | 402×874 |  |
+| `ekko-later/thanh-toan--24402-178596` | Lịch sử giao dịch, tab Tất cả: hai Thành công (hoả tốc), một Đang tiến hành (tiêu chuẩn) | Thanh toán (`24402:178596`) | 402×874 |  |
+| `ekko-later/history--24402-178638` | Chi tiết: Tạm ứng đang về!, thanh tiến trình, được huỷ trước 02/01 | History (`24402:178638`) | 402×874 | money |
+| `ekko-later/history--24402-178836` | Hỏi lại trước khi huỷ để ứng nhanh (từ Lịch sử giao dịch) | History (`24402:178836`) | 402×874 | dialog-over |
+| `ekko-later/home--24402-184658` | Trang chủ có Giao dịch đang chờ 995.000đ, còn được huỷ, nút Huỷ & ứng nhanh | Home · Chưa qua hạn huỷ (`24402:184658`) | 402×874 |  |
+| `ekko-later/home--24402-184692` | Trang chủ có Giao dịch đang chờ 995.000đ, đã hết hạn huỷ | Home · Đã qua hạn huỷ (`24402:184692`) | 402×874 |  |
+| `ekko-later/history--24402-178688` | Chi tiết: Ứng lương thành công (bản thiết kế vẫn còn nút Huỷ giao dịch để ứng nhanh) | History (`24402:178688`) | 402×874 | nút-lệch, money |
+| `ekko-later/history--24402-178737` | Chi tiết: Huỷ ứng lương, nút Ứng lương hoả tốc | History (`24402:178737`) | 402×874 | money |
+| `ekko-later/history--24402-178786` | Chi tiết: Tạm ứng đang về!, giao dịch vẫn đang được tiến hành (không có thanh tiến trình) | History (`24402:178786`) | 402×874 | money |
 
 ## Show Promotions card
 

@@ -1611,6 +1611,810 @@
    "bar": 62
   },
   {
+   "file": "ekko-later/home--24402-178403",
+   "id": "24402:178403",
+   "flow": "EKKO LATER",
+   "figma_name": "Home - 83",
+   "title": "Trang chủ, hạn mức 3.000.000đ (bắt đầu luồng Ekko Later)",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/ung-luong--24402-181723",
+   "id": "24402:181723",
+   "flow": "EKKO LATER",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương, chưa nhập số tiền; Thời gian nhận: Mặc định - 1 phút, phí 20.000đ",
+   "money": [
+    {
+     "key": "fee",
+     "text": "20.000đ",
+     "x": 315,
+     "y": 323,
+     "w": 55,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      315.7,
+      328.0,
+      54.3,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "0đ",
+     "x": 20,
+     "y": 810,
+     "w": 30,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      21.3,
+      817.0,
+      29.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/ung-luong--24402-181745",
+   "id": "24402:181745",
+   "flow": "EKKO LATER",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương 1.000.000đ; Thời gian nhận: Mặc định - 1 phút, phí 20.000đ, thực nhận 980.000đ",
+   "money": [
+    {
+     "key": "fee",
+     "text": "20.000đ",
+     "x": 315,
+     "y": 323,
+     "w": 55,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      315.7,
+      328.0,
+      54.3,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "980.000đ",
+     "x": 20,
+     "y": 810,
+     "w": 111,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      21.3,
+      817.0,
+      110.0,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/chon-thoi-gian-nhan--24402-184725",
+   "id": "24402:184725",
+   "flow": "EKKO LATER",
+   "figma_name": "Ứng lương · Chọn thời gian nhận",
+   "title": "Chọn thời gian nhận tiền: đang chọn Ekko hoả tốc (1 phút)",
+   "flags": [
+    "dialog-over"
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/chon-thoi-gian-nhan--24402-184835",
+   "id": "24402:184835",
+   "flow": "EKKO LATER",
+   "figma_name": "Ứng lương · Chọn thời gian nhận",
+   "title": "Chọn thời gian nhận tiền: đang chọn Ekko tiêu chuẩn (3 ngày)",
+   "flags": [
+    "dialog-over"
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/chon-thoi-gian-nhan--24402-184779",
+   "id": "24402:184779",
+   "flow": "EKKO LATER",
+   "figma_name": "Ứng lương · Chọn thời gian nhận",
+   "title": "Chọn thời gian nhận tiền: Ekko tiêu chuẩn không khả dụng (ngoài chu kỳ ứng lương của doanh nghiệp)",
+   "flags": [
+    "dialog-over"
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/ung-luong--24402-178429",
+   "id": "24402:178429",
+   "flow": "EKKO LATER",
+   "figma_name": "Ứng lương",
+   "title": "Yêu cầu ứng lương 1.000.000đ, nhận sau 03 ngày: ngày dự kiến, hạn huỷ, phí 5.000đ, thực nhận 995.000đ",
+   "money": [
+    {
+     "key": "fee",
+     "text": "5.000đ",
+     "x": 319,
+     "y": 350,
+     "w": 47,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      323.7,
+      355.0,
+      45.7,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "995.000đ",
+     "x": 20,
+     "y": 810,
+     "w": 110,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3C51CD",
+     "bg": "#FFFFFF",
+     "ink": [
+      21.3,
+      817.0,
+      108.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/ung-luong--24402-178452",
+   "id": "24402:178452",
+   "flow": "EKKO LATER",
+   "figma_name": "Ứng lương",
+   "title": "Xác nhận yêu cầu ứng lương Ekko Later: thanh tiến trình, phí 5.000đ, nút Quay về Ứng lương nhanh",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 294,
+     "y": 401,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      294.7,
+      406.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "5.000đ",
+     "x": 319,
+     "y": 437,
+     "w": 47,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      319.7,
+      442.0,
+      45.7,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "995.000đ",
+     "x": 256,
+     "y": 489,
+     "w": 110,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3E58F1",
+     "bg": "#FFFFFF",
+     "ink": [
+      257.7,
+      496.0,
+      108.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/login--24402-178550",
+   "id": "24402:178550",
+   "flow": "EKKO LATER",
+   "figma_name": "Login - 22",
+   "title": "Xác nhận mật khẩu trước khi ứng",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/login--24402-178556",
+   "id": "24402:178556",
+   "flow": "EKKO LATER",
+   "figma_name": "Login - 23",
+   "title": "Xác nhận mật khẩu (đã nhập)",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/ung-luong--24402-178496",
+   "id": "24402:178496",
+   "flow": "EKKO LATER",
+   "figma_name": "Ứng lương",
+   "title": "Tạm ứng đang về!: ngày dự kiến 03/01/2027, phí 5.000đ, nút Huỷ giao dịch để ứng nhanh",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 294,
+     "y": 381,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      294.7,
+      386.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "5.000đ",
+     "x": 319,
+     "y": 417,
+     "w": 47,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      319.7,
+      422.0,
+      45.7,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "995.000đ",
+     "x": 256,
+     "y": 469,
+     "w": 110,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3E58F1",
+     "bg": "#FFFFFF",
+     "ink": [
+      257.7,
+      476.0,
+      108.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/xac-nhan-huy--24402-181767",
+   "id": "24402:181767",
+   "flow": "EKKO LATER",
+   "figma_name": "Ứng lương · Xác nhận huỷ để ứng nhanh",
+   "title": "Hỏi lại trước khi huỷ để ứng nhanh (từ màn Tạm ứng đang về!)",
+   "flags": [
+    "dialog-over"
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/thanh-toan--24402-178562",
+   "id": "24402:178562",
+   "flow": "EKKO LATER",
+   "figma_name": "Thanh toán",
+   "title": "Lịch sử giao dịch, tab Chờ nhận: hai giao dịch Đang tiến hành",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/thanh-toan--24402-178596",
+   "id": "24402:178596",
+   "flow": "EKKO LATER",
+   "figma_name": "Thanh toán",
+   "title": "Lịch sử giao dịch, tab Tất cả: hai Thành công (hoả tốc), một Đang tiến hành (tiêu chuẩn)",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/history--24402-178638",
+   "id": "24402:178638",
+   "flow": "EKKO LATER",
+   "figma_name": "History",
+   "title": "Chi tiết: Tạm ứng đang về!, thanh tiến trình, được huỷ trước 02/01",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 294,
+     "y": 496,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      294.7,
+      501.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "5.000đ",
+     "x": 319,
+     "y": 532,
+     "w": 47,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      319.7,
+      537.0,
+      45.7,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "995.000đ",
+     "x": 256,
+     "y": 584,
+     "w": 110,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3E58F1",
+     "bg": "#FFFFFF",
+     "ink": [
+      257.7,
+      591.0,
+      108.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/history--24402-178836",
+   "id": "24402:178836",
+   "flow": "EKKO LATER",
+   "figma_name": "History",
+   "title": "Hỏi lại trước khi huỷ để ứng nhanh (từ Lịch sử giao dịch)",
+   "flags": [
+    "dialog-over"
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/home--24402-184658",
+   "id": "24402:184658",
+   "flow": "EKKO LATER",
+   "figma_name": "Home · Chưa qua hạn huỷ",
+   "title": "Trang chủ có Giao dịch đang chờ 995.000đ, còn được huỷ, nút Huỷ & ứng nhanh",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/home--24402-184692",
+   "id": "24402:184692",
+   "flow": "EKKO LATER",
+   "figma_name": "Home · Đã qua hạn huỷ",
+   "title": "Trang chủ có Giao dịch đang chờ 995.000đ, đã hết hạn huỷ",
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/history--24402-178688",
+   "id": "24402:178688",
+   "flow": "EKKO LATER",
+   "figma_name": "History",
+   "title": "Chi tiết: Ứng lương thành công (bản thiết kế vẫn còn nút Huỷ giao dịch để ứng nhanh)",
+   "flags": [
+    "nút-lệch"
+   ],
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 294,
+     "y": 436,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      294.7,
+      441.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "5.000đ",
+     "x": 319,
+     "y": 472,
+     "w": 47,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      319.7,
+      477.0,
+      45.7,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "995.000đ",
+     "x": 256,
+     "y": 524,
+     "w": 110,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3E58F1",
+     "bg": "#FFFFFF",
+     "ink": [
+      257.7,
+      531.0,
+      108.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/history--24402-178737",
+   "id": "24402:178737",
+   "flow": "EKKO LATER",
+   "figma_name": "History",
+   "title": "Chi tiết: Huỷ ứng lương, nút Ứng lương hoả tốc",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 294,
+     "y": 436,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      294.7,
+      441.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "5.000đ",
+     "x": 319,
+     "y": 472,
+     "w": 47,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      319.7,
+      477.0,
+      45.7,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "995.000đ",
+     "x": 256,
+     "y": 524,
+     "w": 110,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3E58F1",
+     "bg": "#FFFFFF",
+     "ink": [
+      257.7,
+      531.0,
+      108.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
+   "file": "ekko-later/history--24402-178786",
+   "id": "24402:178786",
+   "flow": "EKKO LATER",
+   "figma_name": "History",
+   "title": "Chi tiết: Tạm ứng đang về!, giao dịch vẫn đang được tiến hành (không có thanh tiến trình)",
+   "money": [
+    {
+     "key": "amount",
+     "text": "1.000.000đ",
+     "x": 294,
+     "y": 492,
+     "w": 72,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      294.7,
+      497.0,
+      71.7,
+      10.3
+     ]
+    },
+    {
+     "key": "fee",
+     "text": "5.000đ",
+     "x": 319,
+     "y": 528,
+     "w": 47,
+     "h": 20,
+     "size": 14,
+     "line_height": 20,
+     "color": "#141414",
+     "bg": "#FFFFFF",
+     "ink": [
+      319.7,
+      533.0,
+      45.7,
+      10.3
+     ]
+    },
+    {
+     "key": "net",
+     "text": "995.000đ",
+     "x": 256,
+     "y": 580,
+     "w": 110,
+     "h": 32,
+     "size": 24,
+     "line_height": 32,
+     "color": "#3E58F1",
+     "bg": "#FFFFFF",
+     "ink": [
+      257.7,
+      587.0,
+      108.7,
+      17.3
+     ]
+    }
+   ],
+   "px": [
+    1206,
+    2622
+   ],
+   "pt": [
+    402,
+    874
+   ],
+   "bar": 62
+  },
+  {
    "file": "show-promotions-card/ung-luong--23915-73079",
    "id": "23915:73079",
    "flow": "Show Promotions card",

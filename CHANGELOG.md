@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.19.0 (2026-12-22)
+
+- **New app flow: Ekko Later** (`ekko-app-mockup`, `ekko-later/…`, 21 screens from the Figma section *Ekko later*, page
+  *UI Version 2.0*): choose when to get the money (Ekko hoả tốc in 1 minute or Ekko tiêu chuẩn in 3 days), confirm, follow
+  the pending advance on Home and in the history, cancel it to get the money fast. The skill now has 191 real screens.
+- `references/screen-content.md` says which screens tell the Ekko Later story. The fee can be changed on 9 of them.
+- New flag `nút-lệch` for a screen whose button doesn't fit its state (one: the Ekko Later success detail).
+
 ## 1.18.3 (2026-12-22)
 
 - **Seven app screens removed** from `ekko-app-mockup` (flow *Mascot Support*: six phone-number steps with the terms box and

@@ -132,7 +132,8 @@ def write_index(cat):
              "**dialog-over** = a dialog or sheet dims the screen · **số-lệch** = the amounts don't add up in the design file: don't show",
              "them, or correct the fee with `data-money` where the screen has it · **qr-mẫu** = the QR is the design's sample code:",
              "never present it as a working payment code · **ghép-tab** = a 402×874 device view built from the full-page export of",
-             "the same screen: its top 874 pt plus its own tab bar pinned to the bottom (no new UI).", ""]
+             "the same screen: its top 874 pt plus its own tab bar pinned to the bottom (no new UI) · **nút-lệch** = a button in the",
+             "design file doesn't fit the screen's state: don't use it in anything people will see.", ""]
     flow = None
     for s in cat["screens"]:
         if s["flow"] != flow:

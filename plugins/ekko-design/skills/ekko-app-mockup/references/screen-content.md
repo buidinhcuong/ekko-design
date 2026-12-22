@@ -34,6 +34,8 @@ Open `real-screens.md`, find the flow (HOME, ỨNG LƯƠNG, LỊCH SỬ, THANH T
 | Success | `ung-luong/ung-luong--20960-52697` (Ứng lương thành công) |
 | Request with the fee fully waived by a promotion | `show-promotions-card/ung-luong--23915-73079` (10.000đ struck through, 0đ, net 1.000.000đ) |
 | Paying the fee first, by QR | `ung-luong-tra-phi-truoc/thanh-toan-phi--17532-52237` → `ung-luong-tra-phi-truoc/da-thanh-toan-phi--17532-52876` → `ung-luong-tra-phi-truoc/ung-luong--17532-53777` |
+| **Ekko Later** (get the money after 3 days, lower fee) | `ekko-later/ung-luong--24402-181745` (fast: 20.000đ fee) → `ekko-later/chon-thoi-gian-nhan--24402-184835` (Ekko tiêu chuẩn chosen) → `ekko-later/ung-luong--24402-178429` (fee 5.000đ, net 995.000đ) → `ekko-later/ung-luong--24402-178452` (confirm) → `ekko-later/ung-luong--24402-178496` (Tạm ứng đang về!) |
+| Ekko Later: follow or cancel the pending advance | `ekko-later/home--24402-184658` (can still cancel), `ekko-later/home--24402-184692` (past the deadline), `ekko-later/thanh-toan--24402-178562` (Chờ nhận tab), `ekko-later/xac-nhan-huy--24402-181767` (cancel sheet) |
 | History | `lich-su/history--11760-44940` (list), `lich-su/history--11760-46872` (detail) |
 | Payslip | `phieu-luong/history--11816-46651` (list), `phieu-luong/history--11816-47998` (detail) |
 | Timesheet | `bang-cham-cong/bang-cham-cong--20673-52762` |
@@ -48,7 +50,11 @@ Flags in the index:
 - `số-lệch`: the amounts don't add up in the design file. Don't show them as they are; pick another screen, or correct
   the fee and net with `data-money` where the screen has the `money` flag. Now only
   `ung-luong-tra-phi-truoc/ung-luong--17532-51029`: show it with `data-money='{"fee_original":"20.000đ","fee":"10.000đ"}'`.
-- `money`: the fee and net amount can be changed.
+- `nút-lệch`: a button in the design file doesn't fit the state the screen shows. Don't use it in anything people will see.
+  Now only `ekko-later/history--24402-178688` (success, but still offers to cancel). For success use
+  `lich-su/history--11760-46872`.
+- `money`: the fee and net amount can be changed. In EKKO LATER, home and history cards repeat the net
+  amount and have no `money` flag: if you change the fee, don't mix them with the changed screens.
 
 Show flows in the order a user goes through them (left → right, back → front).
 
